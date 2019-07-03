@@ -1,8 +1,9 @@
 import unittest
 
-def test_all():
+def test_all(verbosity=1):
     suite = unittest.TestLoader().discover('.')
-    unittest.TextTestRunner().run(suite)
+    runner = unittest.TextTestRunner(verbosity=verbosity)
+    return runner.run(suite).wasSuccessful()
 
 if __name__ == '__main__':
     test_all()
