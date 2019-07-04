@@ -1,6 +1,4 @@
 # -*- coding: utf-8 -*-
-
-
 from __future__ import print_function
 from builtins import map
 from builtins import str
@@ -13,7 +11,6 @@ import sys
 import re
 import types
 
-from .abstractions import Drawable
 from .colorama_shim import match_code as MATCH
 from .colorama_shim import reset_code as RESET
 from .colors import TextColor
@@ -72,7 +69,7 @@ def assert_stringish(obj):
         raise TypeError("Expected something string-like: " + repr(obj))
 
 
-class LilyString(Drawable):
+class LilyString(object):
     def __init__(self, s='', color_str=''):
         self._pieces = []
         self._append(s, color_str)
@@ -447,32 +444,32 @@ class LilyString(Drawable):
         return _new
 
     def swapcase(self):
-        _new = deepcopy(self)
+        new = deepcopy(self)
         for i in range(len(self._pieces)):
-            _new._pieces[i].text = _new._pieces[i].text.swapcase()
-        return _new
+            new._pieces[i].text = new._pieces[i].text.swapcase()
+        return new
 
     def lstrip(self, chars=None):
-        _new = deepcopy(self)
-        if len(_new._pieces) == 0:
-            return _new
-        for i in range(len(_new._pieces)):
-            _new._pieces[i].text = _new._pieces[i].text.lstrip(chars)
-            if len(_new._pieces[i]) > 0:
+        new = deepcopy(self)
+        if len(new._pieces) == 0:
+            return new
+        for i in range(len(new._pieces)):
+            new._pieces[i].text = new._pieces[i].text.lstrip(chars)
+            if len(new._pieces[i]) > 0:
                 break
-        _new._flatten()
-        return _new
+        new._flatten()
+        return new
 
     def rstrip(self, chars=None):
-        _new = deepcopy(self)
-        if len(_new._pieces) == 0:
-            return _new
-        for i in reversed(list(range(len(_new._pieces)))):
-            _new._pieces[i].text = _new._pieces[i].text.rstrip(chars)
-            if len(_new._pieces[i]) > 0:
+        new = deepcopy(self)
+        if len(new._pieces) == 0:
+            return new
+        for i in reversed(list(range(len(new._pieces)))):
+            new._pieces[i].text = new._pieces[i].text.rstrip(chars)
+            if len(new._pieces[i]) > 0:
                 break
-        _new._flatten()
-        return _new
+        new._flatten()
+        return new
 
     def strip(self, chars=None):
         return self.lstrip(chars).rstrip(chars)
@@ -524,23 +521,12 @@ class LilyString(Drawable):
                 return p.get_color()
 
     def color(self, color_str):
-        _new = deepcopy(self)
+        new = deepcopy(self)
         if len(self._pieces) == 0:
-            return _new
+            return new
         text = self.u_plain()
-        _new._pieces = [LilyStringPiece(text, TextColor(color_str))]
-        return _new
-
-    #overrides for Drawable
-    #TODO: enforce compatibility when newline characters are added
-    def get_min_height(self):
-        return 1
-
-    def get_min_width(self):
-        return len(self)
-
-    def render(self):
-        return [self]
+        new._pieces = [LilyStringPiece(text, TextColor(color_str))]
+        return new
 
 
 class LilyStringPiece(object):
