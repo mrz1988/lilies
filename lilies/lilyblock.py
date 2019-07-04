@@ -4,7 +4,7 @@ import os
 from copy import deepcopy
 # FIXME: This needs to be izip_longest in 2.7
 from itertools import zip_longest
-from .lilystring import grow, wilt, isstringish
+from .lilystring import grow, wilt, isstringish, LilyString
 
 def islilyblock(obj):
     return isinstance(obj, LilyBlock)
@@ -135,11 +135,35 @@ class LilyBlock(object):
     def height(self):
         return len(self._rows)
 
-    def resize_x(self, amount):
-        pass
+    def resize_x(self, amount, *args, **kwargs):
+        rows = self._copy_rows()
+        str_resize = lambda s: s.resize(amount, *args, **kwargs)
+        rows = map(str_resize, rows)
+        return LilyBlock(rows)
 
-    def resize_y(self, amount):
-        pass
+    def resize_y(self, amount, justify='top', fillchar=' '):
+        if justify == 'center':
+            #FIXME: Needs doin'
+            pass
+        elif justify == 'bottom'
+            trimmed_rows = self._copy_rows()[amount:]
+            if len(trimmed_rows) < amount:
+                if not isinstance(fillchar, LilyString):
+                    color = trimmed_rows[0].get_color()
+                    fillchar = grow(fillchar, color)
+                trimmed_rows = [fillchar] * amount + trimmed_rows
+            return LilyBlock(trimmed_rows)
+        else: #assume top cause whatever
+            trimmed_rows = self._copy_rows()[:amount]
+            if len(trimmed_rows) < amount:
+                if not isinstance(fillchar, LilyString):
+                    color = trimmed_rows[-1].get_color()
+                    fillchar = grow(fillchar, color)
+                trimmed_rows += [fillchar] * amount
+            return LilyBlock(trimmed_rows)
 
-    def resize(self, x, y):
-        pass
+
+    def resize(self, x, y, justify_x='left', justify_y='top', **kwargs):
+        x_resized = self.resize_x(x, justify=justify_x, **kwargs)
+        resized = x_resized.resize_y(y, justify=justify_y, **kwargs)
+        return resized
