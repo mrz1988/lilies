@@ -363,6 +363,60 @@ class TestLilyString(unittest.TestCase):
         self.assertEqual(control1, wilt(test1))
         self.assertEqual(control2, wilt(test2))
 
+    def test_reverse(self):
+        for s in self.strings:
+            p = grow(s, 'green')
+            control = "".join(reversed(s))
+            test = grow('').join(reversed(p))
+            self.assertEqual(control, wilt(test))
+
+    def test_contains_handles_bad_input(self):
+        p = grow("hello, world!", 'red')
+        with self.assertRaises(TypeError):
+            temp = 0 in p
+        with self.assertRaises(TypeError):
+            temp = 1.2 in p
+        with self.assertRaises(TypeError):
+            temp = [] in p
+        with self.assertRaises(TypeError):
+            temp = None in p
+        with self.assertRaises(TypeError):
+            temp = {} in p
+
+    def test_contains_works_with_python_strings(self):
+        p = grow("hello, world!", 'red')
+        self.assertTrue('e' in p)
+        self.assertTrue('llo' in p)
+        self.assertFalse('p' in p)
+        self.assertFalse('llo ' in p)
+
+    def test_contains_works_with_lilystrings(self):
+        p = grow("hello, ", 'red') + grow("world!", 'blue')
+        self.assertTrue(grow('e', 'red') in p)
+        self.assertTrue(grow('llo', 'red') in p)
+
+    def test_contains_with_lilystrings_fails_on_wrong_color(self):
+        p = grow("hello, ", 'red') + grow("world!", 'blue')
+        self.assertFalse(grow('e', 'blue') in p)
+        self.assertFalse(grow('llo', 'blue') in p)
+
+    def test_contains_with_lilystrings_works_with_mixed_colors(self):
+        p = grow("hello, ", 'red') + grow("world!", 'blue')
+        should_match = grow('o, ', 'red') + grow('wo', 'blue')
+        shouldnt_match = grow('o, wo', 'red')
+        self.assertTrue(should_match in p)
+        self.assertFalse(shouldnt_match in p)
+
+    def test_contains_works_with_full_string(self):
+        p1 = grow("hello, ", 'red') + grow("world!", 'blue')
+        p2 = grow("hello, ", 'red') + grow("world!", 'blue')
+        self.assertTrue(p1 in p2)
+        self.assertTrue(wilt(p1) in p2)
+
+    def test_contains_works_with_empty_string(self):
+        p = grow("hello, ", 'red') + grow("world!", 'blue')
+        self.assertTrue(grow('') in p)
+        self.assertTrue('' in p)
 
 def main():
     unittest.main()

@@ -6,6 +6,7 @@ from builtins import map
 from builtins import str
 from builtins import range
 from builtins import object
+from future.utils import string_types
 from copy import deepcopy
 import os
 import sys
@@ -62,7 +63,8 @@ def grow(s, *args, **kwargs):
 
 
 def isstringish(obj):
-    return isinstance(obj, (str,)) or isinstance(obj, LilyString)
+    return isinstance(obj, (string_types,)) or\
+        isinstance(obj, LilyString)
 
 
 def assert_stringish(obj):
@@ -177,6 +179,36 @@ class LilyString(Drawable):
     def __hash__(self):
         return hash(self.__str__())
 
+    def __contains__(self, other):
+        if not isstringish(other):
+            other = repr(other)
+            msg = other + " is not a required stringish object"
+            raise TypeError(msg)
+        if not isinstance(other, LilyString):
+            return other in wilt(self)
+        len_self = len(self)
+        len_other = len(other)
+        if len_other == 0:
+            return True
+        if len_other > len_self:
+            return False
+        if len_other == len_self:
+            return other == self
+
+        # basic substring search
+        for i in range(len_self - len_other):
+            for j in range(len_other):
+                if self[i + j] != other[j]:
+                    break
+                if j == len_other - 1:
+                    return True
+        return False
+
+    def __reversed__(self):
+        revd = self[::-1]
+        revd._flatten()
+        return revd
+
     def u_plain(self):
         sb = u''
         for piece in self._pieces:
@@ -266,29 +298,28 @@ class LilyString(Drawable):
         return self._expand(width, 'center', fillchar, l_fill_clr, r_fill_clr)
 
     def _truncate(self, length, add_elipsis, elipsis, elipsis_clr):
-        _new = deepcopy(self)
+        new = deepcopy(self)
         trim_to_length = length - len(elipsis) if add_elipsis else length
         if trim_to_length < 1:
             raise LilyStringError("Truncating string would " + \
-                                     "make it too short")
+                                  "make it too short")
 
         total = 0
-        for i in range(len(_new._pieces)):
-            total += len(_new._pieces[i].text)
+        for i in range(len(new._pieces)):
+            total += len(new._pieces[i].text)
             if total >= trim_to_length:
-                _new._pieces = _new._pieces[:i + 1]
+                new._pieces = new._pieces[:i + 1]
                 break
 
         if total > trim_to_length:
             chars_to_cut = total - trim_to_length
-            _new._pieces[-1].text = _new._pieces[-1].text[: -chars_to_cut]
+            new._pieces[-1].text = new._pieces[-1].text[: -chars_to_cut]
         if not add_elipsis:
-            return _new
+            return new
 
-        # add elipsis
-        color = self._match_and_validate_color(elipsis_clr,
-                                               -1) #-1 is rightmost char
-        return _new + LilyString(elipsis, color)
+        # add elipsis, same color as last char
+        color = self._match_and_validate_color(elipsis_clr, -1)
+        return new + LilyString(elipsis, color)
 
     def _flatten(self):
         piece_length = len(self._pieces)
