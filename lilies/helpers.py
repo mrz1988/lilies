@@ -4,7 +4,8 @@ from builtins import str
 from future.utils import string_types
 from .base import LilyBase
 from .lilyblock import LilyBlock
-from .lilystring import LilyString, isstringish
+from .lilystring import LilyString
+
 
 def wilt(s):
     if isinstance(s, LilyBase):

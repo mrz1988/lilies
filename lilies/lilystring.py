@@ -64,8 +64,12 @@ def _wlt(s):
 
 
 def isstringish(obj):
-    return isinstance(obj, (string_types,)) or\
-        isinstance(obj, LilyString)
+    if issubclass(type(obj), LilyBase):
+        # This is a hack, since for whatever reason
+        # python considers LilyBase and LilyString to
+        # both be instances of one another.
+        return obj._isstringish()
+    return isinstance(obj, (string_types,))
 
 
 def assert_stringish(obj):
@@ -218,6 +222,9 @@ class LilyString(LilyBase):
 
     def add_border(self, border_style='line'):
         pass
+
+    def _isstringish(self):
+        return True
 
     def is_text(self, text):
         return self.wilt() == _wlt(text)

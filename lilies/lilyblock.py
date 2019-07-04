@@ -27,6 +27,8 @@ class LilyBlock(LilyBase):
     def __init__(self, rows=[], newline_char=os.linesep):
         if isstringish(rows):
             rows = rows.split(newline_char)
+        if islilyblock(rows):
+            rows = rows._copy_rows()
         if not hasattr(rows, '__iter__'):
             rows = [rows]
 
@@ -105,6 +107,9 @@ class LilyBlock(LilyBase):
 
     def _copy_rows(self):
         return deepcopy(self._rows)
+
+    def _isstringish(self):
+        return False
 
     def wilt(self):
         rows = map(lambda r: r.wilt(), self._rows)
