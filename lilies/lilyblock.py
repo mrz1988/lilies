@@ -1,9 +1,8 @@
 import os
-# FIXME: This needs to be izip_longest in 2.7
-from itertools import zip_longest
 from copy import deepcopy
 from builtins import map
 from builtins import object
+from future.moves.itertools import zip_longest
 from .lilystring import grow, wilt, isstringish, LilyString
 
 def islilyblock(obj):
@@ -16,27 +15,6 @@ def assert_lilyblock(obj):
 
 
 class LilyBlock(object):
-    # What this class eventually should be:
-    # An ordered set of LilyStrings that are considered to be
-    # A set of "rows" in a text block. It can be thought of as
-    # a multi-line string, or, even better, a 2-dimensional string.
-    # This means that its length is important, and _adding_ two LilyBlocks
-    # means that the second block is added to the right of the first.
-    # Multiplication should work similarly.
-    #
-    # Expect a ton of other functionality to also just get baked in.
-    #
-    # What this class ISNT:
-    # A way to keep track of where a specific set of text is in 2D space.
-    # If you add two LilyBlocks together, expect the new LilyBlock to be
-    # its own thing entirely, and not a set of two LilyBlocks.
-    #
-    # I plan on eventually making something like a LilyCanvas?
-    # That might do some nice spacial stuff with multiple LilyBlocks.
-    #
-    # Oh, "width" and "height" are considered to be the cardinal dimensions
-    # of this class.
-    # len(LilyBlock) should really just be the AREA of the block.
     def __init__(self, rows=[], newline_char=os.linesep):
         if isstringish(rows):
             rows = rows.split(newline_char)
@@ -51,6 +29,14 @@ class LilyBlock(object):
             split_rows += row.split(self._endl)
         self._rows = split_rows
 
+    def __str__(self):
+        return self._endl.join(map(str, self._rows))
+
+    def __unicode__(self):
+        return self._endl.join(map(unicode, self._rows))
+
+    def __repr__(self):
+        return self._endl.join(["c'''", self.__str__(), "'''"])
 
     def __iter__(self):
         for row in self._rows:
@@ -102,6 +88,9 @@ class LilyBlock(object):
     def __ne__(self, other):
         return not self.__eq__(other)
 
+    def __len__(self):
+        return sum(map(len, self._rows))
+
     def __hash__(self):
         return hash(self.__str__())
 
@@ -149,25 +138,30 @@ class LilyBlock(object):
             resize_step1 = self.resize_y(cur_size + top_delta,
                                          'top', fillchar)
             return resize_step1.resize_y(amount, justify, fillchar)
-        elif justify == 'bottom'
+        elif justify == 'bottom':
             trimmed_rows = self._copy_rows()[amount:]
             if len(trimmed_rows) < amount:
+                delta = amount - len(trimmed_rows)
                 if not isinstance(fillchar, LilyString):
                     color = trimmed_rows[0].get_color()
                     fillchar = grow(fillchar, color)
-                trimmed_rows = [fillchar] * amount + trimmed_rows
+                trimmed_rows = [fillchar] * delta + trimmed_rows
             return LilyBlock(trimmed_rows)
-        else: #assume top cause whatever
+        else: #assume top 'cause whatever
             trimmed_rows = self._copy_rows()[:amount]
             if len(trimmed_rows) < amount:
+                delta = amount - len(trimmed_rows)
                 if not isinstance(fillchar, LilyString):
                     color = trimmed_rows[-1].get_color()
                     fillchar = grow(fillchar, color)
-                trimmed_rows += [fillchar] * amount
+                trimmed_rows += [fillchar] * delta
             return LilyBlock(trimmed_rows)
 
 
     def resize(self, x, y, justify_x='left', justify_y='top', **kwargs):
-        x_resized = self.resize_x(x, justify=justify_x, **kwargs)
-        resized = x_resized.resize_y(y, justify=justify_y, **kwargs)
+        y_resized = self.resize_y(y, justify=justify_y, **kwargs)
+        resized = y_resized.resize_x(x, justify=justify_x, **kwargs)
         return resized
+
+    def normalize(self):
+        return self.resize_x(self.width())
