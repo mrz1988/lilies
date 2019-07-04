@@ -165,3 +165,33 @@ class LilyBlock(object):
 
     def normalize(self):
         return self.resize_x(self.width())
+
+    def to_lilystring(self):
+        lily = grow(self._endl)
+        return lily.join(self._copy_rows())
+
+    def color(self, color_str):
+        rows = self._copy_rows()
+        color_func = lambda s: s.color(color_str)
+        return LilyBlock(map(color_func, rows))
+
+    def color_regex(self, pattern, color_str='', flags=0, num=0):
+        lily = self.to_lilystring()
+        colored = lily.color_regex(pattern, color_str, flags, num)
+        return LilyBlock(colored)
+
+    def tstrip(self, chars=None):
+        pass
+
+    def bstrip(self, chars=None):
+        pass
+
+    def lstrip(self, chars=None):
+        pass
+
+    def rstrip(self, chars=None):
+        pass
+
+    def strip(self, x=True, y=True, chars=None):
+        pass
+

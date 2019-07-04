@@ -1,0 +1,80 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+from builtins import str
+from builtins import range
+import unittest
+import math
+import sys
+from ..lilystring import grow, wilt
+from ..lilyblock import LilyBlock, islilyblock
+
+class TestLilyBlock(unittest.TestCase):
+    def setUp(self):
+        self.strings = ['hello',
+                        'dfDfEEFdfaC',
+                        'Mister John',
+                        'mr. jOhn',
+                        "iSn't it",
+                        'comma,separated,values'
+                        'trailing,comma,'
+                        ',']
+
+    def test_lilyblock_creation(self):
+        pass
+
+    def test_resize_x_larger(self):
+        pass
+
+    def test_resize_y_top_larger(self):
+        pass
+
+    def test_resize_y_bottom_larger(self):
+        pass
+
+    def test_resize_y_center_larger(self):
+        pass
+
+    def test_resize_y_top_smaller(self):
+        pass
+
+    def test_resize_y_bottom_smaller(self):
+        pass
+
+    def test_resize_y_center_smaller(self):
+        pass
+
+    def test_indexing(self):
+        pass
+
+    def test_length(self):
+        pass
+
+    def test_width(self):
+        pass
+
+    def test_height(self):
+        pass
+
+    def test_normalize(self):
+        pass
+
+    def test_concat(self):
+        pass
+
+    def test_append(self):
+        pass
+
+    def test_addition(self):
+        pass
+
+    def test_multiplication(self):
+        pass
+
+    def test_iteration(self):
+        pass
+
+    def test_wilt(self):
+        pass
+
+    def test_str(self):
+        pass
