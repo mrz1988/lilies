@@ -6,7 +6,7 @@ import unittest
 import math
 import sys
 import os
-from ..lilystring import grow, wilt
+from ..helpers import grow, wilt
 from ..lilyblock import LilyBlock, islilyblock
 
 class TestLilyBlock(unittest.TestCase):
