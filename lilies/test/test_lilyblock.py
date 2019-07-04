@@ -5,6 +5,7 @@ from builtins import range
 import unittest
 import math
 import sys
+import os
 from ..lilystring import grow, wilt
 from ..lilyblock import LilyBlock, islilyblock
 
@@ -15,15 +16,39 @@ class TestLilyBlock(unittest.TestCase):
                         'Mister John',
                         'mr. jOhn',
                         "iSn't it",
-                        'comma,separated,values'
-                        'trailing,comma,'
+                        'comma,separated,values',
+                        'trailing,comma,',
                         ',']
+        self.single_str = os.linesep.join(self.strings)
+        self.single_lily = grow(self.single_str)
 
-    def test_lilyblock_creation(self):
-        pass
+    def test_lilyblock_creation_list(self):
+        control = self.single_str
+        test = wilt(LilyBlock(self.strings))
+        self.assertEqual(control, test)
+
+    def test_lilyblock_creation_string(self):
+        control = self.single_str
+        test = wilt(LilyBlock(control))
+        self.assertEqual(control, test)
+
+    def test_lilyblock_creation_lilystring(self):
+        control = self.single_str
+        test = wilt(LilyBlock(self.single_lily))
+        self.assertEqual(control, test)
 
     def test_resize_x_larger(self):
-        pass
+        control_group = ['hello                  ',
+                         'dfDfEEFdfaC            ',
+                         'Mister John            ',
+                         'mr. jOhn               ',
+                         "iSn't it               ",
+                         'comma,separated,values ',
+                         'trailing,comma,        ',
+                         ',                      ']
+        control = os.linesep.join(control_group)
+        test = LilyBlock(self.single_str).resize_x(23)
+        self.assertEqual(control, wilt(test))
 
     def test_resize_y_top_larger(self):
         pass

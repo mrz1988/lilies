@@ -11,6 +11,7 @@ import sys
 import re
 import types
 
+from .base import LilyBase
 from .colorama_shim import match_code as MATCH
 from .colorama_shim import reset_code as RESET
 from .colors import TextColor
@@ -45,18 +46,21 @@ UNI_TO_ASCII = {
 }
 
 
-def wilt(s):
-    if isinstance(s, LilyString):
-        return s.u_plain()
-    else:
-        return str(s)
-
-
-def grow(s, *args, **kwargs):
+def lstr(s, *args, **kwargs):
     if isinstance(s, LilyString):
         return s
     else:
         return LilyString(s, *args, **kwargs)
+
+
+def _wlt(s):
+    """
+    For internal wilting.
+    Used for better organization and avoiding circular imports
+    """
+    if isinstance(s, LilyBase):
+        return s.wilt()
+    return str(s)
 
 
 def isstringish(obj):
@@ -69,7 +73,7 @@ def assert_stringish(obj):
         raise TypeError("Expected something string-like: " + repr(obj))
 
 
-class LilyString(object):
+class LilyString(LilyBase):
     def __init__(self, s='', color_str=''):
         self._pieces = []
         self._append(s, color_str)
@@ -94,13 +98,13 @@ class LilyString(object):
         return sum(map(len, self._pieces))
 
     def __int__(self):
-        return int(self.u_plain())
+        return int(self.wilt())
 
     def __long__(self):
-        return int(self.u_plain())
+        return int(self.wilt())
 
     def __float__(self):
-        return float(self.u_plain())
+        return float(self.wilt())
 
     def __getitem__(self, key):
         if isinstance(key, slice):
@@ -156,16 +160,16 @@ class LilyString(object):
         return self.__mul__(other)
 
     def __gt__(self, other):
-        return self.u_plain() > other
+        return self.wilt() > other
 
     def __lt__(self, other):
-        return self.u_plain() < other
+        return self.wilt() < other
 
     def __ge__(self, other):
-        return self.u_plain() >= other
+        return self.wilt() >= other
 
     def __le__(self, other):
-        return self.u_plain() <= other
+        return self.wilt() <= other
 
     def __eq__(self, other):
         return hash(self) == hash(other)
@@ -182,7 +186,7 @@ class LilyString(object):
             msg = other + " is not a required stringish object"
             raise TypeError(msg)
         if not isinstance(other, LilyString):
-            return other in wilt(self)
+            return other in self.wilt()
         len_self = len(self)
         len_other = len(other)
         if len_other == 0:
@@ -206,7 +210,10 @@ class LilyString(object):
         revd._flatten()
         return revd
 
-    def u_plain(self):
+    def wilt(self):
+        return self.wilt()
+
+    def wilt(self):
         sb = u''
         for piece in self._pieces:
             sb += piece.text
@@ -219,10 +226,10 @@ class LilyString(object):
         return sb
 
     def is_text(self, text):
-        return self.u_plain() == wilt(text)
+        return self.wilt() == _wlt(text)
 
     def isnt_text(self, text):
-        return self.u_plain() != wilt(text)
+        return self.wilt() != _wlt(text)
 
     def resize(self, size, justify='left', fillchar=' ',
                l_fill_clr=MATCH, r_fill_clr=MATCH, add_elipsis=False,
@@ -275,7 +282,7 @@ class LilyString(object):
         if len(fillchar) > 1:
             raise TypeError("fillchar must be char, not str")
         if isinstance(fillchar, LilyString):
-            return fillchar.u_plain()
+            return fillchar.wilt()
         return fillchar
 
     def _match_and_validate_color(self, color, index=None):
@@ -336,7 +343,7 @@ class LilyString(object):
         self._pieces = newpieces
 
     def _getslice(self, sliceobj):
-        chars = self.u_plain()
+        chars = self.wilt()
         ixs = list(range(*sliceobj.indices(len(chars))))
         _new = LilyString()
         for i in ixs:
@@ -348,7 +355,7 @@ class LilyString(object):
         return self.color_chars([index], *args, **kwargs)
 
     def color_chars(self, indices, color_str=''):
-        chars = self.u_plain()
+        chars = self.wilt()
         ixs = sorted(indices)
         _new = LilyString()
         last_index = 0
@@ -363,7 +370,7 @@ class LilyString(object):
         return _new
 
     def color_regex(self, pattern, color_str='', flags=0, num=0):
-        chars = self.u_plain()
+        chars = self.wilt()
         if num == 1:
             m = [re.match(pattern, chars, flags)]
         else:
@@ -382,18 +389,21 @@ class LilyString(object):
 
     def join(self, components):
         if len(components) <= 1:
-            if isstringish(components):
-                return grow(components)
-            return grow(components[0])
+            s = components[0]
+            if isinstance(s, LilyString):
+                return s
+            if isinstance(s, (string_types,)):
+                return LilyString(s)
+            raise TypeError("Was not a stringish type: " + repr(s))
         new_comps = components[0]
-        _copy = deepcopy(self)
+        copy = deepcopy(self)
         for i in range(1, len(components)):
-            new_comps += _copy + components[i]
+            new_comps += copy + components[i]
         return new_comps
 
     def split(self, sep=None, maxsplit=-1):
         if isinstance(sep, LilyString):
-            sep = wilt(sep)
+            sep = sep.wilt()
         split_pieces = []
         # Split each string piece individually, storing resulting LilyString
         #   sets in split_pieces
@@ -408,11 +418,11 @@ class LilyString(object):
                     split_times = maxsplit - prev_splits
                     split_piece = piece.text.split(sep, split_times)
 
-            split_piece = [grow(p, piece_color) for p in split_piece]
+            split_piece = [LilyString(p, piece_color) for p in split_piece]
             split_pieces.append(split_piece)
 
         if len(split_pieces) == 0:
-            return [] if sep is None else [grow('')]
+            return [] if sep is None else [LilyString('')]
 
         output = split_pieces[0]
         for i in range(1, len(split_pieces)):
@@ -424,12 +434,12 @@ class LilyString(object):
         return output
 
     def find(self, s, start=None, end=None):
-        s = wilt(s)
-        return self.u_plain().find(s, start, end)
+        s = _wlt(s)
+        return self.wilt().find(s, start, end)
 
     def rfind(self, s, start=None, end=None):
-        s = wilt(s)
-        return self.u_plain().rfind(s, start, end)
+        s = _wlt(s)
+        return self.wilt().rfind(s, start, end)
 
     def lower(self):
         _new = deepcopy(self)
@@ -475,34 +485,34 @@ class LilyString(object):
         return self.lstrip(chars).rstrip(chars)
 
     def count(self, sub, *args, **kwargs):
-        return self.u_plain().count(wilt(sub), *args, **kwargs)
+        return self.wilt().count(_wlt(sub), *args, **kwargs)
 
     def startswith(self, prefix, *args, **kwargs):
-        return self.u_plain().startswith(wilt(prefix), *args, **kwargs)
+        return self.wilt().startswith(_wlt(prefix), *args, **kwargs)
 
     def endswith(self, suffix, *args, **kwargs):
-        return self.u_plain().endswith(wilt(suffix), *args, **kwargs)
+        return self.wilt().endswith(_wlt(suffix), *args, **kwargs)
 
     def isalnum(self):
-        return self.u_plain().isalnum()
+        return self.wilt().isalnum()
 
     def isalpha(self):
-        return self.u_plain().isalpha()
+        return self.wilt().isalpha()
 
     def isdigit(self):
-        return self.u_plain().isdigit()
+        return self.wilt().isdigit()
 
     def islower(self):
-        return self.u_plain().islower()
+        return self.wilt().islower()
 
     def isspace(self):
-        return self.u_plain().isspace()
+        return self.wilt().isspace()
 
     def istitle(self):
-        return self.u_plain().istitle()
+        return self.wilt().istitle()
 
     def isupper(self):
-        return self.u_plain().isupper()
+        return self.wilt().isupper()
 
     def get_color(self):
         if len(self._pieces) == 0:
@@ -524,7 +534,7 @@ class LilyString(object):
         new = deepcopy(self)
         if len(self._pieces) == 0:
             return new
-        text = self.u_plain()
+        text = self.wilt()
         new._pieces = [LilyStringPiece(text, TextColor(color_str))]
         return new
 

@@ -3,7 +3,15 @@ from copy import deepcopy
 from builtins import map
 from builtins import object
 from future.moves.itertools import zip_longest
-from .lilystring import grow, wilt, isstringish, LilyString
+from .lilystring import lstr, isstringish, LilyString
+
+
+def block(obj, *args, **kwargs):
+    if isinstance(obj, LilyBlock):
+        return obj
+    else:
+        return LilyBlock(obj, *args, **kwargs)
+
 
 def islilyblock(obj):
     return isinstance(obj, LilyBlock)
@@ -22,7 +30,7 @@ class LilyBlock(object):
             rows = [rows]
 
         self._endl = newline_char
-        rows = list(map(grow, rows))
+        rows = list(map(lstr, rows))
 
         split_rows = []
         for row in rows:
@@ -105,7 +113,7 @@ class LilyBlock(object):
     def append(self, row):
         split_row = row.split(self._endl)
         rows = deepcopy(self._rows) + split_row
-        return LilyBlock(list(map(grow, rows)))
+        return LilyBlock(list(map(lstr, rows)))
 
     def concat(self, lilyblock, squash=False):
         assert_lilyblock(lilyblock)
@@ -114,7 +122,7 @@ class LilyBlock(object):
             width = self.width()
             rows = [s.resize(width) for s in rows]
         other_rows = lilyblock._copy_rows()
-        zipped = zip_longest(rows, other_rows, fillvalue=grow(''))
+        zipped = zip_longest(rows, other_rows, fillvalue=lstr(''))
         new_rows = [r[0] + r[1] for r in zipped]
         return LilyBlock(new_rows)
 
@@ -144,7 +152,7 @@ class LilyBlock(object):
                 delta = amount - len(trimmed_rows)
                 if not isinstance(fillchar, LilyString):
                     color = trimmed_rows[0].get_color()
-                    fillchar = grow(fillchar, color)
+                    fillchar = lstr(fillchar, color)
                 trimmed_rows = [fillchar] * delta + trimmed_rows
             return LilyBlock(trimmed_rows)
         else: #assume top 'cause whatever
@@ -153,7 +161,7 @@ class LilyBlock(object):
                 delta = amount - len(trimmed_rows)
                 if not isinstance(fillchar, LilyString):
                     color = trimmed_rows[-1].get_color()
-                    fillchar = grow(fillchar, color)
+                    fillchar = lstr(fillchar, color)
                 trimmed_rows += [fillchar] * delta
             return LilyBlock(trimmed_rows)
 
@@ -167,7 +175,7 @@ class LilyBlock(object):
         return self.resize_x(self.width())
 
     def to_lilystring(self):
-        lily = grow(self._endl)
+        lily = lstr(self._endl)
         return lily.join(self._copy_rows())
 
     def color(self, color_str):
