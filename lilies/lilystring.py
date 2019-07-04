@@ -211,19 +211,13 @@ class LilyString(LilyBase):
         return revd
 
     def wilt(self):
-        return self.wilt()
-
-    def wilt(self):
         sb = u''
         for piece in self._pieces:
             sb += piece.text
         return sb
 
-    def plain(self):
-        sb = ''
-        for piece in self._pieces:
-            sb += piece.decoded()
-        return sb
+    def add_border(self, border_style='line'):
+        pass
 
     def is_text(self, text):
         return self.wilt() == _wlt(text)

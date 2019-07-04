@@ -3,6 +3,7 @@ from copy import deepcopy
 from builtins import map
 from builtins import object
 from future.moves.itertools import zip_longest
+from .base import LilyBase
 from .lilystring import lstr, isstringish, LilyString
 
 
@@ -22,7 +23,7 @@ def assert_lilyblock(obj):
         raise TypeError("Expected LilyBlock: " + repr(obj))
 
 
-class LilyBlock(object):
+class LilyBlock(LilyBase):
     def __init__(self, rows=[], newline_char=os.linesep):
         if isstringish(rows):
             rows = rows.split(newline_char)
@@ -105,10 +106,12 @@ class LilyBlock(object):
     def _copy_rows(self):
         return deepcopy(self._rows)
 
-    # This should probably implement a ton of features
-    # that already exist in LilyString, but for 2 dimensions.
+    def wilt(self):
+        rows = map(lambda r: r.wilt(), self._rows)
+        return self._endl.join(rows)
 
-    # Focus more on vertical justification, etc
+    def add_border(self, border_style='line'):
+        pass
 
     def append(self, row):
         split_row = row.split(self._endl)

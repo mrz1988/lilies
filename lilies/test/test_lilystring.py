@@ -5,7 +5,7 @@ from builtins import range
 import unittest
 import math
 import sys
-from ..lilystring import grow, wilt
+from ..helpers import grow, wilt
 from ..lilystring import LilyStringError, InvalidInputError, LilyStringPiece
 
 class TestLilyString(unittest.TestCase):
@@ -328,6 +328,31 @@ class TestLilyString(unittest.TestCase):
             self.assertEqual(len(control), len(test))
             for i in range(len(control)):
                 self.assertEqual(control[i], wilt(test[i]))
+
+    def test_join_on_empty_str(self):
+        control = ''.join(self.strings)
+        test = wilt(grow('').join(self.strings))
+        self.assertEqual(control, test)
+
+    def test_join_on_commas(self):
+        control = ','.join(self.strings)
+        test = wilt(grow(',').join(self.strings))
+        self.assertEqual(control, test)
+
+    def test_join_nothing(self):
+        control = ','.join([])
+        test = wilt(grow(',').join([]))
+        self.assertEqual(control, test)
+
+    def test_join_single_str(self):
+        control = ','.join(["hey"])
+        test = wilt(grow(',').join(["hey"]))
+        self.assertEqual(control, test)
+
+    def test_join_single_lily(self):
+        control = ','.join(["hey"])
+        test = wilt(grow(',').join([grow("hey")]))
+        self.assertEqual(control, test)
 
     def test_iadd(self):
         # checking that this behaves almost like
