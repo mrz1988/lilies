@@ -1,9 +1,9 @@
-from builtins import map
-from builtins import object
 import os
-from copy import deepcopy
 # FIXME: This needs to be izip_longest in 2.7
 from itertools import zip_longest
+from copy import deepcopy
+from builtins import map
+from builtins import object
 from .lilystring import grow, wilt, isstringish, LilyString
 
 def islilyblock(obj):
@@ -143,8 +143,12 @@ class LilyBlock(object):
 
     def resize_y(self, amount, justify='top', fillchar=' '):
         if justify == 'center':
-            #FIXME: Needs doin'
-            pass
+            cur_size = len(self._rows)
+            delta = cur_size - amount
+            top_delta = delta // 2
+            resize_step1 = self.resize_y(cur_size + top_delta,
+                                         'top', fillchar)
+            return resize_step1.resize_y(amount, justify, fillchar)
         elif justify == 'bottom'
             trimmed_rows = self._copy_rows()[amount:]
             if len(trimmed_rows) < amount:
