@@ -51,22 +51,86 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, wilt(test))
 
     def test_resize_y_top_larger(self):
-        pass
+        control_group = ['hello',
+                         'dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values',
+                         'trailing,comma,',
+                         ',',
+                         '',
+                         '',
+                         '']
+        control = os.linesep.join(control_group)
+        test = LilyBlock(self.single_str).resize_y(11, 'top')
+        self.assertEqual(control, wilt(test))
 
     def test_resize_y_bottom_larger(self):
-        pass
+        control_group = ['',
+                         '',
+                         'hello',
+                         'dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values',
+                         'trailing,comma,',
+                         ',']
+        control = os.linesep.join(control_group)
+        test = LilyBlock(self.single_str).resize_y(10, 'bottom')
+        self.assertEqual(control, wilt(test))
 
     def test_resize_y_center_larger(self):
-        pass
+        control_group = ['',
+                         '',
+                         'hello',
+                         'dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values',
+                         'trailing,comma,',
+                         ',',
+                         '',
+                         '',
+                         '']
+        control = os.linesep.join(control_group)
+        test = LilyBlock(self.single_str).resize_y(11, 'center')
+        self.assertEqual(control, wilt(test))
 
     def test_resize_y_top_smaller(self):
-        pass
+        control_group = ['hello',
+                         'dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values']
+        control = os.linesep.join(control_group)
+        test = LilyBlock(self.single_str).resize_y(6, 'top')
+        self.assertEqual(control, wilt(test))
 
     def test_resize_y_bottom_smaller(self):
-        pass
+        control_group = ['dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values',
+                         'trailing,comma,',
+                         ',']
+        control = os.linesep.join(control_group)
+        test = LilyBlock(self.single_str).resize_y(7, 'bottom')
+        self.assertEqual(control, wilt(test))
 
     def test_resize_y_center_smaller(self):
-        pass
+        control_group = ['dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values']
+        control = os.linesep.join(control_group)
+        test = LilyBlock(self.single_str).resize_y(5, 'center')
+        self.assertEqual(control, wilt(test))
 
     def test_indexing(self):
         pass

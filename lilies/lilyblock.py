@@ -66,7 +66,7 @@ class LilyBlock(LilyBase):
         if not isinstance(other, int):
             raise TypeError("can't multiply sequence by non-int")
         if other < 1:
-            return LilyString()
+            return LilyBlock()
         new = LilyBlock(self._copy_rows())
         for i in range(other - 1):
             new.concat(self)
@@ -82,16 +82,16 @@ class LilyBlock(LilyBase):
         return self.__mul__(other)
 
     def __gt__(self, other):
-        return self.u_plain() > other
+        return self.wilt() > other
 
     def __lt__(self, other):
-        return self.u_plain() < other
+        return self.wilt() < other
 
     def __ge__(self, other):
-        return self.u_plain() >= other
+        return self.wilt() >= other
 
     def __le__(self, other):
-        return self.u_plain() <= other
+        return self.wilt() <= other
 
     def __eq__(self, other):
         return hash(self) == hash(other)
@@ -112,7 +112,7 @@ class LilyBlock(LilyBase):
         return False
 
     def wilt(self):
-        rows = map(lambda r: r.wilt(), self._rows)
+        rows = list(map(lambda r: r.wilt(), self._rows))
         return self._endl.join(rows)
 
     def add_border(self, border_style='line'):
@@ -146,36 +146,30 @@ class LilyBlock(LilyBase):
         rows = map(str_resize, rows)
         return LilyBlock(rows)
 
-    def resize_y(self, amount, justify='top', fillchar=' '):
+    def resize_y(self, amount, justify='top'):
         if justify == 'center':
             cur_size = len(self._rows)
             delta = cur_size - amount
             top_delta = delta // 2
-            resize_step1 = self.resize_y(cur_size + top_delta,
-                                         'top', fillchar)
-            return resize_step1.resize_y(amount, justify, fillchar)
+            resize_step1 = self.resize_y(cur_size + top_delta, 'top')
+            return resize_step1.resize_y(amount, 'bottom')
         elif justify == 'bottom':
-            trimmed_rows = self._copy_rows()[amount:]
-            if len(trimmed_rows) < amount:
-                delta = amount - len(trimmed_rows)
-                if not isinstance(fillchar, LilyString):
-                    color = trimmed_rows[0].get_color()
-                    fillchar = lstr(fillchar, color)
-                trimmed_rows = [fillchar] * delta + trimmed_rows
-            return LilyBlock(trimmed_rows)
+            rows = self._copy_rows()
+            delta = amount - len(rows)
+            if delta < 0:
+                rows = rows[abs(delta):]
+                return LilyBlock(rows)
+            rows = ([''] * delta) + rows
+            return LilyBlock(rows)
         else: #assume top 'cause whatever
             trimmed_rows = self._copy_rows()[:amount]
             if len(trimmed_rows) < amount:
                 delta = amount - len(trimmed_rows)
-                if not isinstance(fillchar, LilyString):
-                    color = trimmed_rows[-1].get_color()
-                    fillchar = lstr(fillchar, color)
-                trimmed_rows += [fillchar] * delta
+                trimmed_rows += [''] * delta
             return LilyBlock(trimmed_rows)
 
-
     def resize(self, x, y, justify_x='left', justify_y='top', **kwargs):
-        y_resized = self.resize_y(y, justify=justify_y, **kwargs)
+        y_resized = self.resize_y(y, justify=justify_y)
         resized = y_resized.resize_x(x, justify=justify_x, **kwargs)
         return resized
 
