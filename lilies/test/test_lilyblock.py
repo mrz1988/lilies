@@ -296,3 +296,33 @@ class TestLilyBlock(unittest.TestCase):
         test2 = block.wilt()
         self.assertEqual(control, test1)
         self.assertEqual(control, test2)
+
+    def test_lstrip_with_no_chars(self):
+        pass
+
+    def test_lstrip_with_chars(self):
+        pass
+
+    def test_rstrip_with_no_chars(self):
+        pass
+
+    def test_rstrip_with_chars(self):
+        pass
+
+    def test_tstrip_with_no_chars(self):
+        pass
+
+    def test_tstrip_with_chars(self):
+        pass
+
+    def test_bstrip_with_no_chars(self):
+        pass
+
+    def test_bstrip_with_chars(self):
+        pass
+
+    def test_strip_with_no_chars(self):
+        pass
+
+    def test_strip_with_chars(self):
+        pass
