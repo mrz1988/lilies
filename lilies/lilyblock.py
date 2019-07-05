@@ -112,7 +112,7 @@ class LilyBlock(LilyBase):
         return False
 
     def wilt(self):
-        rows = list(map(lambda r: r.wilt(), self._rows))
+        rows = map(lambda r: r.wilt(), self._rows)
         return self._endl.join(rows)
 
     def add_border(self, border_style='line'):
@@ -149,10 +149,19 @@ class LilyBlock(LilyBase):
     def resize_y(self, amount, justify='top'):
         if justify == 'center':
             cur_size = len(self._rows)
-            delta = cur_size - amount
-            top_delta = delta // 2
-            resize_step1 = self.resize_y(cur_size + top_delta, 'top')
-            return resize_step1.resize_y(amount, 'bottom')
+            delta = amount - cur_size
+
+            # We want the top half to always have equal or less change,
+            # Expanding or contracting by an odd number will cause the
+            # Lower rows to be affected more than the top rows.
+            # Python will always round remainders toward negative infinity.
+            # Since we want it rounded towards 0, the positive remainder 1,
+            # if it exists, should get added with the quotient.
+            top_delta = delta // 2 if delta > 0 else sum(divmod(delta, 2))
+
+            # top_delta means change to the top, justify to the _bottom_.
+            resize_step1 = self.resize_y(cur_size + top_delta, 'bottom')
+            return resize_step1.resize_y(amount, 'top')
         elif justify == 'bottom':
             rows = self._copy_rows()
             delta = amount - len(rows)
