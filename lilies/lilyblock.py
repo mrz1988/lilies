@@ -49,6 +49,13 @@ class LilyBlock(LilyBase):
     def __repr__(self):
         return self._endl.join(["c'''", self.__str__(), "'''"])
 
+    def __getitem__(self, key):
+        if not (isinstance(key, slice) or isinstance(key, int)):
+            raise TypeError("Invalid argument type, looking for int or slice")
+
+        sliced = self._copy_rows().__getitem__(key)
+        return LilyBlock(sliced)
+
     def __iter__(self):
         for row in self._rows:
             yield row

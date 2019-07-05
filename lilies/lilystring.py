@@ -116,7 +116,7 @@ class LilyString(LilyBase):
         elif isinstance(key, int):
             slice_obj = slice(key, key + 1, None)
         else:
-            raise TypeError("Invalid argument type")
+            raise TypeError("Invalid argument type, looking for int or slice")
 
         return self._getslice(slice_obj)
 

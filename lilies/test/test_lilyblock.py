@@ -133,16 +133,67 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, wilt(test))
 
     def test_indexing(self):
-        pass
+        control1 = 'hello'
+        control2 = 'comma,separated,values'
+        block = LilyBlock(self.single_str)
+        test1 = wilt(block[0])
+        test2 = wilt(block[-3])
+        self.assertEqual(control1, test1)
+        self.assertEqual(control2, test2)
+
+    def test_slicing_subset1(self):
+        control_group = ['hello',
+                         'dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block[:4])
+        self.assertEqual(control, test)
+
+    def test_slicing_subset2(self):
+        control_group = ['dfDfEEFdfaC',
+                         'Mister John']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block[1:3])
+        self.assertEqual(control, test)
+
+    def test_slicing_stepwise(self):
+        control_group = ['hello',
+                         'Mister John',
+                         "iSn't it",
+                         'trailing,comma,']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block[::2])
+        self.assertEqual(control, test)
+
+    def test_slicing_reverse(self):
+        control_group = [',',
+                         'trailing,comma,',
+                         'comma,separated,values',
+                         "iSn't it",
+                         'mr. jOhn',
+                         'Mister John',
+                         'dfDfEEFdfaC',
+                         'hello']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block[::-1])
+        self.assertEqual(control, test)
 
     def test_length(self):
-        pass
+        block = LilyBlock(self.single_str)
+        self.assertEqual(81, len(block))
 
     def test_width(self):
-        pass
+        block = LilyBlock(self.single_str)
+        self.assertEqual(22, block.width())
 
     def test_height(self):
-        pass
+        block = LilyBlock(self.single_str)
+        self.assertEqual(8, block.height())
 
     def test_normalize(self):
         pass
