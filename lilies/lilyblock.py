@@ -184,10 +184,15 @@ class LilyBlock(LilyBase):
                 trimmed_rows += [''] * delta
             return LilyBlock(trimmed_rows)
 
-    def resize(self, x, y, justify_x='left', justify_y='top', **kwargs):
-        y_resized = self.resize_y(y, justify=justify_y)
-        resized = y_resized.resize_x(x, justify=justify_x, **kwargs)
-        return resized
+    def resize(self, x=-1, y=-1, justify_x='left', justify_y='top', **kwargs):
+        if (y == -1):
+            y_resized = LilyBlock(self._copy_rows())
+        else:
+            y_resized = self.resize_y(y, justify=justify_y)
+        if (x == -1):
+            return y_resized
+        else:
+            return y_resized.resize_x(x, justify=justify_x, **kwargs)
 
     def normalize(self):
         return self.resize_x(self.width())
