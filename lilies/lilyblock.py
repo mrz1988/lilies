@@ -76,7 +76,7 @@ class LilyBlock(LilyBase):
             return LilyBlock()
         new = LilyBlock(self._copy_rows())
         for i in range(other - 1):
-            new.concat(self)
+            new = new.concat(self)
         return new
 
     def __rmul__(self, other):

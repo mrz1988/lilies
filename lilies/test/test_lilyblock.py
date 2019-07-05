@@ -196,25 +196,103 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(8, block.height())
 
     def test_normalize(self):
-        pass
+        control_group = ['hello                 ',
+                         'dfDfEEFdfaC           ',
+                         'Mister John           ',
+                         'mr. jOhn              ',
+                         "iSn't it              ",
+                         'comma,separated,values',
+                         'trailing,comma,       ',
+                         ',                     ']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block.normalize())
+        self.assertEqual(control, test)
 
-    def test_concat(self):
-        pass
+    def test_concat_without_squash(self):
+        control_group = ['hello                 hello',
+                         'dfDfEEFdfaC           dfDfEEFdfaC',
+                         'Mister John           Mister John',
+                         'mr. jOhn              mr. jOhn',
+                         "iSn't it              iSn't it",
+                         'comma,separated,valuescomma,separated,values',
+                         'trailing,comma,       trailing,comma,',
+                         ',                     ,']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block.concat(block))
+        self.assertEqual(control, test)
+
+    def test_concat_with_squash(self):
+        control_group = ['hellohello',
+                         'dfDfEEFdfaCdfDfEEFdfaC',
+                         'Mister JohnMister John',
+                         'mr. jOhnmr. jOhn',
+                         "iSn't itiSn't it",
+                         'comma,separated,valuescomma,separated,values',
+                         'trailing,comma,trailing,comma,',
+                         ',,']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block.concat(block, squash=True))
+        self.assertEqual(control, test)
 
     def test_append(self):
-        pass
+        new_row = 'new row!'
+        control_group = ['hello',
+                         'dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values',
+                         'trailing,comma,',
+                         ',',
+                         new_row]
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block.append(new_row))
+        self.assertEqual(control, test)
 
     def test_addition(self):
-        pass
+        control_group = ['hello                 hello',
+                         'dfDfEEFdfaC           dfDfEEFdfaC',
+                         'Mister John           Mister John',
+                         'mr. jOhn              mr. jOhn',
+                         "iSn't it              iSn't it",
+                         'comma,separated,valuescomma,separated,values',
+                         'trailing,comma,       trailing,comma,',
+                         ',                     ,']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block + block)
+        self.assertEqual(control, test)
 
     def test_multiplication(self):
-        pass
-
-    def test_iteration(self):
-        pass
+        control_group = ['hello                 hello                 hello',
+                         'dfDfEEFdfaC           dfDfEEFdfaC           dfDfEEFdfaC',
+                         'Mister John           Mister John           Mister John',
+                         'mr. jOhn              mr. jOhn              mr. jOhn',
+                         "iSn't it              iSn't it              iSn't it",
+                         'comma,separated,valuescomma,separated,valuescomma,separated,values',
+                         'trailing,comma,       trailing,comma,       trailing,comma,',
+                         ',                     ,                     ,']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block * 3)
+        self.assertEqual(control, test)
 
     def test_wilt(self):
-        pass
-
-    def test_str(self):
-        pass
+        control_group = ['hello',
+                         'dfDfEEFdfaC',
+                         'Mister John',
+                         'mr. jOhn',
+                         "iSn't it",
+                         'comma,separated,values',
+                         'trailing,comma,',
+                         ',']
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str, 'red')
+        test1 = wilt(block)
+        test2 = block.wilt()
+        self.assertEqual(control, test1)
+        self.assertEqual(control, test2)
