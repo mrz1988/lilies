@@ -2,9 +2,9 @@ import unittest
 import re
 from ..helpers import grow
 
-def run_tests(pattern='.*', verbosity=1):
+def run_tests(pattern='.*', contains='', verbosity=1):
     full_suite = unittest.TestLoader().discover('.')
-    suite = _filter_tests(full_suite, pattern)
+    suite = _filter_tests(full_suite, pattern, contains)
     runner = unittest.TextTestRunner(verbosity=verbosity)
     all_passed = runner.run(suite).wasSuccessful()
     if all_passed:
@@ -14,11 +14,13 @@ def run_tests(pattern='.*', verbosity=1):
     return all_passed
 
 
-def _filter_tests(suite, pattern):
+def _filter_tests(suite, pattern, contains):
     regex = re.compile(pattern)
     new_suite = unittest.TestSuite()
     for test in _list_of_tests(suite):
-        if regex.match(test.id()):
+        id = test.id()
+        matches = regex.match(id) and contains in id
+        if matches:
             new_suite.addTest(test)
     return new_suite
 

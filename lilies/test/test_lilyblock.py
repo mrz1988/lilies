@@ -96,7 +96,7 @@ class TestLilyBlock(unittest.TestCase):
                          '',
                          '']
         control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_y(11, 'center')
+        test = LilyBlock(self.single_str).resize_y(13, 'center')
         self.assertEqual(control, wilt(test))
 
     def test_resize_y_top_smaller(self):
