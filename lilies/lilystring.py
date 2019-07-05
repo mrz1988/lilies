@@ -389,7 +389,11 @@ class LilyString(LilyBase):
         self._pieces.append(LilyStringPiece(s, TextColor(color_str)))
 
     def join(self, components):
-        if len(components) <= 1:
+        if not hasattr(components, '__iter__'):
+            raise TypeError('can only join an iterable')
+        if len(components) == 0:
+            return LilyString()
+        if len(components) == 1:
             s = components[0]
             if isinstance(s, LilyString):
                 return s

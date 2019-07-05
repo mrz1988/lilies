@@ -329,6 +329,10 @@ class TestLilyString(unittest.TestCase):
             for i in range(len(control)):
                 self.assertEqual(control[i], wilt(test[i]))
 
+    def test_join_on_bad_input(self):
+        with self.assertRaises(TypeError):
+            grow(',').join(5)
+
     def test_join_on_empty_str(self):
         control = ''.join(self.strings)
         test = wilt(grow('').join(self.strings))
