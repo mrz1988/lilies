@@ -11,6 +11,7 @@ def run_tests(pattern='.*', contains='', verbosity=1):
         print(grow("Testing passed!", 'green'))
     else:
         print(grow("Testing failed. See the output above.", 'red'))
+    print()
     return all_passed
 
 
