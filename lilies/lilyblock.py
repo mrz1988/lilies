@@ -122,9 +122,6 @@ class LilyBlock(LilyBase):
         rows = map(lambda r: r.wilt(), self._rows)
         return self._endl.join(rows)
 
-    def add_border(self, border_style='line'):
-        pass
-
     def append(self, row):
         split_row = row.split(self._endl)
         rows = deepcopy(self._rows) + split_row
@@ -211,18 +208,43 @@ class LilyBlock(LilyBase):
         colored = lily.color_regex(pattern, color_str, flags, num)
         return LilyBlock(colored)
 
+    def _map_rebuild(self, func):
+        rows = self._copy_rows()
+        mapped = map(func, rows)
+        return LilyBlock(mapped)
+
+    def _vstrip_by_iter(self, iter, chars):
+        strip_complete = False
+        for row in iter:
+            if strip_complete:
+                yield row
+            stripped = row.strip(chars)
+            if len(stripped) != 0:
+                strip_complete = True
+
     def tstrip(self, chars=None):
-        pass
+        rows = self._vstrip_by_iter(self._copy_rows(), chars)
+        return LilyBlock(rows)
 
     def bstrip(self, chars=None):
-        pass
+        rows = self._vstrip_by_iter(self._copy_rows()[::-1], chars)
+        return LilyBlock(list(rows)[::-1])
 
     def lstrip(self, chars=None):
-        pass
+        func = lambda s: s.lstrip(chars)
+        return self._map_rebuild(func)
 
     def rstrip(self, chars=None):
-        pass
+        func = lambda s: s.rstrip(chars)
+        return self._map_rebuild(func)
+
+    def strip_x(self, chars=None):
+        func = lambda s: s.strip(chars)
+        return self._map_rebuild(func)
+
+    def strip_y(self, chars=None):
+        return self.tstrip(chars).bstrip(chars)
 
     def strip(self, x=True, y=True, chars=None):
-        pass
-
+        stripped = self.strip_x(chars) if x else self
+        return stripped.strip_y(chars) if y else LilyBlock(self._copy_rows())

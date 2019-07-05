@@ -220,9 +220,6 @@ class LilyString(LilyBase):
             sb += piece.text
         return sb
 
-    def add_border(self, border_style='line'):
-        pass
-
     def _isstringish(self):
         return True
 
