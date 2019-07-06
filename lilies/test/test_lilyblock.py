@@ -290,10 +290,40 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, test)
 
     def test_append_block_default(self):
-        pass
+        control_group = [
+            "hello",
+            "dfDfEEFdfaC",
+            "Mister John",
+            "mr. jOhn",
+            "iSn't it",
+            "comma,separated,values",
+            "trailing,comma,",
+            ",",
+            "a",
+            "b",
+            "c",
+        ]
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block.append(self.small_block))
+        self.assertEqual(control, test)
 
     def test_append_lilystring_default(self):
-        pass
+        control_group = [
+            "hello",
+            "dfDfEEFdfaC",
+            "Mister John",
+            "mr. jOhn",
+            "iSn't it",
+            "comma,separated,values",
+            "trailing,comma,",
+            ",",
+            "a lilystring",
+        ]
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block.append(grow("a lilystring", "red")))
+        self.assertEqual(control, test)
 
     def test_append_string_justify(self):
         pass
