@@ -3,8 +3,8 @@
 # By: Matt Zychowski (copyright 2014-2019)
 #
 # A library wrapped around colorama for using colored strings in the terminal
-# window.  Provides advanced manipulation of colored strings, including accurate
-# slicing.
+# window.  Provides advanced manipulation of colored strings, including
+# accurate slicing.
 #
 ##########################################################################
 

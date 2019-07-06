@@ -7,9 +7,7 @@ from builtins import object
 from future.utils import string_types
 from copy import deepcopy
 import os
-import sys
 import re
-import types
 
 from .base import LilyBase
 from .colorama_shim import match_code as MATCH
@@ -222,6 +220,9 @@ class LilyString(LilyBase):
 
     def _isstringish(self):
         return True
+
+    def _isblockish(self):
+        return False
 
     def is_text(self, text):
         return self.wilt() == _wlt(text)

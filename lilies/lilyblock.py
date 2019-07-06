@@ -1,21 +1,20 @@
 import os
 from copy import deepcopy
 from builtins import map
-from builtins import object
 from future.moves.itertools import zip_longest
 from .base import LilyBase
-from .lilystring import lstr, isstringish, LilyString
+from .lilystring import lstr, isstringish
 
 
 def block(obj, *args, **kwargs):
     if isinstance(obj, LilyBlock):
-        return obj
-    else:
-        return LilyBlock(obj, *args, **kwargs)
+        if obj._isblockish():
+            return obj
+    return LilyBlock(obj, *args, **kwargs)
 
 
 def islilyblock(obj):
-    return isinstance(obj, LilyBlock)
+    return isinstance(obj, LilyBlock) and obj._isblockish()
 
 
 def assert_lilyblock(obj):
@@ -43,9 +42,6 @@ class LilyBlock(LilyBase):
 
     def __str__(self):
         return self._endl.join(map(str, self._rows))
-
-    def __unicode__(self):
-        return self._endl.join(map(unicode, self._rows))
 
     def __repr__(self):
         return "c'''" + self.__str__() + "'''"
@@ -118,6 +114,9 @@ class LilyBlock(LilyBase):
 
     def _isstringish(self):
         return False
+
+    def _isblockish(self):
+        return True
 
     def wilt(self):
         rows = map(lambda r: r.wilt(), self._rows)

@@ -1,13 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from builtins import str
-from builtins import range
 import unittest
-import math
-import sys
 import os
 from ..helpers import grow, wilt
-from ..lilyblock import LilyBlock, islilyblock
+from ..lilyblock import LilyBlock
 
 
 class TestLilyBlock(unittest.TestCase):
@@ -290,7 +286,8 @@ class TestLilyBlock(unittest.TestCase):
             'Mister John           Mister John           Mister John',
             'mr. jOhn              mr. jOhn              mr. jOhn',
             "iSn't it              iSn't it              iSn't it",
-            'comma,separated,valuescomma,separated,valuescomma,separated,values',
+            'comma,separated,valuescomma,separated,values' +
+            'comma,separated,values',
             'trailing,comma,       trailing,comma,       trailing,comma,',
             ',                     ,                     ,']
         control = os.linesep.join(control_group)

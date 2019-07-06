@@ -4,7 +4,6 @@ from builtins import str
 from builtins import range
 import unittest
 import math
-import sys
 from ..helpers import grow, wilt
 from ..lilystring import LilyStringError, InvalidInputError, LilyStringPiece
 
@@ -434,15 +433,15 @@ class TestLilyString(unittest.TestCase):
     def test_contains_handles_bad_input(self):
         p = grow("hello, world!", 'red')
         with self.assertRaises(TypeError):
-            temp = 0 in p
+            0 in p
         with self.assertRaises(TypeError):
-            temp = 1.2 in p
+            1.2 in p
         with self.assertRaises(TypeError):
-            temp = [] in p
+            [] in p
         with self.assertRaises(TypeError):
-            temp = None in p
+            None in p
         with self.assertRaises(TypeError):
-            temp = {} in p
+            {} in p
 
     def test_contains_works_with_python_strings(self):
         p = grow("hello, world!", 'red')

@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from builtins import range
 from builtins import object
-from .colors import TextColor
 from .lilystring import grow
 
 SINGLE_LINE = {
