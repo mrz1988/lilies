@@ -196,8 +196,8 @@ class LilyBlock(LilyBase):
         else:
             return y_resized.resize_x(x, justify=justify_x, **kwargs)
 
-    def normalize(self):
-        return self.resize_x(self.width())
+    def normalize(self, justify='left'):
+        return self.resize_x(self.width(), justify=justify)
 
     def to_lilystring(self):
         lily = lstr(self._endl)
