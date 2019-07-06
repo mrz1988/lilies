@@ -312,7 +312,17 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, test2)
 
     def test_lstrip_with_no_chars(self):
-        pass
+        control_group = ['',
+                         '',
+                         'xy  abcd  xy    ',
+                         'abcd',
+                         'abcdxyyy',
+                         'xyxyabcd   ',
+                         'xxxx',
+                         '']
+        control = os.linesep.join(control_group)
+        test = self.padded_block.lstrip()
+        self.assertEqual(control, wilt(test))
 
     def test_lstrip_with_chars(self):
         control_group1 = ['',
@@ -338,10 +348,18 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control1, wilt(test1))
         self.assertEqual(control2, wilt(test2))
 
-        pass
-
     def test_rstrip_with_no_chars(self):
-        pass
+        control_group = ['',
+                         '',
+                         '  xy  abcd  xy',
+                         'abcd',
+                         'abcdxyyy',
+                         'xyxyabcd',
+                         '   xxxx',
+                         '']
+        control = os.linesep.join(control_group)
+        test = self.padded_block.rstrip()
+        self.assertEqual(control, wilt(test))
 
     def test_rstrip_with_chars(self):
         control_group1 = ['',
@@ -367,9 +385,16 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control1, wilt(test1))
         self.assertEqual(control2, wilt(test2))
 
-
     def test_tstrip_with_no_chars(self):
-        pass
+        control_group = ['  xy  abcd  xy    ',
+                         'abcd',
+                         'abcdxyyy',
+                         'xyxyabcd   ',
+                         '   xxxx',
+                         '    ']
+        control = os.linesep.join(control_group)
+        test = self.padded_block.tstrip()
+        self.assertEqual(control, wilt(test))
 
     def test_tstrip_with_chars(self):
         control_group1 = ['     ',
@@ -393,7 +418,16 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control2, wilt(test2))
 
     def test_bstrip_with_no_chars(self):
-        pass
+        control_group = ['',
+                         '     ',
+                         '  xy  abcd  xy    ',
+                         'abcd',
+                         'abcdxyyy',
+                         'xyxyabcd   ',
+                         '   xxxx']
+        control = os.linesep.join(control_group)
+        test = self.padded_block.bstrip()
+        self.assertEqual(control, wilt(test))
 
     def test_bstrip_with_chars(self):
         control_group1 = ['',
@@ -428,14 +462,6 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, wilt(test))
 
     def test_2d_strip_with_chars(self):
-        self.padded_strings = ['',
-                               '     ',
-                               '  xy  abcd  xy    ',
-                               'abcd',
-                               'abcdxyyy',
-                               'xyxyabcd   ',
-                               '   xxxx',
-                               '    ']
         control_group1 = ['     ',
                           '  xy  abcd  xy    ',
                           'abcd',
