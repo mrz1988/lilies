@@ -252,6 +252,15 @@ class TestLilyString(unittest.TestCase):
             self.assertEqual(test_str.rstrip(), wilt(test_grow.rstrip()))
             self.assertEqual(test_str.strip(), wilt(test_grow.strip()))
 
+    def test_strip_with_chars(self):
+        test_input = '  xyyabcdxyyy'
+        control1 = '  xyyabcd'
+        control2 = 'abcd'
+        test1 = grow(test_input, 'red').strip('xy')
+        test2 = grow(test_input, 'red').strip('xy ')
+        self.assertEqual(control1, wilt(test1))
+        self.assertEqual(control2, wilt(test2))
+
     def test_wilt(self):
         for s in self.strings:
             p = grow(s, 'red')

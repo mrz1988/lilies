@@ -218,9 +218,11 @@ class LilyBlock(LilyBase):
         for row in iter:
             if strip_complete:
                 yield row
+                continue
             stripped = row.strip(chars)
             if len(stripped) != 0:
                 strip_complete = True
+                yield row
 
     def tstrip(self, chars=None):
         rows = self._vstrip_by_iter(self._copy_rows(), chars)
@@ -245,6 +247,6 @@ class LilyBlock(LilyBase):
     def strip_y(self, chars=None):
         return self.tstrip(chars).bstrip(chars)
 
-    def strip(self, x=True, y=True, chars=None):
+    def strip(self, chars=None, x=True, y=True):
         stripped = self.strip_x(chars) if x else self
         return stripped.strip_y(chars) if y else LilyBlock(self._copy_rows())

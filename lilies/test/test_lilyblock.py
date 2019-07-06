@@ -19,6 +19,15 @@ class TestLilyBlock(unittest.TestCase):
                         'comma,separated,values',
                         'trailing,comma,',
                         ',']
+        self.padded_strings = ['',
+                               '     ',
+                               '  xy  abcd  xy    ',
+                               'abcd',
+                               'abcdxyyy',
+                               'xyxyabcd   ',
+                               '   xxxx',
+                               '    ']
+        self.padded_block = LilyBlock(os.linesep.join(self.padded_strings))
         self.single_str = os.linesep.join(self.strings)
         self.single_lily = grow(self.single_str)
 
@@ -36,6 +45,11 @@ class TestLilyBlock(unittest.TestCase):
         control = self.single_str
         test = wilt(LilyBlock(self.single_lily))
         self.assertEqual(control, test)
+
+    def test_lilyblock_creation_with_whitespace(self):
+        control = os.linesep.join(self.padded_strings)
+        self.assertEqual(len(self.padded_strings), len(control.split(os.linesep)))
+        self.assertEqual(control, wilt(self.padded_block))
 
     def test_resize_x_larger(self):
         control_group = ['hello                  ',
@@ -301,28 +315,141 @@ class TestLilyBlock(unittest.TestCase):
         pass
 
     def test_lstrip_with_chars(self):
+        control_group1 = ['',
+                          '     ',
+                          '  xy  abcd  xy    ',
+                          'abcd',
+                          'abcdxyyy',
+                          'abcd   ',
+                          '   xxxx',
+                          '    ']
+        control_group2 = ['',
+                          '',
+                          'abcd  xy    ',
+                          'abcd',
+                          'abcdxyyy',
+                          'abcd   ',
+                          '',
+                          '']
+        control1 = os.linesep.join(control_group1)
+        control2 = os.linesep.join(control_group2)
+        test1 = self.padded_block.lstrip('xy')
+        test2 = self.padded_block.lstrip('xy ')
+        self.assertEqual(control1, wilt(test1))
+        self.assertEqual(control2, wilt(test2))
+
         pass
 
     def test_rstrip_with_no_chars(self):
         pass
 
     def test_rstrip_with_chars(self):
-        pass
+        control_group1 = ['',
+                          '     ',
+                          '  xy  abcd  xy    ',
+                          'abcd',
+                          'abcd',
+                          'xyxyabcd   ',
+                          '   ',
+                          '    ']
+        control_group2 = ['',
+                          '',
+                          '  xy  abcd',
+                          'abcd',
+                          'abcd',
+                          'xyxyabcd',
+                          '',
+                          '']
+        control1 = os.linesep.join(control_group1)
+        control2 = os.linesep.join(control_group2)
+        test1 = self.padded_block.rstrip('xy')
+        test2 = self.padded_block.rstrip('xy ')
+        self.assertEqual(control1, wilt(test1))
+        self.assertEqual(control2, wilt(test2))
+
 
     def test_tstrip_with_no_chars(self):
         pass
 
     def test_tstrip_with_chars(self):
-        pass
+        control_group1 = ['     ',
+                          '  xy  abcd  xy    ',
+                          'abcd',
+                          'abcdxyyy',
+                          'xyxyabcd   ',
+                          '   xxxx',
+                          '    ']
+        control_group2 = ['  xy  abcd  xy    ',
+                          'abcd',
+                          'abcdxyyy',
+                          'xyxyabcd   ',
+                          '   xxxx',
+                          '    ']
+        control1 = os.linesep.join(control_group1)
+        control2 = os.linesep.join(control_group2)
+        test1 = self.padded_block.tstrip('xy')
+        test2 = self.padded_block.tstrip('xy ')
+        self.assertEqual(control1, wilt(test1))
+        self.assertEqual(control2, wilt(test2))
 
     def test_bstrip_with_no_chars(self):
         pass
 
     def test_bstrip_with_chars(self):
-        pass
+        control_group1 = ['',
+                          '     ',
+                          '  xy  abcd  xy    ',
+                          'abcd',
+                          'abcdxyyy',
+                          'xyxyabcd   ',
+                          '   xxxx',
+                          '    ']
+        control_group2 = ['',
+                          '     ',
+                          '  xy  abcd  xy    ',
+                          'abcd',
+                          'abcdxyyy',
+                          'xyxyabcd   ']
+        control1 = os.linesep.join(control_group1)
+        control2 = os.linesep.join(control_group2)
+        test1 = self.padded_block.bstrip('xy')
+        test2 = self.padded_block.bstrip('xy ')
+        self.assertEqual(control1, wilt(test1))
+        self.assertEqual(control2, wilt(test2))
 
-    def test_strip_with_no_chars(self):
-        pass
+    def test_2d_strip_with_no_chars(self):
+        control_group = ['xy  abcd  xy',
+                         'abcd',
+                         'abcdxyyy',
+                         'xyxyabcd',
+                         'xxxx']
+        control = os.linesep.join(control_group)
+        test = self.padded_block.strip()
+        self.assertEqual(control, wilt(test))
 
-    def test_strip_with_chars(self):
-        pass
+    def test_2d_strip_with_chars(self):
+        self.padded_strings = ['',
+                               '     ',
+                               '  xy  abcd  xy    ',
+                               'abcd',
+                               'abcdxyyy',
+                               'xyxyabcd   ',
+                               '   xxxx',
+                               '    ']
+        control_group1 = ['     ',
+                          '  xy  abcd  xy    ',
+                          'abcd',
+                          'abcd',
+                          'abcd   ',
+                          '   ',
+                          '    ']
+        control_group2 = ['abcd',
+                          'abcd',
+                          'abcd',
+                          'abcd']
+        control1 = os.linesep.join(control_group1)
+        control2 = os.linesep.join(control_group2)
+        test1 = self.padded_block.strip('xy')
+        test2 = self.padded_block.strip('xy ')
+        self.assertEqual(control1, wilt(test1))
+        self.assertEqual(control2, wilt(test2))
