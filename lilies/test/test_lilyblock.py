@@ -73,16 +73,16 @@ class TestLilyBlock(unittest.TestCase):
                          'comma,separated,values',
                          'trailing,comma,',
                          ',',
-                         '',
-                         '',
-                         '']
+                         ' ',
+                         ' ',
+                         ' ']
         control = os.linesep.join(control_group)
         test = LilyBlock(self.single_str).resize_y(11, 'top')
         self.assertEqual(control, wilt(test))
 
     def test_resize_y_bottom_larger(self):
-        control_group = ['',
-                         '',
+        control_group = [' ',
+                         ' ',
                          'hello',
                          'dfDfEEFdfaC',
                          'Mister John',
@@ -96,8 +96,8 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, wilt(test))
 
     def test_resize_y_center_larger(self):
-        control_group = ['',
-                         '',
+        control_group = [' ',
+                         ' ',
                          'hello',
                          'dfDfEEFdfaC',
                          'Mister John',
@@ -106,9 +106,9 @@ class TestLilyBlock(unittest.TestCase):
                          'comma,separated,values',
                          'trailing,comma,',
                          ',',
-                         '',
-                         '',
-                         '']
+                         ' ',
+                         ' ',
+                         ' ']
         control = os.linesep.join(control_group)
         test = LilyBlock(self.single_str).resize_y(13, 'center')
         self.assertEqual(control, wilt(test))

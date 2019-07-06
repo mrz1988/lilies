@@ -24,7 +24,7 @@ def assert_lilyblock(obj):
 
 
 class LilyBlock(LilyBase):
-    def __init__(self, rows=[], newline_char=os.linesep):
+    def __init__(self, rows=[], color='default', newline_char=os.linesep):
         if isstringish(rows):
             rows = rows.split(newline_char)
         if islilyblock(rows):
@@ -33,7 +33,8 @@ class LilyBlock(LilyBase):
             rows = [rows]
 
         self._endl = newline_char
-        rows = list(map(lstr, rows))
+        grower = lstr if color == 'default' else lambda s: lstr(s, color)
+        rows = list(map(grower, rows))
 
         split_rows = []
         for row in rows:
@@ -47,7 +48,7 @@ class LilyBlock(LilyBase):
         return self._endl.join(map(unicode, self._rows))
 
     def __repr__(self):
-        return self._endl.join(["c'''", self.__str__(), "'''"])
+        return "c'''" + self.__str__() + "'''"
 
     def __getitem__(self, key):
         if not (isinstance(key, slice) or isinstance(key, int)):
@@ -172,13 +173,17 @@ class LilyBlock(LilyBase):
             if delta < 0:
                 rows = rows[abs(delta):]
                 return LilyBlock(rows)
-            rows = ([''] * delta) + rows
+            color = rows[0].get_color()
+            fill = lstr(' ', color)
+            rows = ([fill] * delta) + rows
             return LilyBlock(rows)
         else: #assume top 'cause whatever
             trimmed_rows = self._copy_rows()[:amount]
             if len(trimmed_rows) < amount:
                 delta = amount - len(trimmed_rows)
-                trimmed_rows += [''] * delta
+                color = trimmed_rows[-1].get_color()
+                fill = lstr(' ', color)
+                trimmed_rows += [fill] * delta
             return LilyBlock(trimmed_rows)
 
     def resize(self, x=-1, y=-1, justify_x='left', justify_y='top', **kwargs):

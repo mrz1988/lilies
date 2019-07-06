@@ -78,9 +78,9 @@ def assert_stringish(obj):
 
 
 class LilyString(LilyBase):
-    def __init__(self, s='', color_str=''):
+    def __init__(self, s='', color=''):
         self._pieces = []
-        self._append(s, color_str)
+        self._append(s, color)
         self.add = self._append
 
     def __str__(self):
