@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 import unittest
 import os
-from ..helpers import grow, wilt
+from ..helpers import grow
+from ..base import wilt
 from ..lilyblock import LilyBlock
 
 
@@ -28,6 +29,7 @@ class TestLilyBlock(unittest.TestCase):
             "   xxxx",
             "    ",
         ]
+        self.small_block = LilyBlock(["a", "b", "c"])
         self.padded_block = LilyBlock(os.linesep.join(self.padded_strings))
         self.single_str = os.linesep.join(self.strings)
         self.single_lily = grow(self.single_str)
@@ -269,7 +271,7 @@ class TestLilyBlock(unittest.TestCase):
         test = wilt(block.concat(block, squash=True))
         self.assertEqual(control, test)
 
-    def test_append(self):
+    def test_append_string_default(self):
         new_row = "new row!"
         control_group = [
             "hello",
@@ -286,6 +288,21 @@ class TestLilyBlock(unittest.TestCase):
         block = LilyBlock(self.single_str)
         test = wilt(block.append(new_row))
         self.assertEqual(control, test)
+
+    def test_append_block_default(self):
+        pass
+
+    def test_append_lilystring_default(self):
+        pass
+
+    def test_append_string_justify(self):
+        pass
+
+    def test_append_block_justify(self):
+        pass
+
+    def test_append_lilystring_justify(self):
+        pass
 
     def test_addition(self):
         control_group = [
