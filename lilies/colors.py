@@ -44,9 +44,9 @@ class TextColor(object):
         if back == '':
             back = 'default'
 
-        if not fore in foreground_colors:
+        if fore not in foreground_colors:
             raise KeyError("foreground color %s was invalid" % fore)
-        if not back in background_colors:
+        if back not in background_colors:
             raise KeyError("background color %s was invalid" % back)
 
         return foreground_colors[fore] + background_colors[back]

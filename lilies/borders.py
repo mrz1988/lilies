@@ -5,18 +5,18 @@ from .colors import TextColor
 from .lilystring import grow
 
 SINGLE_LINE = {
-    "horiz":           u'─',
-    "vert":            u'│',
-    "top left":        u'┌',
-    "top right":       u'┐',
-    "bottom left":     u'└',
-    "bottom right":    u'┘',
-    "left x single":   u'├',
-    "right x single":  u'┤',
-    "top x single":    u'┬',
+    "horiz": u'─',
+    "vert": u'│',
+    "top left": u'┌',
+    "top right": u'┐',
+    "bottom left": u'└',
+    "bottom right": u'┘',
+    "left x single": u'├',
+    "right x single": u'┤',
+    "top x single": u'┬',
     "bottom x single": u'┴',
-    "horiz x single":  u'┼',
-    "vert x single":   u'',
+    "horiz x single": u'┼',
+    "vert x single": u'',
 }
 
 

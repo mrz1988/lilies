@@ -28,12 +28,31 @@ class TestLilyString(unittest.TestCase):
         self.longs = [int(123456754382390234),
                       int(3482713498573234),
                       int(-234897123123497999000)]
-        self.colors = ['red', 'red on white', 'black on red', 'cyan on blue', 'yellow on yellow',
-                       'default on default', 'default', 'gray on black', 'magenta on cyan',
-                       'green on green', 'cyan on magenta', '', 'dark red', 'dark blue on black',
-                       'dark yellow on green', 'dark cyan', 'dark magenta', 'dark green',
-                       'bright magenta', 'bright red', 'bright blue', 'bright green', 'bright cyan',
-                       'bright yellow']
+        self.colors = [
+            'red',
+            'red on white',
+            'black on red',
+            'cyan on blue',
+            'yellow on yellow',
+            'default on default',
+            'default',
+            'gray on black',
+            'magenta on cyan',
+            'green on green',
+            'cyan on magenta',
+            '',
+            'dark red',
+            'dark blue on black',
+            'dark yellow on green',
+            'dark cyan',
+            'dark magenta',
+            'dark green',
+            'bright magenta',
+            'bright red',
+            'bright blue',
+            'bright green',
+            'bright cyan',
+            'bright yellow']
 
     def test_integer_casting(self):
         for i in self.integers:

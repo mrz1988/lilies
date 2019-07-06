@@ -284,14 +284,15 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, test)
 
     def test_multiplication(self):
-        control_group = ['hello                 hello                 hello',
-                         'dfDfEEFdfaC           dfDfEEFdfaC           dfDfEEFdfaC',
-                         'Mister John           Mister John           Mister John',
-                         'mr. jOhn              mr. jOhn              mr. jOhn',
-                         "iSn't it              iSn't it              iSn't it",
-                         'comma,separated,valuescomma,separated,valuescomma,separated,values',
-                         'trailing,comma,       trailing,comma,       trailing,comma,',
-                         ',                     ,                     ,']
+        control_group = [
+            'hello                 hello                 hello',
+            'dfDfEEFdfaC           dfDfEEFdfaC           dfDfEEFdfaC',
+            'Mister John           Mister John           Mister John',
+            'mr. jOhn              mr. jOhn              mr. jOhn',
+            "iSn't it              iSn't it              iSn't it",
+            'comma,separated,valuescomma,separated,valuescomma,separated,values',
+            'trailing,comma,       trailing,comma,       trailing,comma,',
+            ',                     ,                     ,']
         control = os.linesep.join(control_group)
         block = LilyBlock(self.single_str)
         test = wilt(block * 3)
