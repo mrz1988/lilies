@@ -3,6 +3,7 @@ from builtins import range
 from builtins import object
 from .colorama_shim import foreground_colors, background_colors
 
+
 class TextColor(object):
     def __init__(self, colorstring=''):
         if colorstring == '':

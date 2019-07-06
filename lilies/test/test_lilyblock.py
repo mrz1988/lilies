@@ -9,6 +9,7 @@ import os
 from ..helpers import grow, wilt
 from ..lilyblock import LilyBlock, islilyblock
 
+
 class TestLilyBlock(unittest.TestCase):
     def setUp(self):
         self.strings = ['hello',
@@ -48,7 +49,8 @@ class TestLilyBlock(unittest.TestCase):
 
     def test_lilyblock_creation_with_whitespace(self):
         control = os.linesep.join(self.padded_strings)
-        self.assertEqual(len(self.padded_strings), len(control.split(os.linesep)))
+        self.assertEqual(len(self.padded_strings),
+                         len(control.split(os.linesep)))
         self.assertEqual(control, wilt(self.padded_block))
 
     def test_resize_x_larger(self):

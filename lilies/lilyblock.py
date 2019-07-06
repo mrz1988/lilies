@@ -147,7 +147,7 @@ class LilyBlock(LilyBase):
 
     def resize_x(self, amount, *args, **kwargs):
         rows = self._copy_rows()
-        str_resize = lambda s: s.resize(amount, *args, **kwargs)
+        def str_resize(s): return s.resize(amount, *args, **kwargs)
         rows = map(str_resize, rows)
         return LilyBlock(rows)
 
@@ -177,7 +177,7 @@ class LilyBlock(LilyBase):
             fill = lstr(' ', color)
             rows = ([fill] * delta) + rows
             return LilyBlock(rows)
-        else: #assume top 'cause whatever
+        else:  # assume top 'cause whatever
             trimmed_rows = self._copy_rows()[:amount]
             if len(trimmed_rows) < amount:
                 delta = amount - len(trimmed_rows)
@@ -205,7 +205,7 @@ class LilyBlock(LilyBase):
 
     def color(self, color_str):
         rows = self._copy_rows()
-        color_func = lambda s: s.color(color_str)
+        def color_func(s): return s.color(color_str)
         return LilyBlock(map(color_func, rows))
 
     def color_regex(self, pattern, color_str='', flags=0, num=0):
@@ -238,15 +238,15 @@ class LilyBlock(LilyBase):
         return LilyBlock(list(rows)[::-1])
 
     def lstrip(self, chars=None):
-        func = lambda s: s.lstrip(chars)
+        def func(s): return s.lstrip(chars)
         return self._map_rebuild(func)
 
     def rstrip(self, chars=None):
-        func = lambda s: s.rstrip(chars)
+        def func(s): return s.rstrip(chars)
         return self._map_rebuild(func)
 
     def strip_x(self, chars=None):
-        func = lambda s: s.strip(chars)
+        def func(s): return s.strip(chars)
         return self._map_rebuild(func)
 
     def strip_y(self, chars=None):

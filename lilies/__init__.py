@@ -10,4 +10,3 @@ __version__ = "0.0.3"
 version = VERSION = __version__
 
 lilies_init()
-

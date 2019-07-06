@@ -242,9 +242,9 @@ class LilyString(LilyBase):
                 r_fill_clr=MATCH):
         fillchar = self._check_fillchar(fillchar)
         left_color = self._match_and_validate_color(l_fill_clr,
-                                                    0)   #0 is leftmost char
+                                                    0)  # 0 is leftmost char
         right_color = self._match_and_validate_color(r_fill_clr,
-                                                     -1) #-1 is rightmost char
+                                                     -1)  # -1 is rightmost char
         cur_len = self.__len__()
         if cur_len == width:
             return deepcopy(self)
@@ -303,7 +303,7 @@ class LilyString(LilyBase):
         new = deepcopy(self)
         trim_to_length = length - len(elipsis) if add_elipsis else length
         if trim_to_length < 1:
-            raise LilyStringError("Truncating string would " + \
+            raise LilyStringError("Truncating string would " +
                                   "make it too short")
 
         total = 0
@@ -413,7 +413,7 @@ class LilyString(LilyBase):
             split_piece = piece.text.split(sep)
             piece_color = piece.get_color()
             if maxsplit != -1:
-                #FIXME: bail earlier on this rather than re-splitting everything
+                # FIXME: bail earlier on this rather than re-splitting everything
                 prev_splits = sum([len(p) - 1 for p in split_pieces])
                 tot_splits = len(split_piece) + prev_splits - 1
                 if tot_splits > maxsplit:

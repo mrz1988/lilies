@@ -8,6 +8,7 @@ import sys
 from ..helpers import grow, wilt
 from ..lilystring import LilyStringError, InvalidInputError, LilyStringPiece
 
+
 class TestLilyString(unittest.TestCase):
     def setUp(self):
         self.integers = [0, 10, -4, 4325324, 32, -23412]
@@ -41,13 +42,14 @@ class TestLilyString(unittest.TestCase):
 
             as_string = str(i)
             if len(as_string) > 1:
-                multicolor = grow(as_string[0], 'cyan') + grow(as_string[1:], 'white')
+                multicolor = grow(as_string[0], 'cyan') + \
+                    grow(as_string[1:], 'white')
                 self.assertEqual(i, int(multicolor))
 
     def test_float_casting(self):
         for i in self.floats:
-            #python reduces float precision on string casting.
-            #this makes sure we're the same as str()
+            # python reduces float precision on string casting.
+            # this makes sure we're the same as str()
             as_string = str(i)
             original = float(as_string)
 
@@ -55,7 +57,8 @@ class TestLilyString(unittest.TestCase):
             self.assertEqual(original, float(grow(i, 'red')))
 
             if len(as_string) > 1:
-                multicolor = grow(as_string[0], 'cyan') + grow(as_string[1:], 'white')
+                multicolor = grow(as_string[0], 'cyan') + \
+                    grow(as_string[1:], 'white')
                 self.assertEqual(original, float(multicolor))
 
     def test_string_casting(self):
@@ -74,7 +77,8 @@ class TestLilyString(unittest.TestCase):
 
             as_string = str(lg)
             if len(as_string) > 1:
-                multicolor = grow(as_string[0], 'cyan') + grow(as_string[1:], 'white')
+                multicolor = grow(as_string[0], 'cyan') + \
+                    grow(as_string[1:], 'white')
                 self.assertEqual(lg, int(multicolor))
 
     def test_length(self):
@@ -455,6 +459,7 @@ class TestLilyString(unittest.TestCase):
         p = grow("hello, ", 'red') + grow("world!", 'blue')
         self.assertTrue(grow('') in p)
         self.assertTrue('' in p)
+
 
 def main():
     unittest.main()
