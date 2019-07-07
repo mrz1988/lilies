@@ -20,7 +20,7 @@ def bordered(s, bordercolor="", borderstyle="thin"):
     bot_left = _brderchar("tr", bordercolor, borderstyle)
     bot_right = _brderchar("tl", bordercolor, borderstyle)
     vert = _brderchar("tb", bordercolor, borderstyle)
-    vert = [vert] * s.height()
+    vert = [vert] * blc.height()
     l_vert = block([top_left] + vert + [bot_left])
     r_vert = block([top_right] + vert + [bot_right])
     return l_vert + partial + r_vert
