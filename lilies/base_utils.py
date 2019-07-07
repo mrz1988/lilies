@@ -1,3 +1,4 @@
+from builtins import str
 from future.utils import string_types
 from .base import LilyBase
 
