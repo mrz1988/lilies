@@ -41,16 +41,19 @@ BOUNDS_MAP = {
     (1, 1, 1, 1): "┼",
 }
 
+STYLE_MAP = {"thin": THIN}
 
-def _getbounds(vectors, charset):
+
+def _getbounds(vectors, style_int):
     vector_key = "".join(sorted(vectors))
     bounds = MAGIC_MAP[vector_key]
-    return tuple(map(lambda b: b * charset, bounds))
+    return tuple(map(lambda b: b * style_int, bounds))
 
 
 def _frombounds(bounds):
     return BOUNDS_MAP[bounds]
 
 
-def border_char(vectors, charset=THIN):
-    return _frombounds(_getbounds(vectors, charset))
+def border_char(vectors, style="thin"):
+    style_int = STYLE_MAP[style]
+    return _frombounds(_getbounds(vectors, style_int))
