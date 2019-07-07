@@ -9,7 +9,8 @@ from copy import deepcopy
 import os
 import re
 
-from .base import LilyBase, isstringish, wilt
+from .base import LilyBase
+from .base_utils import isstringish, wilt
 from .colorama_shim import match_code as MATCH
 from .colorama_shim import reset_code as RESET
 from .colors import TextColor
@@ -116,7 +117,7 @@ UNI_TO_ASCII = {
 
 
 def lstr(s, *args, **kwargs):
-    if isinstance(s, LilyString):
+    if isinstance(s, LilyString) and s._isstringish():
         return s
     else:
         return LilyString(s, *args, **kwargs)

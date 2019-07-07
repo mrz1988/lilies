@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 import unittest
 import os
-from ..helpers import grow
-from ..base import wilt
+from ..grow import grow
+from ..base_utils import wilt
 from ..lilyblock import LilyBlock
 
 
