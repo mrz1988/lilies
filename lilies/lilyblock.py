@@ -117,11 +117,13 @@ class LilyBlock(LilyBase):
         other = block(row)
         if justify != "left":
             if other.width() > self.width():
-                top_rows = self.resize_x(other.width())._copy_rows()
+                top = self.resize_x(other.width(), justify=justify)
+                top_rows = top._copy_rows()
                 bottom_rows = other._copy_rows()
             else:
                 top_rows = self._copy_rows()
-                bottom_rows = other.resize_x(self.width())._copy_rows()
+                bottom = other.resize_x(self.width(), justify=justify)
+                bottom_rows = bottom._copy_rows()
         else:
             top_rows = self._copy_rows()
             bottom_rows = other._copy_rows()

@@ -326,13 +326,60 @@ class TestLilyBlock(unittest.TestCase):
         self.assertEqual(control, test)
 
     def test_append_string_justify(self):
-        pass
+        new_row = "new row!"
+        control_group = [
+            "hello",
+            "dfDfEEFdfaC",
+            "Mister John",
+            "mr. jOhn",
+            "iSn't it",
+            "comma,separated,values",
+            "trailing,comma,",
+            ",",
+            "              " + new_row,
+        ]
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(block.append(new_row, justify="right"))
+        self.assertEqual(control, test)
 
     def test_append_block_justify(self):
-        pass
+        control_group = [
+            "          a           ",
+            "          b           ",
+            "          c           ",
+            "hello",
+            "dfDfEEFdfaC",
+            "Mister John",
+            "mr. jOhn",
+            "iSn't it",
+            "comma,separated,values",
+            "trailing,comma,",
+            ",",
+        ]
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        test = wilt(self.small_block.append(block, justify="center"))
+        self.assertEqual(control, test)
 
     def test_append_lilystring_justify(self):
-        pass
+        new_row = "new row!"
+        control_group = [
+            "hello",
+            "dfDfEEFdfaC",
+            "Mister John",
+            "mr. jOhn",
+            "iSn't it",
+            "comma,separated,values",
+            "trailing,comma,",
+            ",",
+            "              " + new_row,
+        ]
+        control = os.linesep.join(control_group)
+        block = LilyBlock(self.single_str)
+        lily = grow(new_row, "red")
+        test = wilt(block.append(lily, justify="right"))
+        self.assertEqual(control, test)
 
     def test_addition(self):
         control_group = [
