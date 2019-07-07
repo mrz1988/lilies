@@ -1,8 +1,6 @@
 brew install python3
 brew install pyenv
-pyenv install 2.6.9
 pyenv install 2.7.16
-pyenv install 3.3.7
 pyenv install 3.4.10
 pyenv install 3.5.7
 pyenv install 3.6.8
