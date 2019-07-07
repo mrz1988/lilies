@@ -1,4 +1,4 @@
 -r requirements-test.txt
 tox-pyenv
-pytest
 black
+pre-commit

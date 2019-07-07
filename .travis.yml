@@ -13,7 +13,7 @@ matrix:
     - python: 3.6
       env: TOXENV=py36
     - python: 3.7
-      env: TOXENV=py37
+      env: TOXENV=py37,codecov
       dist: xenial    # required for Python 3.7 (travis-ci/travis-ci#9069)
       sudo: required  # required for Python 3.7 (travis-ci/travis-ci#9069)
 
@@ -30,6 +30,3 @@ before_script:
 
 script:
   - tox
-
-after_success:
-  - codecov
