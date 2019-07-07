@@ -2,7 +2,7 @@ from .grow import grow
 from .cli_utils import columnify, sortify
 from .base_utils import isstringish, islilyblock, wilt
 from .colorama_shim import no_colorama
-from .management import lilies_init
+from .manage import lilies_init
 from .lilystring import LilyString
 from .lilyblock import LilyBlock, block
 

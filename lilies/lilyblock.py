@@ -2,7 +2,8 @@ import os
 from copy import deepcopy
 from builtins import map
 from future.moves.itertools import zip_longest
-from .base import LilyBase, isstringish, islilyblock
+from .base import LilyBase
+from .base_utils import isstringish, islilyblock
 from .lilystring import lstr
 
 
