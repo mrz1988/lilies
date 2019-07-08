@@ -8,7 +8,6 @@ from .borders import border_char
 
 def bordered(s, bordercolor="", borderstyle="thin"):
     blc = block(s)
-    blc.normalize()
     horiz_char = border_char("lr", borderstyle)
     horiz = horiz_char * blc.width()
     horiz = grow(horiz, bordercolor)
