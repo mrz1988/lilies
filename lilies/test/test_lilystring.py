@@ -23,7 +23,9 @@ class TestLilyString(unittest.TestCase):
             "mr. jOhn",
             "iSn't it",
             u"☃",
-            "comma,separated,values" "trailing,comma," ",",
+            "comma,separated,values",
+            "trailing,comma,",
+            ",",
         ]
         self.longs = [
             int(123456754382390234),
@@ -56,6 +58,9 @@ class TestLilyString(unittest.TestCase):
             "bright cyan",
             "bright yellow",
         ]
+
+    def test_print(self):
+        print(grow("☃", "red"))
 
     def test_integer_casting(self):
         for i in self.integers:
