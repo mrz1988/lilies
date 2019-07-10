@@ -7,17 +7,17 @@ class InvalidStyleException(Exception):
 
 
 ATTRIBUTE_NAME_MAP = {
-    'bold': 'bold',
-    'strong': 'bold',
-    'bright': 'bold',
-    'dim': 'dim',
-    'italic': 'italic',
-    'strike': 'strike',
-    'strikethrough': 'strike',
-    'underline': 'underline',
-    'underscore': 'underline',
-    'blink': 'blink',
-    'flash': 'blink',
+    "bold": "bold",
+    "strong": "bold",
+    "bright": "bold",
+    "dim": "dim",
+    "italic": "italic",
+    "strike": "strike",
+    "strikethrough": "strike",
+    "underline": "underline",
+    "underscore": "underline",
+    "blink": "blink",
+    "flash": "blink",
 }
 
 
@@ -34,14 +34,14 @@ def _translate_attr(attr):
 
 
 def parse_style(style):
-    '''
+    """
     parses the entire style string.
     Format:
     comma, separated, attributes FG_COLOR on BG_COLOR
-    '''
+    """
     # Step 1: split out attributes with commas
     # and clean components for whitespace
-    step1 = style.split(',')
+    step1 = style.split(",")
     step1 = _strip_all(step1)
 
     # at this point, we have all but the last attribute
@@ -52,7 +52,8 @@ def parse_style(style):
     for attr in attrs:
         if not _is_attr(attr):
             raise InvalidStyleException(
-                "Expected attribute: {attr}".format(attr=attr))
+                "Expected attribute: {attr}".format(attr=attr)
+            )
 
     # Step 2: Let's try to pull the last attribute out
     # by splitting by word, and testing the first word.
@@ -75,20 +76,21 @@ def parse_style(style):
     # Step 3: We need to part out a background color if
     # it exists. This is entirely dependent on the 'on' keyword.
     # Reminder that step2 at this point is still a list.
-    if 'on' in step2:
-        ix = step2.index('on')
-        bg_str = ''.join(step2[ix + 1:])
+    if "on" in step2:
+        ix = step2.index("on")
+        bg_str = "".join(step2[ix + 1 :])
         bg_str = _clean_colorname(bg_str)
         bg = colors.get(bg_str)
         if not bg:
             raise InvalidStyleException(
-                "Invalid background color: {bg}".format(bg=bg_str))
+                "Invalid background color: {bg}".format(bg=bg_str)
+            )
         # Step 3 should now be JUST a foreground color.
-        step4 = ''.join(step2[:ix])
+        step4 = "".join(step2[:ix])
     else:
         # Use default color
         bg = colors.Color()
-        step4 = ''.join(step2)
+        step4 = "".join(step2)
 
     # Step 4:
     # All that should be left at this point is the fg color.
@@ -101,7 +103,8 @@ def parse_style(style):
         fg = colors.get(fg_str)
         if not fg:
             raise InvalidStyleException(
-                "Invalid foreground color: {fg}".format(fg=fg_str))
+                "Invalid foreground color: {fg}".format(fg=fg_str)
+            )
 
     # All done
     return Style(fg, bg, attrs)
@@ -112,11 +115,12 @@ def _clean_colorname(name):
     # spaces, whatever formatting people like.
 
     if len(name) > 30:
-        return ''
+        return ""
     name = name.strip()
-    unsnaked = ''.join(name.split('_'))
-    condensed = ''.join(unsnaked.split())
+    unsnaked = "".join(name.split("_"))
+    condensed = "".join(unsnaked.split())
     return condensed.lower()
+
 
 def _is_hex():
     pass

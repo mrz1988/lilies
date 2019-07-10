@@ -3,7 +3,9 @@ class UnsupportedColorException(Exception):
     Raised when a color has not been properly translated
     for the terminal before attempting rendering
     """
+
     pass
+
 
 class UnsupportedAttributeException(Exception):
     """

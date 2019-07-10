@@ -1,7 +1,7 @@
 from __future__ import unicode_literals
 
 # Leading control character
-CSI = '\033['
+CSI = "\033["
 
 FULLRESET = 0
 BOLD = BRIGHT = 1
@@ -68,5 +68,6 @@ BRIGHTMAGENTA = 95
 BRIGHTCYAN = 96
 WHITE = 97
 
+
 def esc(code):
-    return '{csi}{code}m'.format(csi=CSI, code=code)
+    return "{csi}{code}m".format(csi=CSI, code=code)

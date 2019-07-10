@@ -6,7 +6,7 @@ def compile_sequences(*seq):
     characters = set()
     for sequence in seq:
         characters.update(sequence)
-    return ''.join(characters)
+    return "".join(characters)
 
 
 def fg_color_seq(color, term):
@@ -29,4 +29,3 @@ def bg_color_seq(color, term):
 
 def style_seq(style, term):
     pass
-

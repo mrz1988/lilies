@@ -8,7 +8,6 @@ class StyleDiff(object):
         self.attrs = attrs
 
     def tostyle(self):
-
         def key_is_on(key):
             return self.attrs[key]
 
@@ -39,4 +38,3 @@ class Style(object):
         for attr in removed_attrs:
             attrs_diff[attr] = False
         return StyleDiff(fg_diff, bg_diff, attrs_diff)
-
