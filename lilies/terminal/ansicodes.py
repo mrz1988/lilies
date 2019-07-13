@@ -38,7 +38,6 @@ NOITALIC = 23
 NOUNDERLINE = 24
 NOBLINK = 25
 
-
 # Unsupported
 ################
 # 26 is missing?
@@ -57,6 +56,9 @@ MAGENTA = 35
 CYAN = 36
 LIGHTGRAY = 37
 
+NOCOLOR = 39
+
+
 # 16-color extended,
 # Only kind of supported
 DARKGRAY = 90
@@ -69,5 +71,13 @@ BRIGHTCYAN = 96
 WHITE = 97
 
 
+def fg_to_bg(ansi):
+    if ansi is None:
+        return None
+    return ansi + 10
+
+
 def esc(code):
+    if code is None:
+        return ""
     return "{csi}{code}m".format(csi=CSI, code=code)

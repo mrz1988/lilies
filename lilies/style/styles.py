@@ -19,7 +19,7 @@ class Style(object):
     def __init__(self, fg=Color(), bg=Color(), attrs=[]):
         self.fg = fg
         self.bg = bg
-        self.attrs = attrs
+        self.attrs = list(attrs)
 
     def diff(self, previous):
         fg_diff = None

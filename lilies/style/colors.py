@@ -56,6 +56,7 @@ all = {
     "green": Color(rgb=(0, 128, 0), hsl=(120, 100, 25)),
     "olive": Color(rgb=(128, 128, 0), hsl=(60, 100, 25)),
     "navy": Color(rgb=(0, 0, 128), hsl=(240, 100, 25)),
+    "purple": Color(rgb=(128, 0, 128), hsl=(300, 100, 25)),
     "teal": Color(rgb=(0, 128, 128), hsl=(180, 100, 25)),
     "silver": Color(rgb=(192, 192, 192), hsl=(0, 0, 75)),
     "grey": Color(rgb=(128, 128, 128), hsl=(0, 0, 50)),

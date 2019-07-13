@@ -120,7 +120,3 @@ def _clean_colorname(name):
     unsnaked = "".join(name.split("_"))
     condensed = "".join(unsnaked.split())
     return condensed.lower()
-
-
-def _is_hex():
-    pass

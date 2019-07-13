@@ -1,81 +1,112 @@
 from .base import DefaultTerminal
 from . import ansicodes
 from .exceptions import UnsupportedColorException
-from .exceptions import UnsupportedAttributeException
-from ..style.colors import get
+from ..style.colors import get, Color
+from ..style.styles import Style
+
+BLACK = (get("black"),)
+RED = (get("maroon"),)
+GREEN = (get("green"),)
+YELLOW = (get("olive"),)
+BLUE = (get("navy"),)
+PURPLE = (get("purple"),)
+CYAN = (get("teal"),)
+GRAY = (get("silver"),)
+
 
 class Ansi8Terminal(DefaultTerminal):
+    """
+    An 8-color ansi terminal
+    """
+
     def __init__(self):
         self.supported_colors = [
-            get('maroon')
-
+            BLACK,
+            RED,
+            GREEN,
+            YELLOW,
+            BLUE,
+            PURPLE,
+            CYAN,
+            GRAY,
         ]
+        self.supported_attrs = []
 
-    def translate_style(self, style):
+    def configure_style(self, style):
+        """
+        Configure the style for this terminal
+        """
+        if style.fg.isreset():
+            fg = Color()
+        else:
+            fg = self._hsl_to_color(*style.fg.hsl)
+        if style.bg.isreset():
+            bg = Color()
+        else:
+            bg = self._hsl_to_color(*style.bg.hsl)
+
+        def issupported(style):
+            return style in self.supported_attrs
+
+        attrs = filter(issupported, style.attrs)
+        return Style(fg, bg, attrs)
 
     def encode_sequence(self, style_diff):
         self.assert_compatible_stylediff(style_diff)
         fg_code = self._fg_code(style_diff.fg)
         bg_code = self._bg_code(style_diff.fg)
-        bg = style_diff.bg
-        attrs = style_diff.attrs
-
-        if bg is not None:
-            pass
-
-    def assert_compatible_stylediff(self, style_diff):
-        return assert_compatible_style(style_diff.tostyle())
-
-    def assert_compatible_style(self, style):
-        self.assert_compatible_color(style.fg)
-        self.assert_compatible_color(style.bg)
-        self.assert_compatible_attrs(style.attrs)
-
-    def assert_compatible_color(self, color):
-
-
-
+        attr_code = self._attr_code(style_diff.attrs)
+        fg_char = ansicodes.esc(fg_code)
+        bg_char = ansicodes.esc(bg_code)
+        attr_char = ansicodes.esc(attr_code)
+        return attr_char + fg_char + bg_char
 
     def _fg_code(self, fg_color):
         if fg_color is None:
-            return ''
+            return None
 
         if fg_color.isreset():
-            return str(39)
+            return ansicodes.NOCOLOR
 
-        ansi = self._hsl_to_ansi(*fg_color.hsl)
-        return str(ansi)
+        if fg_color == BLACK:
+            return ansicodes.BLACK
+        elif fg_color == RED:
+            return ansicodes.RED
+        elif fg_color == GREEN:
+            return ansicodes.GREEN
+        elif fg_color == YELLOW:
+            return ansicodes.YELLOW
+        elif fg_color == BLUE:
+            return ansicodes.BLUE
+        elif fg_color == PURPLE:
+            return ansicodes.MAGENTA
+        elif fg_color == CYAN:
+            return ansicodes.CYAN
+        elif fg_color == GRAY:
+            return ansicodes.LIGHTGRAY
+        else:
+            raise UnsupportedColorException()
 
     def _bg_code(self, bg_color):
-        if bg_color is None:
-            return ''
-
-        if bg_color.isreset():
-            return str(49)
-
-        ansi = self._hsl_to_ansi(*bg_color.hsl)
-        return str(ansi + 10)
+        return ansicodes.fg_to_bg(self._fg_code(bg_color))
 
     def _attr_code(self, attrs):
-        off_commands = []
-        on_commands = []
-        for attr_name in attrs:
-            pass
+        return ""
 
     def _hsl_to_color(self, h, s, l):
         # grayscale, low saturation
         if s < 10:
-            return ansicodes.BLACK if l < 20 else ansicodes.LIGHTGRAY
+            return BLACK if l < 20 else GRAY
 
         # higher saturation, go by hue
         if h < 30 or h > 345:
-            return ansicodes.RED
+            return RED
         if h < 65:
-            return ansicodes.YELLOW
+            return YELLOW
         if h < 145:
-            return ansicodes.GREEN
+            return GREEN
         if h < 215:
-            return ansicodes.CYAN
+            return CYAN
         if h < 260:
-            return ansicodes.BLUE
-        return ansicodes.MAGENTA
+            return BLUE
+        return PURPLE
