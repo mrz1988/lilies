@@ -1,11 +1,9 @@
 import unittest
 from lilies.style.colors import get, rgb_to_hsl, hsl_to_rgb, Color
+from lilies.style.styles import Style
 
 
 class TestStyles(unittest.TestCase):
-    def setUp(self):
-        pass
-
     def test_get_returns_color(self):
         result = get("deepskyblue4b")
         self.assertIsInstance(result, Color)
@@ -64,3 +62,55 @@ class TestStyles(unittest.TestCase):
         self.assertAlmostEqual(color.rgb[0], rgb[0])
         self.assertAlmostEqual(color.rgb[1], rgb[1])
         self.assertAlmostEqual(color.rgb[2], rgb[2])
+
+    def test_style_diff_from_default(self):
+        fg = get("red")
+        bg = get("blue")
+        attrs = ["bold", "underline"]
+        style = Style(fg, bg, attrs)
+        diff = style.diff(Style())
+        self.assertEqual(fg, diff.fg)
+        self.assertEqual(bg, diff.bg)
+        self.assertEqual({"bold": True, "underline": True}, diff.attrs)
+
+    def test_style_diff_color_change_fgbg(self):
+        fg1 = get("red")
+        fg2 = get("blue")
+        bg1 = get("green")
+        bg2 = get("gold")
+        style1 = Style(fg1, bg1)
+        style2 = Style(fg2, bg2)
+        diff = style2.diff(style1)
+        self.assertEqual(fg2, diff.fg)
+        self.assertEqual(bg2, diff.bg)
+        self.assertEqual({}, diff.attrs)
+
+    def test_style_diff_color_change_fg(self):
+        fg1 = get("red")
+        fg2 = get("blue")
+        style1 = Style(fg1, bg=get("black"))
+        style2 = Style(fg2, bg=get("black"))
+        diff = style2.diff(style1)
+        self.assertEqual(fg2, diff.fg)
+        self.assertIsNone(diff.bg)
+        self.assertEqual({}, diff.attrs)
+
+    def test_style_diff_color_change_bg(self):
+        bg1 = get("red")
+        bg2 = get("blue")
+        style1 = Style(fg=get("red"), bg=bg1)
+        style2 = Style(fg=get("red"), bg=bg2)
+        diff = style2.diff(style1)
+        self.assertIsNone(diff.fg)
+        self.assertEqual(bg2, diff.bg)
+        self.assertEqual({}, diff.attrs)
+
+    def test_style_diff_color_change_attr(self):
+        attr1 = ["bold", "underline"]
+        attr2 = ["bold", "italic"]
+        style1 = Style(attrs=attr1)
+        style2 = Style(attrs=attr2)
+        diff = style2.diff(style1)
+        self.assertIsNone(diff.fg)
+        self.assertIsNone(diff.bg)
+        self.assertEqual({"underline": False, "italic": True}, diff.attrs)
