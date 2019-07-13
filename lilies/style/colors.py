@@ -49,6 +49,12 @@ class Color(object):
     def __hash__(self):
         return hash(self.rgb)
 
+    def __eq__(self, other):
+        return hash(self) == hash(other)
+
+    def __ne__(self, other):
+        return not self.__eq__(other)
+
 
 all = {
     "black": Color(rgb=(0, 0, 0), hsl=(0, 0, 0)),
