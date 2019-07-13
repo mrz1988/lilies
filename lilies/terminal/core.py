@@ -4,8 +4,6 @@ import platform
 import subprocess
 from builtins import object
 
-from . import color_modes
-
 
 class TerminalProperties(object):
     def __init__(
@@ -19,6 +17,7 @@ class TerminalProperties(object):
         self.encoding = sys.stdout.encoding
 
 
+"""
 NO_COLOR = TerminalProperties(
     "Colorless mode",
     color_modes.NONE,
@@ -111,10 +110,17 @@ FULL_RGB = TerminalProperties(
     allow_styles=True,
     use_colorama=False,
 )
+"""
+NO_COLOR = 0
+ANSI8 = 1
+ANSI8_OPEN = 2
+ANSI16 = 3
+AIXTERM = 4
+ANSI256 = 5
+FULL_RGB = 6
+WIN32 = 7
 
 
-# Credit to https://github.com/timofurrer/colorful
-# for forming the foundation that this is built upon.
 def properties():
     if not sys.stdout.isatty():
         return NO_COLOR
