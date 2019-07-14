@@ -7,13 +7,6 @@ class StyleDiff(object):
         self.bg = bg
         self.attrs = attrs
 
-    def tostyle(self):
-        def key_is_on(key):
-            return self.attrs[key]
-
-        attrs = filter(key_is_on, self.attrs.keys())
-        return Style(self.fg, self.bg, attrs)
-
 
 class Style(object):
     def __init__(self, fg=Color(), bg=Color(), attrs=[]):

@@ -14,16 +14,15 @@ class DefaultTerminal(object):
         self._compatible_colors = [Color()]
 
     def configure_style(self, style):
-        # this terminal supports fucking nothing.
         # "any color you like"
         return Style()
 
     def assert_compatible_stylediff(self, style_diff):
-        # FIXME: This doesn't account for the "off"
-        # attributes, and it might be bad if we allow
-        # style diffs that will attempt to turn off
-        # invalid styles.
-        return self.assert_compatible_style(style_diff.tostyle())
+        if style_diff.fg is not None:
+            self.assert_compatible_color(style_diff.fg)
+        if style_diff.bg is not None:
+            self.assert_compatible_color(style_diff.bg)
+        self.assert_compatible_attrs(style_diff.attrs.keys())
 
     def assert_compatible_style(self, style):
         self.assert_compatible_color(style.fg)
@@ -33,7 +32,7 @@ class DefaultTerminal(object):
     def assert_compatible_color(self, color):
         if color not in self._compatible_colors:
             msg = "color unsupported in this terminal: rgb{clr}".format(
-                color.rgb
+                clr=color.rgb
             )
             raise UnsupportedColorException(msg)
 
@@ -41,9 +40,10 @@ class DefaultTerminal(object):
         for attr in attrs:
             if attr not in self._compatible_styles:
                 msg = "attr unsupported in this terminal: '{attr}'".format(
-                    attr
+                    attr=attr
                 )
                 raise UnsupportedAttributeException(msg)
 
     def encode_sequence(self, style_diff):
+        self.assert_compatible_stylediff(style_diff)
         return ""
