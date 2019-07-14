@@ -10,8 +10,8 @@ class DefaultTerminal(object):
     """
 
     def __init__(self):
-        self._compatible_styles = []
-        self._compatible_colors = [Color()]
+        self.supported_attrs = []
+        self.supported_colors = [Color()]
 
     def configure_style(self, style):
         # "any color you like"
@@ -30,7 +30,7 @@ class DefaultTerminal(object):
         self.assert_compatible_attrs(style.attrs)
 
     def assert_compatible_color(self, color):
-        if color not in self._compatible_colors:
+        if color not in self.supported_colors:
             msg = "color unsupported in this terminal: rgb{clr}".format(
                 clr=color.rgb
             )
@@ -38,7 +38,7 @@ class DefaultTerminal(object):
 
     def assert_compatible_attrs(self, attrs):
         for attr in attrs:
-            if attr not in self._compatible_styles:
+            if attr not in self.supported_attrs:
                 msg = "attr unsupported in this terminal: '{attr}'".format(
                     attr=attr
                 )

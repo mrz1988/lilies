@@ -4,14 +4,14 @@ from .exceptions import UnsupportedColorException
 from ..style.colors import get, Color
 from ..style.styles import Style
 
-BLACK = (get("black"),)
-RED = (get("maroon"),)
-GREEN = (get("green"),)
-YELLOW = (get("olive"),)
-BLUE = (get("navy"),)
-PURPLE = (get("purple"),)
-CYAN = (get("teal"),)
-GRAY = (get("silver"),)
+BLACK = get("black")
+RED = get("maroon")
+GREEN = get("green")
+YELLOW = get("olive")
+BLUE = get("navy")
+PURPLE = get("purple")
+CYAN = get("teal")
+GRAY = get("silver")
 
 
 class Ansi8Terminal(DefaultTerminal):
@@ -21,6 +21,7 @@ class Ansi8Terminal(DefaultTerminal):
 
     def __init__(self):
         self.supported_colors = [
+            Color(),
             BLACK,
             RED,
             GREEN,
@@ -54,7 +55,7 @@ class Ansi8Terminal(DefaultTerminal):
     def encode_sequence(self, style_diff):
         self.assert_compatible_stylediff(style_diff)
         fg_code = self._fg_code(style_diff.fg)
-        bg_code = self._bg_code(style_diff.fg)
+        bg_code = self._bg_code(style_diff.bg)
         attr_code = self._attr_code(style_diff.attrs)
         fg_char = ansicodes.esc(fg_code)
         bg_char = ansicodes.esc(bg_code)
@@ -91,7 +92,7 @@ class Ansi8Terminal(DefaultTerminal):
         return ansicodes.fg_to_bg(self._fg_code(bg_color))
 
     def _attr_code(self, attrs):
-        return ""
+        return None
 
     def _hsl_to_color(self, h, s, l):
         # grayscale, low saturation
