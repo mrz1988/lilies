@@ -1,3 +1,4 @@
+from future.utils import string_types
 from . import colors
 from .styles import Style
 
@@ -14,8 +15,12 @@ ATTRIBUTE_NAME_MAP = {
     "italic": "italic",
     "strike": "strike",
     "strikethrough": "strike",
+    "struck": "strike",
+    "struckthrough": "strike",
+    "underlined": "underline",
     "underline": "underline",
     "underscore": "underline",
+    "underscored": "underline",
     "blink": "blink",
     "flash": "blink",
 }
@@ -39,6 +44,8 @@ def parse_style(style):
     Format:
     comma, separated, attributes FG_COLOR on BG_COLOR
     """
+    if not isinstance(style, (string_types,)):
+        raise InvalidStyleException("Expected a string type")
     # Step 1: split out attributes with commas
     # and clean components for whitespace
     step1 = style.split(",")
@@ -62,7 +69,7 @@ def parse_style(style):
     # bold, on green
     step2 = step1.split()
     step2 = _strip_all(step2)
-    has_attr = len(step2 > 0) and _is_attr(step2[0])
+    has_attr = len(step2) > 0 and _is_attr(step2[0])
     expect_no_attributes = len(step2) > 1 and not has_attr
     if expect_no_attributes and len(attrs) > 0:
         raise InvalidStyleException("Unexpected comma")
