@@ -5,14 +5,17 @@ import subprocess
 from builtins import object
 
 
-NO_COLOR = 0
-ANSI8 = 1
-ANSI8_OPEN = 2
-ANSI16 = 3
-AIXTERM = 4
-ANSI256 = 5
-FULL_RGB = 6
-WIN32 = 7
+# Note: The order, names, and numbers
+# on these may change at any time.
+# Do not rely on them long-term.
+NO_COLOR = 1
+ANSI8 = 2
+ANSI8_OPEN = 3
+ANSI16 = 4
+AIXTERM = 5
+ANSI256 = 6
+FULL_RGB = 7
+WIN32 = 8
 
 
 def _get_system():
@@ -30,7 +33,14 @@ def _get_system():
 
 
 class SystemProperties(object):
-    def __init__(self, pltform, env, stdout, version, tput_colors):
+    def __init__(
+        self,
+        pltform="",
+        env={},
+        stdout=None,
+        version=["0", "0", "0"],
+        tput_colors=None,
+    ):
         self.platform = pltform
         self.env = env
         self.stdout = stdout
@@ -70,11 +80,12 @@ def detect(system=_get_system()):
     if "Windows" in system.platform:
         return _get_windows_color(system)
 
-    if "aixterm" in term or "xterm-16" in term:
-        return AIXTERM
+    if term:
+        if "aixterm" in term or "xterm-16" in term:
+            return AIXTERM
 
-    if term in {"dumb"}:
-        return NO_COLOR
+        if term in {"dumb"}:
+            return NO_COLOR
 
     termcolors = _get_termcolors(system.tput_colors)
     if termcolors:
@@ -85,19 +96,26 @@ def detect(system=_get_system()):
 
 
 def _get_windows_color(system):
-    # detect cygwin/conemu?
-    release = system.version
-    if release[0] == "10":
-        # Windows10 started to add real color support.
-        # Detect if this version is up to date
-        micro_ver = int(release[2])
-        if micro_ver > 10586:
-            return FULL_RGB if micro_ver > 14931 else ANSI256
+    # TODO: detect cygwin/conemu?
+
+    # FIXME
+    # Chalk uses something like this,
+    # but this fails badly if we are in
+    # CMD, or presumably also in PowerShell...
+    # release = system.version
+    # if release[0] == "10":
+    #    # Windows10 started to add real color support.
+    #    # Detect if this version is up to date
+    #    micro_ver = int(release[2])
+    #    if micro_ver > 10586:
+    #        return FULL_RGB if micro_ver > 14931 else ANSI256
 
     return WIN32
 
 
 def _get_termcolors(tput_colors):
+    if tput_colors is None:
+        return None
     if tput_colors >= 256:
         # Honestly, if this is more than 256,
         # we can't be sure if it's truecolor.
