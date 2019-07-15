@@ -1,7 +1,17 @@
 import unittest
 from lilies.style.colors import get, Color
 from lilies.style.styles import StyleDiff, Style
-from lilies.terminal.ansi8 import Ansi8Terminal
+from lilies.terminal.ansi8 import (
+    Ansi8Terminal,
+    BLACK,
+    RED,
+    YELLOW,
+    GREEN,
+    CYAN,
+    BLUE,
+    PURPLE,
+    GRAY,
+)
 from lilies.terminal.exceptions import (
     UnsupportedColorException,
     UnsupportedAttributeException,
@@ -87,3 +97,20 @@ class TestDefaultTerminal(unittest.TestCase):
         result = self.term.encode_sequence(diff)
         expected = "\033[32m\033[49m"
         self.assertEqual(expected, result)
+
+    def test_encode_sequence_encodes_all_colors(self):
+        colors = {
+            BLACK: "\033[30m",
+            RED: "\033[31m",
+            YELLOW: "\033[33m",
+            GREEN: "\033[32m",
+            CYAN: "\033[36m",
+            BLUE: "\033[34m",
+            PURPLE: "\033[35m",
+            GRAY: "\033[37m",
+        }
+        for color in colors:
+            diff = StyleDiff(color)
+            result = self.term.encode_sequence(diff)
+            expected = colors[color]
+            self.assertEqual(expected, result)
