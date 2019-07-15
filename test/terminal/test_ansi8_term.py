@@ -98,7 +98,7 @@ class TestDefaultTerminal(unittest.TestCase):
         expected = "\033[32m\033[49m"
         self.assertEqual(expected, result)
 
-    def test_encode_sequence_encodes_all_colors(self):
+    def test_encode_sequence_encodes_all_fgcolors(self):
         colors = {
             BLACK: "\033[30m",
             RED: "\033[31m",
@@ -111,6 +111,23 @@ class TestDefaultTerminal(unittest.TestCase):
         }
         for color in colors:
             diff = StyleDiff(color)
+            result = self.term.encode_sequence(diff)
+            expected = colors[color]
+            self.assertEqual(expected, result)
+
+    def test_encode_sequence_encodes_all_bgcolors(self):
+        colors = {
+            BLACK: "\033[40m",
+            RED: "\033[41m",
+            YELLOW: "\033[43m",
+            GREEN: "\033[42m",
+            CYAN: "\033[46m",
+            BLUE: "\033[44m",
+            PURPLE: "\033[45m",
+            GRAY: "\033[47m",
+        }
+        for color in colors:
+            diff = StyleDiff(bg=color)
             result = self.term.encode_sequence(diff)
             expected = colors[color]
             self.assertEqual(expected, result)
