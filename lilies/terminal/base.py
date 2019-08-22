@@ -6,7 +6,7 @@ from ..style.colors import Color
 
 class DefaultTerminal(object):
     """
-    Default terminal with no colors at all
+    Base terminal with no colors at all
     """
 
     def __init__(self):

@@ -1,0 +1,103 @@
+from builtins import super
+from copy import deepcopy
+
+from .ansi8open import Ansi8OpenTerminal
+from .exceptions import UnsupportedColorException
+from . import ansicodes
+from ..style.colors import get
+
+# darks
+BLACK = get("black")
+MAROON = get("maroon")
+GREEN = get("green")
+OLIVE = get("olive")
+NAVY = get("navy")
+PURPLE = get("purple")
+TEAL = get("teal")
+GRAY = get("silver")
+
+# lights
+DARKGRAY = get("grey")
+RED = get("red")
+LIME = get("lime")
+YELLOW = get("yellow")
+BLUE = get("blue")
+MAGENTA = get("fuchsia")
+CYAN = get("aqua")
+WHITE = get("white")
+
+DARK_TO_LIGHT = {
+    BLACK: DARKGRAY,
+    MAROON: RED,
+    GREEN: LIME,
+    OLIVE: YELLOW,
+    NAVY: BLUE,
+    PURPLE: MAGENTA,
+    TEAL: CYAN,
+    GRAY: WHITE,
+}
+
+
+class Ansi16Terminal(Ansi8OpenTerminal):
+    def __init__(self):
+        super().__init__()
+        # BG colors are still 8-color :(
+        self.supported_bgcolors = deepcopy(self.supported_colors)
+        # new bright colors
+        self.supported_colors += [
+            DARKGRAY,
+            RED,
+            LIME,
+            YELLOW,
+            BLUE,
+            MAGENTA,
+            CYAN,
+            WHITE,
+        ]
+        self.fg_colormap.update(
+            {
+                DARKGRAY: [ansicodes.BLACK, ansicodes.BOLD],
+                RED: [ansicodes.RED, ansicodes.BOLD],
+                LIME: [ansicodes.GREEN, ansicodes.BOLD],
+                YELLOW: [ansicodes.YELLOW, ansicodes.BOLD],
+                BLUE: [ansicodes.BLUE, ansicodes.BOLD],
+                MAGENTA: [ansicodes.MAGENTA, ansicodes.BOLD],
+                CYAN: [ansicodes.CYAN, ansicodes.BOLD],
+                WHITE: [ansicodes.WHITE, ansicodes.BOLD],
+            }
+        )
+        self.supported_attrs = ["italic", "dim", "underline", "blink"]
+
+    def configure_style(self, style):
+        configured = super().configure_style(style)
+        configured.fg = self._hsl_to_fgcolor(*style.fg.hsl)
+        return configured
+
+    def assert_compatible_stylediff(self, style_diff):
+        super().assert_compatible_stylediff(style_diff)
+        if style_diff.bg is not None:
+            self.assert_compatible_bgcolor(style_diff.bg)
+
+    def assert_compatible_style(self, style):
+        self.assert_compatible_bgcolor(style.bg)
+
+    def assert_compatible_bgcolor(self, color):
+        # check if it's in the DARK colors
+        if color not in DARK_TO_LIGHT:
+            raise UnsupportedColorException("Unsupported background color")
+
+    def _hsl_to_fgcolor(self, h, s, l):
+        color = super()._hsl_to_color(h, s, l)
+        # For grayscale, we want to optimize for a different lightness
+        if color.hsl[1] == 0:
+            if l < 25:
+                return BLACK
+            elif l < 65:
+                return DARKGRAY
+            elif l < 85:
+                return GRAY
+            else:
+                return WHITE
+        if l > 35:
+            return DARK_TO_LIGHT[color]
+        return color

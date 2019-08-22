@@ -32,6 +32,22 @@ class Ansi8Terminal(DefaultTerminal):
             GRAY,
         ]
         self.supported_attrs = []
+        self.fg_colormap = {
+            None: [],
+            Color(): [ansicodes.NOCOLOR],
+            BLACK: [ansicodes.BLACK],
+            RED: [ansicodes.RED],
+            GREEN: [ansicodes.GREEN],
+            YELLOW: [ansicodes.YELLOW],
+            BLUE: [ansicodes.BLUE],
+            PURPLE: [ansicodes.MAGENTA],
+            CYAN: [ansicodes.CYAN],
+            GRAY: [ansicodes.LIGHTGRAY],
+        }
+        self.bg_colormap = {}
+        for k, v in self.fg_colormap:
+            bgcodes = map(ansicodes.fg_to_bg, v)
+            self.bg_colormap[k] = bgcodes
 
     def configure_style(self, style):
         """
@@ -54,45 +70,26 @@ class Ansi8Terminal(DefaultTerminal):
 
     def encode_sequence(self, style_diff):
         self.assert_compatible_stylediff(style_diff)
-        fg_code = self._fg_code(style_diff.fg)
-        bg_code = self._bg_code(style_diff.bg)
-        attr_code = self._attr_code(style_diff.attrs)
-        fg_char = ansicodes.esc(fg_code)
-        bg_char = ansicodes.esc(bg_code)
-        attr_char = ansicodes.esc(attr_code)
-        return attr_char + fg_char + bg_char
+        fg_codes = self._fg_codes(style_diff.fg)
+        bg_codes = self._bg_codes(style_diff.bg)
+        attr_codes = self._attr_codes(style_diff.attrs)
+        fg_seq = map(ansicodes.esc, fg_codes)
+        bg_seq = map(ansicodes.esc, bg_codes)
+        attr_chars = map(ansicodes.esc, attr_codes)
+        attr_seq = "".join(attr_chars)
+        return attr_seq + fg_seq + bg_seq
 
-    def _fg_code(self, fg_color):
-        if fg_color is None:
-            return None
-
-        if fg_color.isreset():
-            return ansicodes.NOCOLOR
-
-        if fg_color == BLACK:
-            return ansicodes.BLACK
-        elif fg_color == RED:
-            return ansicodes.RED
-        elif fg_color == GREEN:
-            return ansicodes.GREEN
-        elif fg_color == YELLOW:
-            return ansicodes.YELLOW
-        elif fg_color == BLUE:
-            return ansicodes.BLUE
-        elif fg_color == PURPLE:
-            return ansicodes.MAGENTA
-        elif fg_color == CYAN:
-            return ansicodes.CYAN
-        elif fg_color == GRAY:
-            return ansicodes.LIGHTGRAY
-        else:
+    def _fg_codes(self, fg_color):
+        ansi = self.fg_colormap.get(fg_color)
+        if ansi is None:
             raise UnsupportedColorException()
+        return ansi
 
-    def _bg_code(self, bg_color):
-        return ansicodes.fg_to_bg(self._fg_code(bg_color))
+    def _bg_codes(self, bg_color):
+        return map(ansicodes.fg_to_bg, self._fg_codes(bg_color))
 
-    def _attr_code(self, attrs):
-        return None
+    def _attr_codes(self, attrs):
+        return []
 
     def _hsl_to_color(self, h, s, l):
         # grayscale, low saturation

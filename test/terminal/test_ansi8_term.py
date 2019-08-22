@@ -18,7 +18,7 @@ from lilies.terminal.exceptions import (
 )
 
 
-class TestDefaultTerminal(unittest.TestCase):
+class TestAnsi8Terminal(unittest.TestCase):
     def setUp(self):
         self.term = Ansi8Terminal()
 
