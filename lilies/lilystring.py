@@ -13,6 +13,7 @@ from .base_utils import isstringish, wilt
 from .colorama_shim import match_code as MATCH
 from .colorama_shim import reset_code as RESET
 from .colors import TextColor
+from .style.styles import Style
 
 
 # Mapping dictionary for unicode -> ascii.
@@ -627,6 +628,47 @@ class LilyStringPiece(object):
 
     def get_color(self):
         return self.color.name
+
+
+# This class will eventually completely replace
+# LilyStringPiece, it's named like this to
+# indicte that it's not currently active, but will be.
+# TODO: Fix up LilyString so `get_color` isn't much of a thing
+# It should use entirely styles.
+class FutureLilyStringPiece(object):
+    def __init__(self, s, style):
+        try:
+            self.text = str(s)
+        except UnicodeDecodeError:
+            self.text = s.decode("utf-8")
+        self.style = style
+
+    def __len__(self):
+        return len(self.text)
+
+
+class LilyStringCompiler(object):
+    """
+    A compiler object that will take a series of
+    LilyStringPieces and compile them to display
+    in a particular terminal. Designed to 'just work'
+    even when the colors/styles used are not fully
+    supported within the terminal environment chosen.
+    """
+
+    def __init__(self, terminal):
+        self.term = terminal
+
+    def compile(self, pieces):
+        compiled_parts = []
+        previous_style = Style()
+        for piece in pieces:
+            cur_style = self.term.configure_style(piece.style)
+            diff = cur_style.diff(previous_style)
+            previous_style = cur_style
+            compiled_parts.append(self.term.encode_sequence(diff))
+            compiled_parts.append(piece.text)
+        return "".join(compiled_parts)
 
 
 class LilyStringError(Exception):
