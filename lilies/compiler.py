@@ -2,16 +2,15 @@ from .style import Style
 from .terminal import detect_terminal
 
 
-_compiler = None
-
-
-def detect_compiler():
-    global _compiler
-    if _compiler is not None:
-        return _compiler
+def get_compiler():
     return LilyStringCompiler(detect_terminal())
 
 
+# FIXME: This should have a compiler override
+# that exists as a context manager. It should be
+# able to override the default compiler for a period.
+# Use cases: hashing/equality detection where
+# different terminal environments shouldn't matter.
 class LilyStringCompiler(object):
     """
     A compiler object that will take a series of

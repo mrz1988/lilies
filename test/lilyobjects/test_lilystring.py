@@ -11,6 +11,7 @@ from lilies.lilystring import (
     InvalidInputError,
     LilyStringPiece,
 )
+from lilies.style.parse import InvalidStyleError
 
 
 class TestLilyString(unittest.TestCase):
@@ -243,16 +244,16 @@ class TestLilyString(unittest.TestCase):
             p_one.resize(40, justify="garbage")
 
         # test garbage left fill color throws error
-        with self.assertRaises(KeyError):
-            p_one.resize(40, justify="center", l_fill_clr="garbage")
+        with self.assertRaises(InvalidStyleError):
+            p_one.resize(40, justify="center", l_fill_styl="garbage")
 
         # test garbage right fill color throws error
-        with self.assertRaises(KeyError):
-            p_one.resize(40, justify="center", r_fill_clr="garbage")
+        with self.assertRaises(InvalidStyleError):
+            p_one.resize(40, justify="center", r_fill_styl="garbage")
 
         # test garbage elipsis color throws error
-        with self.assertRaises(KeyError):
-            p_one.resize(10, elipsis_clr="garbage", add_elipsis=True)
+        with self.assertRaises(InvalidStyleError):
+            p_one.resize(10, elipsis_styl="garbage", add_elipsis=True)
 
         # test making too short causes error
         with self.assertRaises(LilyStringError):

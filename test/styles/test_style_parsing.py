@@ -1,7 +1,7 @@
 import unittest
 from lilies.style.colors import Color
 from lilies.style.palette import get_color
-from lilies.style.parse import parse_style, InvalidStyleException
+from lilies.style.parse import parse_style, InvalidStyleError
 
 
 class TestStyleParsing(unittest.TestCase):
@@ -12,29 +12,29 @@ class TestStyleParsing(unittest.TestCase):
         self.assertEqual([], style.attrs)
 
     def test_fails_on_nonstrings(self):
-        with self.assertRaises(InvalidStyleException):
+        with self.assertRaises(InvalidStyleError):
             parse_style(10)
-        with self.assertRaises(InvalidStyleException):
+        with self.assertRaises(InvalidStyleError):
             parse_style(["list"])
 
     def test_fails_on_invalid_fgcolor(self):
-        with self.assertRaises(InvalidStyleException):
+        with self.assertRaises(InvalidStyleError):
             parse_style("invalid")
 
     def test_fails_on_invalid_bgcolor(self):
-        with self.assertRaises(InvalidStyleException):
+        with self.assertRaises(InvalidStyleError):
             parse_style("on invalid")
 
     def test_fails_on_invalid_only_attribute(self):
-        with self.assertRaises(InvalidStyleException):
+        with self.assertRaises(InvalidStyleError):
             parse_style("invalid red")
 
     def test_fails_on_invalid_middle_attribute(self):
-        with self.assertRaises(InvalidStyleException):
+        with self.assertRaises(InvalidStyleError):
             parse_style("bold, invalid red on blue")
 
     def test_fails_on_empty_middle_attribute(self):
-        with self.assertRaises(InvalidStyleException):
+        with self.assertRaises(InvalidStyleError):
             parse_style("bold, ,italic red on blue")
 
     def test_can_parse_fg_color(self):
