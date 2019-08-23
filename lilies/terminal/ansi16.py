@@ -4,27 +4,27 @@ from copy import deepcopy
 from .ansi8open import Ansi8OpenTerminal
 from .exceptions import UnsupportedColorException
 from . import ansicodes
-from ..style.colors import get
+from ..style.palette import get_color
 
 # darks
-BLACK = get("black")
-MAROON = get("maroon")
-GREEN = get("green")
-OLIVE = get("olive")
-NAVY = get("navy")
-PURPLE = get("purple")
-TEAL = get("teal")
-GRAY = get("silver")
+BLACK = get_color("black")
+MAROON = get_color("maroon")
+GREEN = get_color("green")
+OLIVE = get_color("olive")
+NAVY = get_color("navy")
+PURPLE = get_color("purple")
+TEAL = get_color("teal")
+GRAY = get_color("silver")
 
 # lights
-DARKGRAY = get("grey")
-RED = get("red")
-LIME = get("lime")
-YELLOW = get("yellow")
-BLUE = get("blue")
-MAGENTA = get("fuchsia")
-CYAN = get("aqua")
-WHITE = get("white")
+DARKGRAY = get_color("grey")
+RED = get_color("red")
+LIME = get_color("lime")
+YELLOW = get_color("yellow")
+BLUE = get_color("blue")
+MAGENTA = get_color("fuchsia")
+CYAN = get_color("aqua")
+WHITE = get_color("white")
 
 DARK_TO_LIGHT = {
     BLACK: DARKGRAY,

@@ -1,6 +1,7 @@
 import unittest
-from lilies.style.colors import get, Color
+from lilies.style.colors import Color
 from lilies.style.styles import StyleDiff, Style
+from lilies.style.palette import get_color
 from lilies.terminal.base import DefaultTerminal
 from lilies.terminal.exceptions import (
     UnsupportedColorException,
@@ -13,12 +14,12 @@ class TestDefaultTerminal(unittest.TestCase):
         self.term = DefaultTerminal()
 
     def test_fgcolors_are_configured_out(self):
-        style = Style(get("red"))
+        style = Style(get_color("red"))
         result = self.term.configure_style(style)
         self.assertEqual(Color(), result.fg)
 
     def test_bgcolors_are_configured_out(self):
-        style = Style(bg=get("red"))
+        style = Style(bg=get_color("red"))
         result = self.term.configure_style(style)
         self.assertEqual(Color(), result.bg)
 
@@ -28,12 +29,12 @@ class TestDefaultTerminal(unittest.TestCase):
         self.assertEqual([], result.attrs)
 
     def test_fgcolors_are_not_compatible_diffs(self):
-        diff = StyleDiff(get("red"))
+        diff = StyleDiff(get_color("red"))
         with self.assertRaises(UnsupportedColorException):
             self.term.assert_compatible_stylediff(diff)
 
     def test_bgcolors_are_not_compatible_diffs(self):
-        diff = StyleDiff(bg=get("red"))
+        diff = StyleDiff(bg=get_color("red"))
         with self.assertRaises(UnsupportedColorException):
             self.term.assert_compatible_stylediff(diff)
 
@@ -48,12 +49,12 @@ class TestDefaultTerminal(unittest.TestCase):
             self.term.assert_compatible_stylediff(diff)
 
     def test_fgcolors_are_not_compatible_styles(self):
-        style = Style(get("red"))
+        style = Style(get_color("red"))
         with self.assertRaises(UnsupportedColorException):
             self.term.assert_compatible_style(style)
 
     def test_bgcolors_are_not_compatible_styles(self):
-        style = Style(bg=get("red"))
+        style = Style(bg=get_color("red"))
         with self.assertRaises(UnsupportedColorException):
             self.term.assert_compatible_style(style)
 

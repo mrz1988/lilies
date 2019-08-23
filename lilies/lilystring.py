@@ -600,8 +600,8 @@ class LilyString(LilyBase):
 
     def style_at(self, index, default=None):
         if index < 0:
-            index += self.__len__
-        if index >= self.__len__ or index < 0:
+            index += self.__len__()
+        if index >= self.__len__() or index < 0:
             return default
         for p in self._pieces:
             index -= len(p)

@@ -1,5 +1,6 @@
 from future.utils import string_types
 from . import colors
+from .palette import get_color
 from .styles import Style
 
 
@@ -108,7 +109,7 @@ def _parse_style_str(style):
         ix = step2.index("on")
         bg_str = "".join(step2[ix + 1 :])
         bg_str = _clean_colorname(bg_str)
-        bg = colors.get(bg_str)
+        bg = get_color(bg_str)
         if not bg:
             raise InvalidStyleException(
                 "Invalid background color: {bg}".format(bg=bg_str)
@@ -128,7 +129,7 @@ def _parse_style_str(style):
     if len(fg_str) == 0:
         fg = colors.Color()
     else:
-        fg = colors.get(fg_str)
+        fg = get_color(fg_str)
         if not fg:
             raise InvalidStyleException(
                 "Invalid foreground color: {fg}".format(fg=fg_str)

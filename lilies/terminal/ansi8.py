@@ -1,17 +1,18 @@
 from .base import DefaultTerminal
 from . import ansicodes
 from .exceptions import UnsupportedColorException
-from ..style.colors import get, Color
+from ..style.colors import Color
 from ..style.styles import Style
+from ..style.palette import get_color
 
-BLACK = get("black")
-RED = get("maroon")
-GREEN = get("green")
-YELLOW = get("olive")
-BLUE = get("navy")
-PURPLE = get("purple")
-CYAN = get("teal")
-GRAY = get("silver")
+BLACK = get_color("black")
+RED = get_color("maroon")
+GREEN = get_color("green")
+YELLOW = get_color("olive")
+BLUE = get_color("navy")
+PURPLE = get_color("purple")
+CYAN = get_color("teal")
+GRAY = get_color("silver")
 
 
 class Ansi8Terminal(DefaultTerminal):

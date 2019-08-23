@@ -1,6 +1,7 @@
 import unittest
-from lilies.style.colors import get, Color
+from lilies.style.colors import Color
 from lilies.style.styles import StyleDiff, Style
+from lilies.style.palette import get_color
 from lilies.terminal.ansi8 import (
     Ansi8Terminal,
     BLACK,
@@ -23,15 +24,15 @@ class TestAnsi8Terminal(unittest.TestCase):
         self.term = Ansi8Terminal()
 
     def test_fg_colors_are_configured(self):
-        style = Style(get("lightcoral"))
+        style = Style(get_color("lightcoral"))
         result = self.term.configure_style(style)
-        self.assertEqual(get("maroon"), result.fg)
+        self.assertEqual(get_color("maroon"), result.fg)
 
     def test_bg_colors_are_configured(self):
-        style = Style(bg=get("lightcoral"))
+        style = Style(bg=get_color("lightcoral"))
         result = self.term.configure_style(style)
         print(result.bg.rgb)
-        self.assertEqual(get("maroon"), result.bg)
+        self.assertEqual(get_color("maroon"), result.bg)
 
     def test_attrs_are_configured_out(self):
         style = Style(attrs=["bold", "underline"])
@@ -39,12 +40,12 @@ class TestAnsi8Terminal(unittest.TestCase):
         self.assertEqual([], result.attrs)
 
     def test_bad_fgcolors_are_incompatible(self):
-        diff = StyleDiff(get("lightcoral"))
+        diff = StyleDiff(get_color("lightcoral"))
         with self.assertRaises(UnsupportedColorException):
             self.term.assert_compatible_stylediff(diff)
 
     def test_bad_bgcolors_are_incompatible(self):
-        diff = StyleDiff(bg=get("lime"))
+        diff = StyleDiff(bg=get_color("lime"))
         with self.assertRaises(UnsupportedColorException):
             self.term.assert_compatible_stylediff(diff)
 
@@ -59,7 +60,7 @@ class TestAnsi8Terminal(unittest.TestCase):
             self.term.assert_compatible_stylediff(diff)
 
     def test_encode_sequence_fails_on_bad_colors(self):
-        diff = StyleDiff(get("lime"))
+        diff = StyleDiff(get_color("lime"))
         with self.assertRaises(UnsupportedColorException):
             self.term.encode_sequence(diff)
 
@@ -69,13 +70,13 @@ class TestAnsi8Terminal(unittest.TestCase):
             self.term.encode_sequence(diff)
 
     def test_encode_sequence_properly_encodes_fg(self):
-        diff = StyleDiff(get("maroon"))
+        diff = StyleDiff(get_color("maroon"))
         result = self.term.encode_sequence(diff)
         expected = "\033[31m"
         self.assertEqual(expected, result)
 
     def test_encode_sequence_properly_encodes_bg(self):
-        diff = StyleDiff(bg=get("maroon"))
+        diff = StyleDiff(bg=get_color("maroon"))
         result = self.term.encode_sequence(diff)
         expected = "\033[41m"
         self.assertEqual(expected, result)
@@ -93,7 +94,7 @@ class TestAnsi8Terminal(unittest.TestCase):
         self.assertEqual(expected, result)
 
     def test_encode_sequence_properly_encodes_multi(self):
-        diff = StyleDiff(get("green"), bg=Color())
+        diff = StyleDiff(get_color("green"), bg=Color())
         result = self.term.encode_sequence(diff)
         expected = "\033[32m\033[49m"
         self.assertEqual(expected, result)
