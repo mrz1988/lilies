@@ -44,6 +44,9 @@ def parse_style(style):
     Format:
     comma, separated, attributes FG_COLOR on BG_COLOR
     """
+    if style is None:
+        return Style()
+
     if not isinstance(style, (string_types,)):
         raise InvalidStyleException("Expected a string type")
     # Step 1: split out attributes with commas

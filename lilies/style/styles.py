@@ -1,6 +1,9 @@
 from .colors import Color
 
 
+MATCH = "__match__"
+
+
 class StyleDiff(object):
     def __init__(self, fg=None, bg=None, attrs={}):
         self.fg = fg

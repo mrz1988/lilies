@@ -4,6 +4,12 @@ from lilies.style.parse import parse_style, InvalidStyleException
 
 
 class TestStyleParsing(unittest.TestCase):
+    def test_none_returns_default(self):
+        style = parse_style(None)
+        self.assertEqual(Color(), style.fg)
+        self.assertEqual(Color(), style.bg)
+        self.assertEqual([], style.attrs)
+
     def test_fails_on_nonetype(self):
         with self.assertRaises(InvalidStyleException):
             parse_style(None)
