@@ -1,6 +1,6 @@
 from builtins import super
 
-from .base import DefaultTerminal
+from .ansi8 import Ansi8Terminal
 from .attr_term import AnsiAttributeTerm
 from . import ansicodes
 from .exceptions import UnsupportedColorException
@@ -25,7 +25,7 @@ COLOR_INTENSITY_MAP = {
 GRAY_MAGNITUDES = range(8, 240, 10)
 
 
-class Ansi256Terminal(DefaultTerminal, AnsiAttributeTerm):
+class Ansi256Terminal(AnsiAttributeTerm, Ansi8Terminal):
     """
     An 256-color ansi terminal
     """
@@ -53,9 +53,32 @@ class Ansi256Terminal(DefaultTerminal, AnsiAttributeTerm):
             return style in self.supported_attrs
 
         attrs = filter(issupported, style.attrs)
+        attrs = [attr for attr in attrs]
         return Style(fg, bg, attrs)
 
+    def assert_compatible_color(self, color):
+        if color == Color():
+            return
+        (r, g, b) = color.rgb
+        if r == g and g == b:
+            if r in GRAY_MAGNITUDES:
+                return
+            msg = "color unsupported in this terminal: rgb{clr}".format(
+                color.rgb
+            )
+            raise UnsupportedColorException(msg)
+
+        for color_part in color.rgb:
+            if color_part == 0 or color_part in COLOR_MAGNITUDES:
+                continue
+            msg = "color unsupported in this terminal: rgb{clr}".format(
+                color.rgb
+            )
+            raise UnsupportedColorException(msg)
+
     def _fg_codes(self, fg_color):
+        if fg_color is None:
+            return []
         if fg_color == Color():
             return [ansicodes.NOCOLOR]
         ansi = self._ansi256_code(fg_color)
@@ -63,6 +86,8 @@ class Ansi256Terminal(DefaultTerminal, AnsiAttributeTerm):
         return [formatted]
 
     def _bg_codes(self, bg_color):
+        if bg_color is None:
+            return []
         if bg_color == Color():
             return [ansicodes.fg_to_bg(ansicodes.NOCOLOR)]
         ansi = self._ansi256_code(bg_color)

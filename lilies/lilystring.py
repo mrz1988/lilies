@@ -156,7 +156,7 @@ class LilyString(LilyBase):
         # _pieces. Lazy compilation is probably what we want, as long as
         # __str__ isn't run while one of these helper methods is abusing
         # _pieces internally.
-        self._compiler.compile(self._pieces)
+        return self._compiler.compile(self._pieces)
 
     def __repr__(self):
         return "c'" + self.__str__() + "'"

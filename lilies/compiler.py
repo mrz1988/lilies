@@ -33,4 +33,7 @@ class LilyStringCompiler(object):
             previous_style = cur_style
             compiled_parts.append(self.term.encode_sequence(diff))
             compiled_parts.append(piece.text)
+        # reset
+        diff = Style().diff(previous_style)
+        compiled_parts.append(self.term.encode_sequence(diff))
         return "".join(compiled_parts)
