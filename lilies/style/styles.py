@@ -34,3 +34,6 @@ class Style(object):
         for attr in removed_attrs:
             attrs_diff[attr] = False
         return StyleDiff(fg_diff, bg_diff, attrs_diff)
+
+    def is_default(self):
+        return self.fg == Color() and self.bg == Color() and self.attrs == []

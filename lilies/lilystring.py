@@ -148,18 +148,15 @@ class LilyString(LilyBase):
     def __init__(self, s="", style=Style(), compiler=detect_compiler()):
         self._pieces = []
         self._append(s, style)
+        self._compiler = compiler
 
     def __str__(self):
-        sb = ""
-        for piece in self._pieces:
-            sb += str(piece)
-        return sb
-
-    def __unicode__(self):
-        sb = u""
-        for piece in self._pieces:
-            sb += str(piece)
-        return sb
+        # TODO: LilyStrings are supposed to be immutable, so this shouldn't
+        # need to be run every time. This means better enforcement around
+        # _pieces. Lazy compilation is probably what we want, as long as
+        # __str__ isn't run while one of these helper methods is abusing
+        # _pieces internally.
+        self._compiler.compile(self._pieces)
 
     def __repr__(self):
         return "c'" + self.__str__() + "'"
@@ -248,6 +245,8 @@ class LilyString(LilyBase):
         return not self.__eq__(other)
 
     def __hash__(self):
+        # FIXME: This will now give different hashes in different terminals.
+        # THIS IS NOT SO GREAT!
         return hash(self.__str__())
 
     def __contains__(self, other):
@@ -449,7 +448,7 @@ class LilyString(LilyBase):
         _new._flatten()
         return _new
 
-    def color_regex(self, pattern, style_str="", flags=0, num=0):
+    def style_regex(self, pattern, style_str=None, flags=0, num=0):
         chars = self.wilt()
         if num == 1:
             m = [re.match(pattern, chars, flags)]

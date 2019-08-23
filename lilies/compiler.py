@@ -1,4 +1,15 @@
 from .style import Style
+from .terminal import detect_terminal
+
+
+_compiler = None
+
+
+def detect_compiler():
+    global _compiler
+    if _compiler is not None:
+        return _compiler
+    return LilyStringCompiler(detect_terminal())
 
 
 class LilyStringCompiler(object):

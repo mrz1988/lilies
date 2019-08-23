@@ -39,14 +39,32 @@ def _translate_attr(attr):
 
 
 def parse_style(style):
-    """
-    parses the entire style string.
-    Format:
-    comma, separated, attributes FG_COLOR on BG_COLOR
-    """
     if style is None:
         return Style()
 
+    return _parse_style_str(style)
+
+
+def _parse_style_str(style):
+    """
+    parses style as a style string.
+    Format:
+    comma, separated, attributes FG_COLOR on BG_COLOR
+
+    Examples:
+
+    Bold, underlined, red text on a black background
+    bold, underlined red on black
+
+    Red text on blue background:
+    red on blue
+
+    Green text:
+    green
+
+    Normal text on a white background:
+    on white
+    """
     if not isinstance(style, (string_types,)):
         raise InvalidStyleException("Expected a string type")
     # Step 1: split out attributes with commas
