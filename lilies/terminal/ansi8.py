@@ -45,9 +45,10 @@ class Ansi8Terminal(DefaultTerminal):
             GRAY: [ansicodes.LIGHTGRAY],
         }
         self.bg_colormap = {}
-        for k, v in self.fg_colormap:
-            bgcodes = map(ansicodes.fg_to_bg, v)
-            self.bg_colormap[k] = bgcodes
+        for key in self.fg_colormap:
+            val = self.fg_colormap[key]
+            bgcodes = map(ansicodes.fg_to_bg, val)
+            self.bg_colormap[key] = bgcodes
 
     def configure_style(self, style):
         """
@@ -73,8 +74,8 @@ class Ansi8Terminal(DefaultTerminal):
         fg_codes = self._fg_codes(style_diff.fg)
         bg_codes = self._bg_codes(style_diff.bg)
         attr_codes = self._attr_codes(style_diff.attrs)
-        fg_seq = map(ansicodes.esc, fg_codes)
-        bg_seq = map(ansicodes.esc, bg_codes)
+        fg_seq = "".join(map(ansicodes.esc, fg_codes))
+        bg_seq = "".join(map(ansicodes.esc, bg_codes))
         attr_chars = map(ansicodes.esc, attr_codes)
         attr_seq = "".join(attr_chars)
         return attr_seq + fg_seq + bg_seq

@@ -47,6 +47,10 @@ class Color(object):
         return self.rgb is None and self.hsl is None
 
     def __hash__(self):
+        # This is a hack to make sure that None is not the same
+        # as an undefined color.
+        if self.rgb is None:
+            return hash("default")
         return hash(self.rgb)
 
     def __eq__(self, other):
