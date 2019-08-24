@@ -11,7 +11,7 @@ from lilies.lilystring import (
     InvalidInputError,
     LilyStringPiece,
 )
-from lilies.style.parse import InvalidStyleError
+from lilies.style.parse import InvalidStyleError, parse_style
 
 
 class TestLilyString(unittest.TestCase):
@@ -139,8 +139,6 @@ class TestLilyString(unittest.TestCase):
                 self.assertEqual(original, wilt(both))
                 self.assertEqual(original, wilt(right))
                 self.assertEqual(original, wilt(left))
-
-                self.assertEqual(str(ps1) + str(ps2), str(both))
 
     def test_multiplication(self):
         for s in self.strings:
@@ -337,8 +335,8 @@ class TestLilyString(unittest.TestCase):
 
     def test_flatten_combines_colors(self):
         s = grow("hello", "blue")
-        s._append("world", "blue")
-        s._append("!", "blue")
+        s._append("world", parse_style("blue"))
+        s._append("!", parse_style("blue"))
         self.assertEqual(3, len(s._pieces))
         len_before = len(s)
         s._flatten()
@@ -347,8 +345,8 @@ class TestLilyString(unittest.TestCase):
 
     def test_flatten_does_not_combine_unlike_colors(self):
         s = grow("hello", "green")
-        s._append("world", "blue")
-        s._append("!", "green")
+        s._append("world", parse_style("blue"))
+        s._append("!", parse_style("green"))
         self.assertEqual(3, len(s._pieces))
         len_before = len(s)
         s._flatten()

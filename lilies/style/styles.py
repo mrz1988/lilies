@@ -37,3 +37,13 @@ class Style(object):
 
     def is_default(self):
         return self.fg == Color() and self.bg == Color() and self.attrs == []
+
+    def __hash__(self):
+        components = (hash(self.fg), hash(self.bg), tuple(self.attrs))
+        return hash(components)
+
+    def __eq__(self, other):
+        return hash(self) == hash(other)
+
+    def __ne__(self, other):
+        return not self.__eq__(other)

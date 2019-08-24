@@ -12,7 +12,7 @@ from .base import LilyBase
 from .base_utils import isstringish, wilt
 from .colorama_shim import reset_code as RESET
 from .style import Style, MATCH, parse_style
-from .compiler import detect_compiler
+from .compiler import get_compiler, compile_all
 
 
 # Mapping dictionary for unicode -> ascii.
@@ -145,18 +145,13 @@ def lstr(s, *args, **kwargs):
 ####
 @python_2_unicode_compatible
 class LilyString(LilyBase):
-    def __init__(self, s="", style=Style(), compiler=detect_compiler()):
+    def __init__(self, s="", style=Style()):
         self._pieces = []
         self._append(s, style)
-        self._compiler = compiler
 
     def __str__(self):
-        # TODO: LilyStrings are supposed to be immutable, so this shouldn't
-        # need to be run every time. This means better enforcement around
-        # _pieces. Lazy compilation is probably what we want, as long as
-        # __str__ isn't run while one of these helper methods is abusing
-        # _pieces internally.
-        return self._compiler.compile(self._pieces)
+        with compile_all:
+            return get_compiler().compile(self._pieces)
 
     def __repr__(self):
         return "c'" + self.__str__() + "'"
@@ -185,9 +180,9 @@ class LilyString(LilyBase):
 
     def __iter__(self):
         for p in self._pieces:
-            color = p.get_color()
+            style = p.style
             for c in p.text:
-                yield LilyString(c, color)
+                yield LilyString(c, style)
 
     def __add__(self, other):
         new_pretty = LilyString()
@@ -245,8 +240,6 @@ class LilyString(LilyBase):
         return not self.__eq__(other)
 
     def __hash__(self):
-        # FIXME: This will now give different hashes in different terminals.
-        # THIS IS NOT SO GREAT!
         return hash(self.__str__())
 
     def __contains__(self, other):
@@ -271,6 +264,12 @@ class LilyString(LilyBase):
                 if self[i + j] != other[j]:
                     break
                 if j == len_other - 1:
+                    print("MATCH")
+                    print(self[i + j]._pieces[0].style.fg.rgb)
+                    print(hash(self[i + j]))
+                    print(other[j]._pieces[0].style.fg.rgb)
+                    print(hash(other[j]))
+                    print("------")
                     return True
         return False
 
@@ -432,7 +431,7 @@ class LilyString(LilyBase):
     def style_char(self, index, *args, **kwargs):
         return self.style_chars([index], *args, **kwargs)
 
-    def style_chars(self, indices, style_str=""):
+    def style_chars(self, indices, style_str=None):
         style = parse_style(style_str)
         chars = self.wilt()
         ixs = sorted(indices)
@@ -598,10 +597,11 @@ class LilyString(LilyBase):
     def isupper(self):
         return self.wilt().isupper()
 
-    def style_at(self, index, default=None):
+    def style_at(self, index, default=Style()):
         if index < 0:
             index += self.__len__()
         if index >= self.__len__() or index < 0:
+            print("returning default")
             return default
         for p in self._pieces:
             index -= len(p)

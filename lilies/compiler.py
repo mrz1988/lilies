@@ -1,16 +1,34 @@
 from .style import Style
-from .terminal import detect_terminal
+from .terminal import detect_terminal, Ansi256Terminal, DefaultTerminal
+
+
+_term_override = None
 
 
 def get_compiler():
+    global _term_override
+    if _term_override is not None:
+        return LilyStringCompiler(_term_override)
     return LilyStringCompiler(detect_terminal())
 
 
-# FIXME: This should have a compiler override
-# that exists as a context manager. It should be
-# able to override the default compiler for a period.
-# Use cases: hashing/equality detection where
-# different terminal environments shouldn't matter.
+class CustomTerminal(object):
+    def __init__(self, terminal):
+        self.terminal = terminal
+
+    def __enter__(self):
+        global _term_override
+        _term_override = self.terminal
+
+    def __exit__(self, t, v, tb):
+        global _term_override
+        _term_override = None
+
+
+compile_all = CustomTerminal(Ansi256Terminal())
+nocolor = CustomTerminal(DefaultTerminal())
+
+
 class LilyStringCompiler(object):
     """
     A compiler object that will take a series of
