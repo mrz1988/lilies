@@ -9,6 +9,7 @@ from .style import Style
 from .base import LilyBase
 from .base_utils import isstringish, islilyblock
 from .lilystring import lstr
+from .compiler import compile_all
 
 
 def block(obj, *args, **kwargs):
@@ -68,7 +69,7 @@ class LilyBlock(LilyBase):
         if other < 1:
             return LilyBlock()
         new = LilyBlock(self._copy_rows())
-        for i in range(other - 1):
+        for _ in range(other - 1):
             new = new.concat(self)
         return new
 
@@ -103,9 +104,8 @@ class LilyBlock(LilyBase):
         return sum(map(len, self._rows))
 
     def __hash__(self):
-        # FIXME: This will now give different hashes in different terminals.
-        # THIS IS NOT SO GREAT!
-        return hash(self.__str__())
+        with compile_all:
+            return hash(self.__str__())
 
     def _copy_rows(self):
         return deepcopy(self._rows)

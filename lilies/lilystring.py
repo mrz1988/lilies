@@ -10,7 +10,6 @@ import re
 
 from .base import LilyBase
 from .base_utils import isstringish, wilt
-from .colorama_shim import reset_code as RESET
 from .style import Style, MATCH, parse_style
 from .compiler import get_compiler, compile_all
 
@@ -150,8 +149,7 @@ class LilyString(LilyBase):
         self._append(s, style)
 
     def __str__(self):
-        with compile_all:
-            return get_compiler().compile(self._pieces)
+        return get_compiler().compile(self._pieces)
 
     def __repr__(self):
         return "c'" + self.__str__() + "'"
@@ -240,7 +238,8 @@ class LilyString(LilyBase):
         return not self.__eq__(other)
 
     def __hash__(self):
-        return hash(self.__str__())
+        with compile_all:
+            return hash(self.__str__())
 
     def __contains__(self, other):
         if not isstringish(other):
@@ -264,12 +263,6 @@ class LilyString(LilyBase):
                 if self[i + j] != other[j]:
                     break
                 if j == len_other - 1:
-                    print("MATCH")
-                    print(self[i + j]._pieces[0].style.fg.rgb)
-                    print(hash(self[i + j]))
-                    print(other[j]._pieces[0].style.fg.rgb)
-                    print(hash(other[j]))
-                    print("------")
                     return True
         return False
 
@@ -601,36 +594,11 @@ class LilyString(LilyBase):
         if index < 0:
             index += self.__len__()
         if index >= self.__len__() or index < 0:
-            print("returning default")
             return default
         for p in self._pieces:
             index -= len(p)
             if index < 0:
                 return p.style
-
-
-class LegacyLilyStringPiece(object):
-    def __init__(self, s, color):
-        try:
-            self.text = str(s)
-        except UnicodeDecodeError:
-            self.text = s.decode("utf-8")
-        self.color = color
-
-    def __len__(self):
-        return len(self.text)
-
-    def __str__(self):
-        return self.color_wrapped(self.text)
-
-    def __unicode__(self):
-        return self.color_wrapped(self.text)
-
-    def color_wrapped(self, s):
-        return self.color.ansi + str(s) + RESET
-
-    def get_color(self):
-        return self.color.name
 
 
 # This class will eventually completely replace
