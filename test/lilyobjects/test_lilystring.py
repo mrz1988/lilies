@@ -258,12 +258,13 @@ class TestLilyString(unittest.TestCase):
             p_one.resize(1, add_elipsis=True)
 
     def test_iter(self):
+        red = parse_style("red")
         for s in self.strings:
             p = grow(s, "red")
             index = 0
             for ch in p:
                 self.assertEqual(s[index], wilt(ch))
-                self.assertEqual("red", ch.get_color())
+                self.assertEqual(red, ch.style_at(0))
                 index += 1
 
     def test_slicing(self):
@@ -315,15 +316,6 @@ class TestLilyString(unittest.TestCase):
         for s in self.strings:
             p = grow(s, "red")
             self.assertEqual(s.swapcase(), wilt(p.swapcase()))
-
-    def test_get_set_color(self):
-        for s in self.strings:
-            p = grow(s)
-            for c in self.colors:
-                if len(s) > 0 and not c == "":
-                    self.assertEqual(c, p.color(c).get_color())
-                else:
-                    self.assertEqual("default", p.color(c).get_color())
 
     def test_flatten_combines_empty_strings(self):
         s = grow("", "red")
