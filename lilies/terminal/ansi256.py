@@ -61,10 +61,12 @@ class Ansi256Terminal(AnsiAttributeTerm, Ansi8Terminal):
             return
         (r, g, b) = color.rgb
         if r == g and g == b:
+            if r == 255 or r == 0:
+                return
             if r in GRAY_MAGNITUDES:
                 return
             msg = "color unsupported in this terminal: rgb{clr}".format(
-                color.rgb
+                clr=color.rgb
             )
             raise UnsupportedColorException(msg)
 
@@ -72,7 +74,7 @@ class Ansi256Terminal(AnsiAttributeTerm, Ansi8Terminal):
             if color_part == 0 or color_part in COLOR_MAGNITUDES:
                 continue
             msg = "color unsupported in this terminal: rgb{clr}".format(
-                color.rgb
+                clr=color.rgb
             )
             raise UnsupportedColorException(msg)
 
