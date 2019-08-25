@@ -16,6 +16,7 @@ from lilies.terminal.ansi8 import (
 )
 from lilies.terminal.ansi8open import Ansi8OpenTerminal
 from lilies.terminal.ansi256 import Ansi256Terminal
+from lilies.terminal.base import DefaultTerminal
 from lilies.terminal.exceptions import (
     UnsupportedColorException,
     UnsupportedAttributeException,
@@ -23,6 +24,7 @@ from lilies.terminal.exceptions import (
 
 
 # Terminals
+DEFTERM = DefaultTerminal()
 ANSI8 = Ansi8Terminal()
 ANSI8OPEN = Ansi8OpenTerminal()
 ANSI256 = Ansi256Terminal()
@@ -32,11 +34,14 @@ ANSI256 = Ansi256Terminal()
 CORAL = get_color("lightcoral")
 NEARCORAL = rgb(255, 130, 140)
 MAROON = get_color("maroon")
+NOCOLOR = Color()
 
 
 @pytest.mark.parametrize(
     "term,incolor,outcolor",
     [
+        (DEFTERM, MAROON, NOCOLOR),
+        (DEFTERM, CORAL, NOCOLOR),
         (ANSI8, CORAL, MAROON),
         (ANSI8OPEN, CORAL, MAROON),
         (ANSI256, CORAL, CORAL),
@@ -52,6 +57,8 @@ def test_fg_colors_are_configured(term, incolor, outcolor):
 @pytest.mark.parametrize(
     "term,incolor,outcolor",
     [
+        (DEFTERM, MAROON, NOCOLOR),
+        (DEFTERM, CORAL, NOCOLOR),
         (ANSI8, CORAL, MAROON),
         (ANSI8OPEN, CORAL, MAROON),
         (ANSI256, CORAL, CORAL),
@@ -65,7 +72,13 @@ def test_bg_colors_are_configured(term, incolor, outcolor):
 
 
 @pytest.mark.parametrize(
-    "term,inattrs,outattrs", [(ANSI8, ["bold", "underline"], [])]
+    "term,inattrs,outattrs",
+    [
+        (DEFTERM, ["bold", "underline"], []),
+        (ANSI8, ["bold", "underline"], []),
+        (ANSI8OPEN, ["bold", "underline"], ["bold", "underline"]),
+        (ANSI256, ["bold", "underline"], ["bold", "underline"]),
+    ],
 )
 def test_attrs_are_configured(term, inattrs, outattrs):
     style = Style(attrs=inattrs)
@@ -73,42 +86,48 @@ def test_attrs_are_configured(term, inattrs, outattrs):
     assert outattrs == result.attrs
 
 
-@pytest.mark.parametrize("term,color", [(ANSI8, CORAL)])
+@pytest.mark.parametrize(
+    "term,color", [(DEFTERM, MAROON), (DEFTERM, CORAL), (ANSI8, CORAL)]
+)
 def test_bad_fgcolors_are_incompatible(term, color):
     diff = StyleDiff(color)
     with pytest.raises(UnsupportedColorException):
         term.assert_compatible_stylediff(diff)
 
 
-@pytest.mark.parametrize("term,color", [(ANSI8, CORAL)])
+@pytest.mark.parametrize(
+    "term,color", [(DEFTERM, MAROON), (DEFTERM, CORAL), (ANSI8, CORAL)]
+)
 def test_bad_bgcolors_are_incompatible(term, color):
     diff = StyleDiff(bg=color)
     with pytest.raises(UnsupportedColorException):
         term.assert_compatible_stylediff(diff)
 
 
-@pytest.mark.parametrize("term,attr", [(ANSI8, "bold")])
+@pytest.mark.parametrize("term,attr", [(ANSI8, "bold"), (DEFTERM, "bold")])
 def test_bad_true_attrs_are_incompatible(term, attr):
     diff = StyleDiff(attrs={attr: True})
     with pytest.raises(UnsupportedAttributeException):
         term.assert_compatible_stylediff(diff)
 
 
-@pytest.mark.parametrize("term,attr", [(ANSI8, "bold")])
+@pytest.mark.parametrize("term,attr", [(ANSI8, "bold"), (DEFTERM, "bold")])
 def test_bad_false_attrs_are_incompatible(term, attr):
     diff = StyleDiff(attrs={attr: False})
     with pytest.raises(UnsupportedAttributeException):
         term.assert_compatible_stylediff(diff)
 
 
-@pytest.mark.parametrize("term,color", [(ANSI8, CORAL)])
+@pytest.mark.parametrize(
+    "term,color", [(DEFTERM, MAROON), (DEFTERM, CORAL), (ANSI8, CORAL)]
+)
 def test_encode_sequence_fails_on_bad_colors(term, color):
     diff = StyleDiff(color)
     with pytest.raises(UnsupportedColorException):
         term.encode_sequence(diff)
 
 
-@pytest.mark.parametrize("term,attr", [(ANSI8, "bold")])
+@pytest.mark.parametrize("term,attr", [(ANSI8, "bold"), (DEFTERM, "bold")])
 def test_encode_sequence_fails_on_bad_attrs(term, attr):
     diff = StyleDiff(attrs={attr: False})
     with pytest.raises(UnsupportedAttributeException):
@@ -194,6 +213,7 @@ def test_encode_sequence_properly_encodes_bgreset(term, resetcode):
 @pytest.mark.parametrize(
     "term,stylediff,ansi",
     [
+        (DEFTERM, StyleDiff(), ""),
         (ANSI8, StyleDiff(get_color("green"), bg=Color()), "\033[32m\033[49m"),
         (
             ANSI8OPEN,
