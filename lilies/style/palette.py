@@ -6,6 +6,14 @@ def get_color(name):
     return palette.get(name)
 
 
+def rgb(r, g, b):
+    return Color(rgb=(r, g, b))
+
+
+def hsl(h, s, l):
+    return Color(hsl=(h, s, l))
+
+
 aliases = {"cyan": "aqua"}
 
 
