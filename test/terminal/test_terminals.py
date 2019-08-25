@@ -64,45 +64,53 @@ def test_bg_colors_are_configured(term, incolor, outcolor):
     assert outcolor == result.bg
 
 
-def test_attrs_are_configured_out(term):
-    style = Style(attrs=["bold", "underline"])
+@pytest.mark.parameterize(
+    "term,inattrs,outattrs", [(ANSI8, ["bold", "underline"], [])]
+)
+def test_attrs_are_configured(term, inattrs, outattrs):
+    style = Style(attrs=inattrs)
     result = term.configure_style(style)
-    assert [] == result.attrs
+    assert outattrs == result.attrs
 
 
-def test_bad_fgcolors_are_incompatible(term):
-    diff = StyleDiff(get_color("lightcoral"))
-    with term.assertRaises(UnsupportedColorException):
+@pytest.mark.parameterize("term,color", [(ANSI8, CORAL)])
+def test_bad_fgcolors_are_incompatible(term, color):
+    diff = StyleDiff(color)
+    with pytest.raises(UnsupportedColorException):
         term.assert_compatible_stylediff(diff)
 
 
-def test_bad_bgcolors_are_incompatible(term):
-    diff = StyleDiff(bg=get_color("lime"))
-    with term.assertRaises(UnsupportedColorException):
+@pytest.mark.parameterize("term,color", [(ANSI8, CORAL)])
+def test_bad_bgcolors_are_incompatible(term, color):
+    diff = StyleDiff(bg=color)
+    with pytest.raises(UnsupportedColorException):
         term.assert_compatible_stylediff(diff)
 
 
-def test_bad_true_attrs_are_incompatible(term):
-    diff = StyleDiff(attrs={"bold": True})
-    with term.assertRaises(UnsupportedAttributeException):
+@pytest.mark.parameterize("term,attr", [(ANSI8, "bold")])
+def test_bad_true_attrs_are_incompatible(term, attr):
+    diff = StyleDiff(attrs={attr: True})
+    with pytest.raises(UnsupportedAttributeException):
         term.assert_compatible_stylediff(diff)
 
 
-def test_bad_false_attrs_are_incompatible(term):
-    diff = StyleDiff(attrs={"bold": False})
-    with term.assertRaises(UnsupportedAttributeException):
+@pytest.mark.parameterize("term,attr", [(ANSI8, "bold")])
+def test_bad_false_attrs_are_incompatible(term, attr):
+    diff = StyleDiff(attrs={attr: False})
+    with pytest.raises(UnsupportedAttributeException):
         term.assert_compatible_stylediff(diff)
 
 
-def test_encode_sequence_fails_on_bad_colors(term):
-    diff = StyleDiff(get_color("lime"))
-    with term.assertRaises(UnsupportedColorException):
+@pytest.mark.parameterize("term,color", [(ANSI8, CORAL)])
+def test_encode_sequence_fails_on_bad_colors(term, color):
+    diff = StyleDiff(color)
+    with pytest.raises(UnsupportedColorException):
         term.encode_sequence(diff)
 
 
 def test_encode_sequence_fails_on_bad_attrs(term):
     diff = StyleDiff(attrs={"bold": False})
-    with term.assertRaises(UnsupportedAttributeException):
+    with pytest.raises(UnsupportedAttributeException):
         term.encode_sequence(diff)
 
 
