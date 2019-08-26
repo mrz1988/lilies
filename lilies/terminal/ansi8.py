@@ -1,8 +1,7 @@
 from .nocolor import NoColorTerminal
 from . import ansicodes
 from .exceptions import UnsupportedColorException
-from ..style.colors import Color
-from ..style.styles import Style
+from ..style import Color, Style
 from ..style.palette import get_color
 
 BLACK = get_color("black")

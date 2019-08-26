@@ -7,6 +7,11 @@ def get_compiler():
     return _sm.compiler()
 
 
+def teardown():
+    global _sm
+    _sm.teardown()
+
+
 class StateManager(object):
     def __init__(self):
         self.appstate = {}

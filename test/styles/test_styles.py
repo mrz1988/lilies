@@ -1,6 +1,6 @@
 import unittest
-from lilies.style.colors import rgb_to_hsl, hsl_to_rgb, Color
-from lilies.style.styles import Style
+from lilies.style.colors import rgb_to_hsl, hsl_to_rgb
+from lilies.style import Color, Style
 from lilies.style.palette import get_color
 
 

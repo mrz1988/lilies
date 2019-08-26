@@ -1,8 +1,7 @@
 from .base import BaseTerminal
 from .exceptions import UnsupportedAttributeException
 from .exceptions import UnsupportedColorException
-from ..style.styles import Style
-from ..style.colors import Color
+from ..style import Color, Style
 
 
 class NoColorTerminal(BaseTerminal):

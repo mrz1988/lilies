@@ -4,8 +4,7 @@ from .ansi8 import Ansi8Terminal
 from .attr_mixin import AnsiAttributesMixin
 from . import ansicodes
 from .exceptions import UnsupportedColorException
-from ..style.colors import Color
-from ..style.styles import Style
+from ..style import Color, Style
 
 # ANSI 256 color uses 5 color intensities plus "none" for each of R, G, B.
 # This identifies the standard "color space" for colored text, not including
@@ -28,7 +27,7 @@ GRAY_MAGNITUDES = range(8, 240, 10)
 
 class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
     """
-    An 256-color ansi terminal
+    A 256-color ansi terminal
     """
 
     def __init__(self):

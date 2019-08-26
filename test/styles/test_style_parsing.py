@@ -1,5 +1,5 @@
 import unittest
-from lilies.style.colors import Color
+from lilies.style import Color
 from lilies.style.palette import get_color
 from lilies.style.parse import parse_style, InvalidStyleError
 

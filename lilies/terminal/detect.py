@@ -140,9 +140,8 @@ def _get_windows_color(system):
 
     # FIXME
     # Chalk uses something like this,
-    # but this fails badly if we are in
-    # CMD, or presumably also in PowerShell...
-    # release = system.version
+    # And we have reason to believe this is doable
+    # With some simple shims. Set this up:
     # if release[0] == "10":
     #    # Windows10 started to add real color support.
     #    # Detect if this version is up to date
