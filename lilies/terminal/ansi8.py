@@ -1,4 +1,4 @@
-from .base import DefaultTerminal
+from .nocolor import NoColorTerminal
 from . import ansicodes
 from .exceptions import UnsupportedColorException
 from ..style.colors import Color
@@ -15,7 +15,7 @@ CYAN = get_color("teal")
 GRAY = get_color("silver")
 
 
-class Ansi8Terminal(DefaultTerminal):
+class Ansi8Terminal(NoColorTerminal):
     """
     An 8-color ansi terminal
     """
@@ -70,27 +70,16 @@ class Ansi8Terminal(DefaultTerminal):
         attrs = filter(issupported, style.attrs)
         return Style(fg, bg, attrs)
 
-    def encode_sequence(self, style_diff):
-        self.assert_compatible_stylediff(style_diff)
-        fg_codes = self._fg_codes(style_diff.fg)
-        bg_codes = self._bg_codes(style_diff.bg)
-        attr_codes = self._attr_codes(style_diff.attrs)
-        fg_seq = "".join(map(ansicodes.esc, fg_codes))
-        bg_seq = "".join(map(ansicodes.esc, bg_codes))
-        attr_chars = map(ansicodes.esc, attr_codes)
-        attr_seq = "".join(attr_chars)
-        return attr_seq + fg_seq + bg_seq
-
-    def _fg_codes(self, fg_color):
+    def _build_fg_codes(self, fg_color):
         ansi = self.fg_colormap.get(fg_color)
         if ansi is None:
             raise UnsupportedColorException()
         return ansi
 
-    def _bg_codes(self, bg_color):
-        return map(ansicodes.fg_to_bg, self._fg_codes(bg_color))
+    def _build_bg_codes(self, bg_color):
+        return map(ansicodes.fg_to_bg, self._build_fg_codes(bg_color))
 
-    def _attr_codes(self, attrs):
+    def _build_attr_codes(self, attrs):
         return []
 
     def _hsl_to_color(self, h, s, l):

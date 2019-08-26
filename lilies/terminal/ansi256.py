@@ -1,7 +1,7 @@
 from builtins import super
 
 from .ansi8 import Ansi8Terminal
-from .attr_term import AnsiAttributeTerm
+from .attr_mixin import AnsiAttributesMixin
 from . import ansicodes
 from .exceptions import UnsupportedColorException
 from ..style.colors import Color
@@ -21,11 +21,12 @@ COLOR_INTENSITY_MAP = {
 }
 
 
-# This tops out at 238, then the next is full white.
+# Does not include white or black, which are special cases.
+# This tops out at 238, then the next magnitude full white.
 GRAY_MAGNITUDES = range(8, 240, 10)
 
 
-class Ansi256Terminal(AnsiAttributeTerm, Ansi8Terminal):
+class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
     """
     An 256-color ansi terminal
     """
@@ -33,8 +34,6 @@ class Ansi256Terminal(AnsiAttributeTerm, Ansi8Terminal):
     def __init__(self):
         super().__init__()
         self.supported_attrs = ["bold", "dim", "italic", "underline", "blink"]
-        # Fill out supported attrs and decide how to represent
-        # a new 256 colorspace
 
     def configure_style(self, style):
         """
@@ -78,7 +77,7 @@ class Ansi256Terminal(AnsiAttributeTerm, Ansi8Terminal):
             )
             raise UnsupportedColorException(msg)
 
-    def _fg_codes(self, fg_color):
+    def _build_fg_codes(self, fg_color):
         if fg_color is None:
             return []
         if fg_color == Color():
@@ -87,7 +86,7 @@ class Ansi256Terminal(AnsiAttributeTerm, Ansi8Terminal):
         formatted = "38;5;{ansi}".format(ansi=ansi)
         return [formatted]
 
-    def _bg_codes(self, bg_color):
+    def _build_bg_codes(self, bg_color):
         if bg_color is None:
             return []
         if bg_color == Color():

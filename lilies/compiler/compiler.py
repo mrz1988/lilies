@@ -1,32 +1,4 @@
-from .style import Style
-from .terminal import detect_terminal, Ansi256Terminal, DefaultTerminal
-
-
-_term_override = None
-
-
-def get_compiler():
-    global _term_override
-    if _term_override is not None:
-        return LilyStringCompiler(_term_override)
-    return LilyStringCompiler(detect_terminal())
-
-
-class CustomTerminal(object):
-    def __init__(self, terminal):
-        self.terminal = terminal
-
-    def __enter__(self):
-        global _term_override
-        _term_override = self.terminal
-
-    def __exit__(self, t, v, tb):
-        global _term_override
-        _term_override = None
-
-
-compile_all = CustomTerminal(Ansi256Terminal())
-nocolor = CustomTerminal(DefaultTerminal())
+from ..style import Style
 
 
 class LilyStringCompiler(object):

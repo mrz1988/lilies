@@ -4,7 +4,7 @@ import platform
 import subprocess
 from builtins import object
 
-from .base import DefaultTerminal
+from .nocolor import NoColorTerminal
 from .ansi8 import Ansi8Terminal
 from .ansi8open import Ansi8OpenTerminal
 from .aixterm import AixTerminal
@@ -49,11 +49,11 @@ def detect_terminal():
         _term = Ansi256Terminal()
     elif term_type == WIN32:
         # FIXME
-        _term = DefaultTerminal()
+        _term = NoColorTerminal()
     elif term_type == NO_COLOR:
-        _term = DefaultTerminal()
+        _term = NoColorTerminal()
     else:
-        _term = DefaultTerminal()
+        _term = NoColorTerminal()
 
     return _term
 

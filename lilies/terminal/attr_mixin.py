@@ -1,8 +1,14 @@
 from . import ansicodes
 
 
-class AnsiAttributeTerm(object):
-    def _attr_codes(self, attrs):
+class AnsiAttributesMixin(object):
+    """
+    Adds functionality to detect and encode standard
+    ansi style attributes, must also extend Ansi8Terminal
+    or a subclass for this to work.
+    """
+
+    def _build_attr_codes(self, attrs):
         on_codes = []
         off_codes = []
         bold_dim_off = False
