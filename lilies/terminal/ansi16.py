@@ -70,6 +70,8 @@ class Ansi16Terminal(Ansi8OpenTerminal):
 
     def configure_style(self, style):
         configured = super().configure_style(style)
+        if style.fg.isreset():
+            return configured
         configured.fg = self._hsl_to_fgcolor(*style.fg.hsl)
         return configured
 
@@ -79,6 +81,8 @@ class Ansi16Terminal(Ansi8OpenTerminal):
             self.assert_compatible_bgcolor(style_diff.bg)
 
     def assert_compatible_style(self, style):
+        self.assert_compatible_color(style.fg)
+        self.assert_compatible_attrs(style.attrs)
         self.assert_compatible_bgcolor(style.bg)
 
     def assert_compatible_bgcolor(self, color):

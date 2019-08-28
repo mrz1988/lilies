@@ -10,6 +10,7 @@ from .ansi8open import Ansi8OpenTerminal
 from .aixterm import AixTerminal
 from .ansi16 import Ansi16Terminal
 from .ansi256 import Ansi256Terminal
+from .windows import WinTrueColor, Win256Color, WinLegacy
 
 
 # Note: The order, names, and numbers
@@ -22,6 +23,8 @@ ANSI16 = 4
 AIXTERM = 5
 ANSI256 = 6
 FULL_RGB = 7
+WIN10_24BIT = 8
+WIN10_256 = 9
 WIN32 = 8
 
 
@@ -47,9 +50,12 @@ def detect_terminal():
     elif term_type == FULL_RGB:
         # FIXME
         _term = Ansi256Terminal()
+    elif term_type == WIN10_24BIT:
+        _term = WinTrueColor()
+    elif term_type == WIN10_256:
+        _term = Win256Color()
     elif term_type == WIN32:
-        # FIXME
-        _term = NoColorTerminal()
+        _term = WinLegacy()
     elif term_type == NO_COLOR:
         _term = NoColorTerminal()
     else:
@@ -62,7 +68,10 @@ def _get_system():
     plat = platform.system()
     env = os.environ
     stdout = sys.stdout
-    version = platform.release().split(".")
+    if "Windows" in plat:
+        version = platform.version().split(".")
+    else:
+        version = platform.release().split(".")
     try:
         result = subprocess.check_output(["tput", "colors"])
         tput_colors = int(result.strip())
@@ -138,16 +147,13 @@ def _detect(system=_get_system()):
 def _get_windows_color(system):
     # TODO: detect cygwin/conemu?
 
-    # FIXME
-    # Chalk uses something like this,
-    # And we have reason to believe this is doable
-    # With some simple shims. Set this up:
-    # if release[0] == "10":
-    #    # Windows10 started to add real color support.
-    #    # Detect if this version is up to date
-    #    micro_ver = int(release[2])
-    #    if micro_ver > 10586:
-    #        return FULL_RGB if micro_ver > 14931 else ANSI256
+    release = system.ver
+    if release[0] == "10":
+        # Windows10 started to add real color support.
+        # Detect if this version is up to date
+        micro_ver = int(release[2])
+        if micro_ver > 10586:
+            return WIN10_24BIT if micro_ver > 14931 else WIN10_256
 
     return WIN32
 

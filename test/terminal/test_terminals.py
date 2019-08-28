@@ -15,7 +15,9 @@ from lilies.terminal.ansi8 import (
     GRAY,
 )
 from lilies.terminal.ansi8open import Ansi8OpenTerminal
+from lilies.terminal.ansi16 import Ansi16Terminal
 from lilies.terminal.ansi256 import Ansi256Terminal
+from lilies.terminal.truecolor import TrueColorTerminal
 from lilies.terminal.nocolor import NoColorTerminal
 from lilies.terminal.exceptions import (
     UnsupportedColorException,
@@ -27,13 +29,16 @@ from lilies.terminal.exceptions import (
 NOCOLOR = NoColorTerminal()
 ANSI8 = Ansi8Terminal()
 ANSI8OPEN = Ansi8OpenTerminal()
+ANSI16 = Ansi16Terminal()
 ANSI256 = Ansi256Terminal()
+TRUECOLOR = TrueColorTerminal()
 
 
 # Colors
 CORAL = get_color("lightcoral")
 NEARCORAL = rgb(255, 130, 140)
 MAROON = get_color("maroon")
+BRIGHT_MAROON = get_color("red")
 DEFAULT_COLOR = Color()
 
 
@@ -44,8 +49,10 @@ DEFAULT_COLOR = Color()
         (NOCOLOR, CORAL, DEFAULT_COLOR),
         (ANSI8, CORAL, MAROON),
         (ANSI8OPEN, CORAL, MAROON),
+        (ANSI16, CORAL, BRIGHT_MAROON),
         (ANSI256, CORAL, CORAL),
         (ANSI256, NEARCORAL, CORAL),
+        (TRUECOLOR, NEARCORAL, NEARCORAL),
     ],
 )
 def test_fg_colors_are_configured(term, incolor, outcolor):
@@ -61,8 +68,10 @@ def test_fg_colors_are_configured(term, incolor, outcolor):
         (NOCOLOR, CORAL, DEFAULT_COLOR),
         (ANSI8, CORAL, MAROON),
         (ANSI8OPEN, CORAL, MAROON),
+        (ANSI16, CORAL, MAROON),
         (ANSI256, CORAL, CORAL),
         (ANSI256, NEARCORAL, CORAL),
+        (TRUECOLOR, NEARCORAL, NEARCORAL),
     ],
 )
 def test_bg_colors_are_configured(term, incolor, outcolor):
