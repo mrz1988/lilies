@@ -50,8 +50,13 @@ class BaseTerminal(with_metaclass(ABCMeta, object)):
     def _build_attr_codes(self, attrs):
         raise NotImplementedError("_build_attr_codes")
 
+    def _build_reset_sequence(self):
+        return ansicodes.esc(0)
+
     def encode_sequence(self, style_diff):
         self.assert_compatible_stylediff(style_diff)
+        if style_diff.isreset():
+            return "".join(self._build_reset_sequence())
         fg_codes = self._build_fg_codes(style_diff.fg)
         bg_codes = self._build_bg_codes(style_diff.bg)
         attr_codes = self._build_attr_codes(style_diff.attrs)

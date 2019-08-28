@@ -46,3 +46,6 @@ class NoColorTerminal(BaseTerminal):
 
     def _build_attr_codes(self, attrs):
         return []
+
+    def _build_reset_sequence(self):
+        return []

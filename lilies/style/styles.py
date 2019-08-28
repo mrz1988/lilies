@@ -5,10 +5,18 @@ MATCH = "__match__"
 
 
 class StyleDiff(object):
-    def __init__(self, fg=None, bg=None, attrs={}):
+    def __init__(self, fg=None, bg=None, attrs={}, full_reset=False):
         self.fg = fg
         self.bg = bg
         self.attrs = attrs
+
+        # Full reset overrides all other style changes in favor of
+        # a complete reset to defaults. This helps favor the full
+        # ANSI reset character, \033[0m, which is cleaner on average.
+        self._full_reset = full_reset
+
+    def isreset(self):
+        self._full_reset
 
 
 class Style(object):
@@ -18,6 +26,8 @@ class Style(object):
         self.attrs = list(attrs)
 
     def diff(self, previous):
+        if self.is_default() and not previous.is_default():
+            return StyleDiff(full_reset=True)
         fg_diff = None
         bg_diff = None
         if self.fg != previous.fg:
