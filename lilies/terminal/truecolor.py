@@ -1,4 +1,4 @@
-from builtins import int
+from builtins import int, super
 
 from ..style import Color, Style
 from .exceptions import UnsupportedColorException
