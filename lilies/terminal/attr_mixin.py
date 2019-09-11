@@ -1,4 +1,5 @@
 from . import ansicodes
+from ..style import Style
 
 
 class AnsiAttributesMixin(object):
@@ -34,3 +35,22 @@ class AnsiAttributesMixin(object):
 
     def _attr_off_code(self, attr):
         return ansicodes.ATTR_OFF_CODES[attr]
+
+    def test_attributes(self):
+        if len(self.supported_attrs) == 0:
+            return
+
+        lines = ["Supported styles:"]
+        attr_strs = []
+        no_style = Style(attrs=[])
+        for attr in self.supported_attrs:
+            cur_style = Style(attrs=[attr])
+            diff = cur_style.diff(no_style)
+            ansi = self.encode_sequence(diff)
+            attr_strs.append(
+                "{ansi}{attr}{reset}".format(
+                    ansi=ansi, attr=attr, reset="\033[0m"
+                )
+            )
+        lines.append("  ".join(attr_strs))
+        print("\n".join(lines))

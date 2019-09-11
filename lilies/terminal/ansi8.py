@@ -98,3 +98,30 @@ class Ansi8Terminal(NoColorTerminal):
         if h < 260:
             return BLUE
         return PURPLE
+
+    def _build_reset_sequence(self):
+        return [ansicodes.esc(0)]
+
+    def test(self):
+        # remove the first "No color" color
+        colors = self.supported_colors[1:]
+        swatches = [
+            ["" for x in range(len(colors))] for y in range(len(colors))
+        ]
+
+        for i in range(len(colors)):
+            for j in range(len(colors)):
+                style = Style(fg=colors[i], bg=colors[j])
+                diff = style.diff(Style())
+                reset_diff = Style().diff(style)
+                color = self.encode_sequence(diff)
+                reset = self.encode_sequence(reset_diff)
+                swatches[i][j] = "{clr} A {reset}".format(
+                    clr=color, reset=reset
+                )
+
+        text_rows = ["~Lilies~", "Terminal test: ANSI 8 Colors", ""]
+        text_rows.append("Color table:")
+        color_rows = map(lambda rowlist: "".join(rowlist), swatches)
+
+        print("\n".join(text_rows + list(color_rows)))

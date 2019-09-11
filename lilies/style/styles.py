@@ -16,7 +16,7 @@ class StyleDiff(object):
         self._full_reset = full_reset
 
     def isreset(self):
-        self._full_reset
+        return self._full_reset
 
 
 class Style(object):

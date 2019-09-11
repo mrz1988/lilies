@@ -51,10 +51,12 @@ class CustomTerminal(object):
         global _sm
         self.original_term = _sm.current_terminal
         _sm.setterm(self.new_term)
+        return self.new_term
 
     def __exit__(self, t, v, tb):
         global _sm
-        _sm.setterm(self.original_term)
+        if self.original_term is not None:
+            _sm.setterm(self.original_term)
 
 
 _sm = StateManager()

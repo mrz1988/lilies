@@ -50,6 +50,10 @@ class BaseTerminal(with_metaclass(ABCMeta, object)):
     def _build_attr_codes(self, attrs):
         raise NotImplementedError("_build_attr_codes")
 
+    @abstractmethod
+    def test(self):
+        raise NotImplementedError("test")
+
     def _build_reset_sequence(self):
         return ansicodes.esc(0)
 

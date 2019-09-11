@@ -152,3 +152,44 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
 
     def _round_graybyte(self, graybyte):
         return min(GRAY_MAGNITUDES, key=lambda mag: abs(mag - graybyte))
+
+    def test(self):
+        def _get_swatch(indices):
+            colors = []
+            for i in indices:
+                colors.append("\033[48;5;{i}m    ".format(i=i))
+            colors.append("\033[0m")
+            return "".join(colors)
+
+        lines = ["~Lilies~", "Terminal test: ANSI 256 Colors", ""]
+
+        lines.append("Standard 16 Colors:")
+        lines.append("    {sw}".format(sw=_get_swatch(range(8))))
+        lines.append("    {sw}".format(sw=_get_swatch(range(8, 16))))
+        lines.append("")
+
+        lines.append("Color cube:")
+        for i_1, i_2 in zip(
+            range(16, 200, 36 * 2), range(16 + 36, 200, 36 * 2)
+        ):
+            for j in range(6):
+                start1 = i_1 + j * 6
+                start2 = i_2 + j * 6
+                swatch1 = _get_swatch(range(start1, start1 + 6))
+                swatch2 = _get_swatch(range(start2, start2 + 6))
+                lines.append("    ".join(["", swatch1, swatch2]))
+            lines.append("")
+
+        lines.append("Grays:")
+        swatch1 = _get_swatch(range(232, 232 + 6))
+        swatch2 = _get_swatch(range(232 + 12, 232 + 12 + 6))
+        lines.append("    ".join(["", swatch1, swatch2]))
+        swatch1 = _get_swatch(range(238, 238 + 6))
+        swatch2 = _get_swatch(range(238 + 12, 256))
+        lines.append("    ".join(["", swatch1, swatch2]))
+        lines.append("")
+
+        print("\n".join(lines))
+        self.test_attributes()
+
+        print("\n")

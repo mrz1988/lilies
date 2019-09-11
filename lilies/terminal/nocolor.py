@@ -49,3 +49,9 @@ class NoColorTerminal(BaseTerminal):
 
     def _build_reset_sequence(self):
         return []
+
+    def test(self):
+        lines = ["~Lilies~", "Terminal test: No Colors enabled"]
+        lines.append("")
+        lines.append("All attributes disabled, nothing to show!")
+        print("\n".join(lines))
