@@ -10,6 +10,7 @@ from .ansi8open import Ansi8OpenTerminal
 from .aixterm import AixTerminal
 from .ansi16 import Ansi16Terminal
 from .ansi256 import Ansi256Terminal
+from .truecolor import TrueColorTerminal
 from .windows import WinTrueColor, Win256Color, WinLegacy
 
 
@@ -48,8 +49,7 @@ def detect_terminal():
     elif term_type == ANSI256:
         _term = Ansi256Terminal()
     elif term_type == FULL_RGB:
-        # FIXME
-        _term = Ansi256Terminal()
+        _term = TrueColorTerminal()
     elif term_type == WIN10_24BIT:
         _term = WinTrueColor()
     elif term_type == WIN10_256:

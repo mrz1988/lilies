@@ -51,7 +51,7 @@ class NoColorTerminal(BaseTerminal):
         return []
 
     def test(self):
-        lines = ["~Lilies~", "Terminal test: No Colors enabled"]
+        lines = ["~Lilies~", "Terminal test: No Color"]
         lines.append("")
         lines.append("All attributes disabled, nothing to show!")
         print("\n".join(lines))
