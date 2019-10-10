@@ -18,8 +18,6 @@ class TrueColorTerminal(Ansi8Terminal, AnsiAttributesMixin):
         self.supported_attrs = ["bold", "dim", "underline", "blink"]
 
     def configure_style(self, style):
-
-        # TODO: Factor these out
         def issupported(style):
             return style in self.supported_attrs
 

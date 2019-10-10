@@ -123,25 +123,6 @@ def lstr(s, *args, **kwargs):
         return LilyString(s, *args, **kwargs)
 
 
-####
-# Remaining work for new compiler
-# Every 'color' needs to be replaced with 'style'
-# Some of the matching (_infer_style_at) is complete
-# But needs to be propagated elsewhere
-# See _match_and_validate_color for the legacy version
-#
-# style_at needs to be written
-#
-# 'color' as passed to lily string should no longer be a string.
-# it should always include a specific style object, and 'grow'
-# can now handle the parsing.
-#
-# once all of that is complete, double-check any internals that make
-# assumptions about how _pieces works.
-#
-# once THAT is all done, propagate any changes through to LilyBlock
-# and elsewhere.
-####
 @python_2_unicode_compatible
 class LilyString(LilyBase):
     def __init__(self, s="", style=Style()):
@@ -601,11 +582,6 @@ class LilyString(LilyBase):
                 return p.style
 
 
-# This class will eventually completely replace
-# LilyStringPiece, it's named like this to
-# indicte that it's not currently active, but will be.
-# TODO: Fix up LilyString so `get_color` isn't much of a thing
-# It should use entirely styles.
 class LilyStringPiece(object):
     def __init__(self, s, style):
         try:
