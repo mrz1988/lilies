@@ -234,3 +234,10 @@ def test_encode_sequence_properly_encodes_bgreset(term, resetcode):
 def test_encode_sequence_properly_encodes_multi(term, stylediff, ansi):
     result = term.encode_sequence(stylediff)
     assert ansi == result
+
+
+@pytest.mark.parametrize(
+    "term", [NOCOLOR, ANSI256, ANSI8, ANSI8OPEN, TRUECOLOR]
+)
+def test_terminal_print_test_does_not_throw(term):
+    term.test()
