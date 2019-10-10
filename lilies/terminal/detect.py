@@ -28,6 +28,19 @@ WIN10_24BIT = 8
 WIN10_256 = 9
 WIN32 = 8
 
+TERM_CLASSES = {
+    NO_COLOR: NoColorTerminal,
+    ANSI8: Ansi8Terminal,
+    ANSI8_OPEN: Ansi8OpenTerminal,
+    ANSI16: Ansi16Terminal,
+    AIXTERM: AixTerminal,
+    ANSI256: Ansi256Terminal,
+    FULL_RGB: TrueColorTerminal,
+    WIN10_24BIT: WinTrueColor,
+    WIN10_256: Win256Color,
+    WIN32: WinLegacy,
+}
+
 
 _term = None
 
@@ -38,29 +51,8 @@ def detect_terminal():
         return _term
 
     term_type = _detect()
-    if term_type == ANSI8:
-        _term = Ansi8Terminal()
-    elif term_type == ANSI8_OPEN:
-        _term = Ansi8OpenTerminal()
-    elif term_type == ANSI16:
-        _term = Ansi16Terminal()
-    elif term_type == AIXTERM:
-        _term = AixTerminal()
-    elif term_type == ANSI256:
-        _term = Ansi256Terminal()
-    elif term_type == FULL_RGB:
-        _term = TrueColorTerminal()
-    elif term_type == WIN10_24BIT:
-        _term = WinTrueColor()
-    elif term_type == WIN10_256:
-        _term = Win256Color()
-    elif term_type == WIN32:
-        _term = WinLegacy()
-    elif term_type == NO_COLOR:
-        _term = NoColorTerminal()
-    else:
-        _term = NoColorTerminal()
-
+    term_cls = TERM_CLASSES.get(term_type) or NoColorTerminal
+    _term = term_cls()
     return _term
 
 
