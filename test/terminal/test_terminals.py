@@ -2,7 +2,7 @@ import pytest
 
 from lilies.style.colors import Color
 from lilies.style.styles import StyleDiff, Style
-from lilies.style.palette import get_color, rgb
+from lilies.style.palette import get_color, rgb, hsl
 from lilies.terminal.ansi8 import (
     Ansi8Terminal,
     BLACK,
@@ -39,6 +39,8 @@ CORAL = get_color("lightcoral")
 NEARCORAL = rgb(255, 130, 140)
 MAROON = get_color("maroon")
 BRIGHT_MAROON = get_color("red")
+GRAY62 = get_color("grey62")
+GRAY63 = rgb(63, 63, 63)
 DEFAULT_COLOR = Color()
 
 
@@ -48,6 +50,12 @@ DEFAULT_COLOR = Color()
         (NOCOLOR, MAROON, DEFAULT_COLOR),
         (NOCOLOR, CORAL, DEFAULT_COLOR),
         (ANSI8, CORAL, MAROON),
+        (ANSI8, hsl(240, 40, 40), BLUE),
+        (ANSI8, hsl(300, 40, 40), PURPLE),
+        (ANSI8, hsl(120, 40, 40), GREEN),
+        (ANSI8, hsl(50, 40, 40), YELLOW),
+        (ANSI8, hsl(50, 5, 40), GRAY),
+        (ANSI8, hsl(50, 5, 10), BLACK),
         (ANSI8OPEN, CORAL, MAROON),
         (ANSI16, CORAL, BRIGHT_MAROON),
         (ANSI256, CORAL, CORAL),
@@ -96,7 +104,14 @@ def test_attrs_are_configured(term, inattrs, outattrs):
 
 
 @pytest.mark.parametrize(
-    "term,color", [(NOCOLOR, MAROON), (NOCOLOR, CORAL), (ANSI8, CORAL)]
+    "term,color",
+    [
+        (NOCOLOR, MAROON),
+        (NOCOLOR, CORAL),
+        (ANSI8, CORAL),
+        (ANSI256, GRAY63),
+        (ANSI256, NEARCORAL),
+    ],
 )
 def test_bad_fgcolors_are_incompatible(term, color):
     diff = StyleDiff(color)
@@ -105,12 +120,49 @@ def test_bad_fgcolors_are_incompatible(term, color):
 
 
 @pytest.mark.parametrize(
-    "term,color", [(NOCOLOR, MAROON), (NOCOLOR, CORAL), (ANSI8, CORAL)]
+    "term,color",
+    [
+        (ANSI8, RED),
+        (ANSI256, RED),
+        (ANSI256, CORAL),
+        (ANSI256, BLACK),
+        (ANSI256, GRAY62),
+    ],
+)
+def test_good_fgcolors_are_compatible(term, color):
+    diff = StyleDiff(color)
+    term.assert_compatible_stylediff(diff)
+
+
+@pytest.mark.parametrize(
+    "term,color",
+    [
+        (NOCOLOR, MAROON),
+        (NOCOLOR, CORAL),
+        (ANSI8, CORAL),
+        (ANSI256, GRAY63),
+        (ANSI256, NEARCORAL),
+    ],
 )
 def test_bad_bgcolors_are_incompatible(term, color):
     diff = StyleDiff(bg=color)
     with pytest.raises(UnsupportedColorException):
         term.assert_compatible_stylediff(diff)
+
+
+@pytest.mark.parametrize(
+    "term,color",
+    [
+        (ANSI8, RED),
+        (ANSI256, RED),
+        (ANSI256, CORAL),
+        (ANSI256, BLACK),
+        (ANSI256, GRAY62),
+    ],
+)
+def test_good_bgcolors_are_compatible(term, color):
+    diff = StyleDiff(bg=color)
+    term.assert_compatible_stylediff(diff)
 
 
 @pytest.mark.parametrize("term,attr", [(ANSI8, "bold"), (NOCOLOR, "bold")])
@@ -128,7 +180,13 @@ def test_bad_false_attrs_are_incompatible(term, attr):
 
 
 @pytest.mark.parametrize(
-    "term,color", [(NOCOLOR, MAROON), (NOCOLOR, CORAL), (ANSI8, CORAL)]
+    "term,color",
+    [
+        (NOCOLOR, MAROON),
+        (NOCOLOR, CORAL),
+        (ANSI8, CORAL),
+        (ANSI256, NEARCORAL),
+    ],
 )
 def test_encode_sequence_fails_on_bad_colors(term, color):
     diff = StyleDiff(color)
@@ -163,6 +221,14 @@ def test_encode_sequence_fails_on_bad_attrs(term, attr):
         (ANSI8OPEN, BLUE, "\033[34m"),
         (ANSI8OPEN, PURPLE, "\033[35m"),
         (ANSI8OPEN, GRAY, "\033[37m"),
+        (ANSI16, BLACK, "\033[30m"),
+        (ANSI16, RED, "\033[31m"),
+        (ANSI16, YELLOW, "\033[33m"),
+        (ANSI16, GREEN, "\033[32m"),
+        (ANSI16, CYAN, "\033[36m"),
+        (ANSI16, BLUE, "\033[34m"),
+        (ANSI16, PURPLE, "\033[35m"),
+        (ANSI16, GRAY, "\033[37m"),
     ],
 )
 def test_encode_sequence_properly_encodes_fg(term, color, ansi):
@@ -191,6 +257,24 @@ def test_encode_sequence_properly_encodes_fg(term, color, ansi):
         (ANSI8OPEN, BLUE, "\033[44m"),
         (ANSI8OPEN, PURPLE, "\033[45m"),
         (ANSI8OPEN, GRAY, "\033[47m"),
+        (ANSI16, BLACK, "\033[40m"),
+        (ANSI16, RED, "\033[41m"),
+        (ANSI16, YELLOW, "\033[43m"),
+        (ANSI16, GREEN, "\033[42m"),
+        (ANSI16, CYAN, "\033[46m"),
+        (ANSI16, BLUE, "\033[44m"),
+        (ANSI16, PURPLE, "\033[45m"),
+        (ANSI16, GRAY, "\033[47m"),
+        (ANSI256, BLACK, "\033[48;5;0m"),
+        (ANSI256, RED, "\033[48;5;1m"),
+        (ANSI256, YELLOW, "\033[48;5;2m"),
+        (ANSI256, GREEN, "\033[48;5;3m"),
+        (ANSI256, CYAN, "\033[48;5;4m"),
+        (ANSI256, BLUE, "\033[48;5;5m"),
+        (ANSI256, PURPLE, "\033[48;5;6m"),
+        (ANSI256, GRAY, "\033[48;5;7m"),
+        (ANSI256, GRAY62, "\033[48;5;247m"),
+        (ANSI256, CORAL, "\033[48;5;210m"),
     ],
 )
 def test_encode_sequence_properly_encodes_bg(term, color, ansi):
