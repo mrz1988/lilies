@@ -1,6 +1,9 @@
 from .colors import Color
 
 
+aliases = {"cyan": "aqua"}
+
+
 def get_color(name):
     name = aliases.get(name) or name
     return palette.get(name)
@@ -12,9 +15,6 @@ def rgb(r, g, b):
 
 def hsl(h, s, l):
     return Color(hsl=(h, s, l))
-
-
-aliases = {"cyan": "aqua"}
 
 
 palette = {
@@ -280,3 +280,26 @@ palette = {
     "grey89": Color(rgb=(228, 228, 228), hsl=(0, 0, 89)),
     "grey93": Color(rgb=(238, 238, 238), hsl=(0, 0, 93)),
 }
+
+
+ORDERED_ANSI_16_COLOR_PALETTE = [
+    palette["black"],
+    palette["maroon"],
+    palette["green"],
+    palette["olive"],
+    palette["navy"],
+    palette["purple"],
+    palette["teal"],
+    palette["silver"],
+    palette["grey"],
+    palette["red"],
+    palette["lime"],
+    palette["yellow"],
+    palette["blue"],
+    palette["fuchsia"],
+    palette["aqua"],
+    palette["white"],
+]
+
+
+ANSI_16_COLOR_PALETTE = set(ORDERED_ANSI_16_COLOR_PALETTE)

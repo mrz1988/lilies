@@ -5,6 +5,10 @@ from .attr_mixin import AnsiAttributesMixin
 from . import ansicodes
 from .exceptions import UnsupportedColorException
 from ..style import Color, Style
+from ..style.palette import (
+    ORDERED_ANSI_16_COLOR_PALETTE,
+    ANSI_16_COLOR_PALETTE,
+)
 
 # ANSI 256 color uses 5 color intensities plus "none" for each of R, G, B.
 # This identifies the standard "color space" for colored text, not including
@@ -41,11 +45,17 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
         if style.fg.isreset():
             fg = Color()
         else:
-            fg = self._rgb_to_color(*style.fg.rgb)
+            if style.fg in ANSI_16_COLOR_PALETTE:
+                fg = style.fg
+            else:
+                fg = self._rgb_to_color(*style.fg.rgb)
         if style.bg.isreset():
             bg = Color()
         else:
-            bg = self._rgb_to_color(*style.bg.rgb)
+            if style.bg in ANSI_16_COLOR_PALETTE:
+                bg = style.bg
+            else:
+                bg = self._rgb_to_color(*style.bg.rgb)
 
         def issupported(style):
             return style in self.supported_attrs
@@ -58,6 +68,13 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
         if color == Color():
             return
         (r, g, b) = color.rgb
+
+        # The 256 color space also has the "legacy"
+        # original 16 ansi colors. These don't really
+        # fit in the other 240 color 'cube'
+        if color in ANSI_16_COLOR_PALETTE:
+            return
+
         if r == g and g == b:
             if r == 255 or r == 0:
                 return
@@ -94,7 +111,13 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
         formatted = "48;5;{ansi}".format(ansi=ansi)
         return [formatted]
 
+    def _16color_code(self, color):
+        return ORDERED_ANSI_16_COLOR_PALETTE.index(color)
+
     def _ansi256_code(self, color):
+        if color in ANSI_16_COLOR_PALETTE:
+            return self._16color_code(color)
+
         (r, g, b) = color.rgb
 
         # grayscale
