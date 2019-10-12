@@ -32,10 +32,6 @@ class Color(object):
             rgb = hsl_to_rgb(*hsl)
         if hsl is None:
             hsl = rgb_to_hsl(*rgb)
-        if len(rgb) != 3:
-            raise AttributeError("RGB must have exactly 3 components")
-        if len(hsl) != 3:
-            raise AttributeError("HSL must have exactly 3 components")
         self.rgb = rgb
         self.hsl = hsl
 
