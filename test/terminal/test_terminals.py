@@ -40,7 +40,8 @@ NEARCORAL = rgb(255, 130, 140)
 MAROON = get_color("maroon")
 BRIGHT_MAROON = get_color("red")
 GRAY62 = get_color("grey62")
-GRAY63 = rgb(63, 63, 63)
+GRAY63 = hsl(0, 0, 63)
+WHITE = get_color("white")
 DEFAULT_COLOR = Color()
 
 
@@ -60,12 +61,17 @@ DEFAULT_COLOR = Color()
         (ANSI16, CORAL, BRIGHT_MAROON),
         (ANSI256, CORAL, CORAL),
         (ANSI256, NEARCORAL, CORAL),
+        (ANSI256, rgb(3, 3, 3), BLACK),
+        (ANSI256, rgb(250, 250, 250), WHITE),
+        (ANSI256, GRAY63, GRAY62),
         (TRUECOLOR, NEARCORAL, NEARCORAL),
     ],
 )
 def test_fg_colors_are_configured(term, incolor, outcolor):
     style = Style(incolor)
     result = term.configure_style(style)
+    print(outcolor.rgb)
+    print(result.fg.rgb)
     assert outcolor == result.fg
 
 
@@ -296,6 +302,7 @@ def test_encode_sequence_properly_encodes_fg(term, color, ansi):
         (ANSI256, GRAY, "\033[48;5;7m"),
         (ANSI256, GRAY62, "\033[48;5;247m"),
         (ANSI256, CORAL, "\033[48;5;210m"),
+        (ANSI256, WHITE, "\033[48;5;231m"),
         (TRUECOLOR, BLACK, "\033[48;2;0;0;0m"),
         (TRUECOLOR, RED, "\033[48;2;128;0;0m"),
         (TRUECOLOR, GREEN, "\033[48;2;0;128;0m"),

@@ -27,6 +27,7 @@ COLOR_INTENSITY_MAP = {
 # Does not include white or black, which are special cases.
 # This tops out at 238, then the next magnitude full white.
 GRAY_MAGNITUDES = range(8, 240, 10)
+WHITE = Color(rgb=(255, 255, 255))
 
 
 class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
@@ -116,6 +117,8 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
 
     def _ansi256_code(self, color):
         if color in ANSI_16_COLOR_PALETTE:
+            if color == WHITE:
+                return 231
             return self._16color_code(color)
 
         (r, g, b) = color.rgb
@@ -125,11 +128,6 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
         # We are ignoring the color-cube grays, since they aren't super
         # useful and special casing would be weird.
         if r == g and g == b:
-            # like below, white and black are special
-            if r < 8:
-                return 16
-            if r > 248:
-                return 231
             intensity_ratio = (r - 8) / 247.0
             # 24 different grayscale colors
             return round(intensity_ratio * 24) + 232
