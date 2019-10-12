@@ -372,6 +372,8 @@ def test_encode_sequence_properly_encodes_bgreset(term, resetcode):
             StyleDiff(get_color("green"), bg=Color()),
             "\033[32m\033[49m",
         ),
+        (ANSI256, StyleDiff(attrs={"bold": False}), "\033[22m"),
+        (ANSI256, StyleDiff(attrs={"bold": False, "dim": False}), "\033[22m"),
     ],
 )
 def test_encode_sequence_properly_encodes_multi(term, stylediff, ansi):

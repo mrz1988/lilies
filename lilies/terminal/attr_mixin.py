@@ -21,7 +21,7 @@ class AnsiAttributesMixin(object):
             if attrs[attr]:
                 on_codes.append(self._attr_on_code(attr))
             else:
-                if attr != "bold":
+                if attr not in ["bold", "dim"]:
                     off_codes.append(self._attr_off_code(attr))
                 elif not bold_dim_off:
                     # Bold and Dim have the same off char.
