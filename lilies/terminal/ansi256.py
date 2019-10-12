@@ -77,8 +77,6 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
             return
 
         if r == g and g == b:
-            if r == 255 or r == 0:
-                return
             if r in GRAY_MAGNITUDES:
                 return
             msg = "color unsupported in this terminal: rgb{clr}".format(
