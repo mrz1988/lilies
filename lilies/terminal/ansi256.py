@@ -128,7 +128,7 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
         if r == g and g == b:
             intensity_ratio = (r - 8) / 247.0
             # 24 different grayscale colors
-            return round(intensity_ratio * 24) + 232
+            return int(round(intensity_ratio * 24)) + 232
 
         # colors!
         # break back out into a 0-5 intensity
