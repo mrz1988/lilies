@@ -49,8 +49,9 @@ class BaseTerminal(with_metaclass(ABCMeta, object)):
     def test(self):
         raise NotImplementedError("test")
 
+    @abstractmethod
     def _build_reset_sequence(self):
-        return ansicodes.esc(0)
+        raise NotImplementedError("_build_reset_sequence")
 
     def encode_sequence(self, style_diff):
         self.assert_compatible_stylediff(style_diff)
