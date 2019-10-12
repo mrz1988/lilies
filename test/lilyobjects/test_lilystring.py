@@ -79,6 +79,16 @@ class TestLilyString(unittest.TestCase):
                 )
                 self.assertEqual(i, int(multicolor))
 
+    def test_grow_with_no_style_doesnt_change_color(self):
+        redstr = grow("hi", "red")
+        self.assertEqual(redstr, grow(redstr))
+
+    def test_grow_with_style_changes_color(self):
+        redstr = grow("hi", "red")
+        bluestr = grow(redstr, "blue")
+        self.assertNotEqual(redstr, bluestr)
+        self.assertTrue(grow("hi", "blue") in bluestr)
+
     def test_float_casting(self):
         for i in self.floats:
             # python reduces float precision on string casting.
