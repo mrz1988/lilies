@@ -21,11 +21,6 @@ class BaseTerminal(with_metaclass(ABCMeta, object)):
             self.assert_compatible_color(style_diff.bg)
         self.assert_compatible_attrs(style_diff.attrs.keys())
 
-    def assert_compatible_style(self, style):
-        self.assert_compatible_color(style.fg)
-        self.assert_compatible_color(style.bg)
-        self.assert_compatible_attrs(style.attrs)
-
     @abstractmethod
     def configure_style(self, style):
         raise NotImplementedError("configure_style")

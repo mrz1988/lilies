@@ -80,11 +80,6 @@ class Ansi16Terminal(Ansi8OpenTerminal):
         if style_diff.bg is not None:
             self.assert_compatible_bgcolor(style_diff.bg)
 
-    def assert_compatible_style(self, style):
-        self.assert_compatible_color(style.fg)
-        self.assert_compatible_attrs(style.attrs)
-        self.assert_compatible_bgcolor(style.bg)
-
     def assert_compatible_bgcolor(self, color):
         # check if it's in the DARK colors
         if color not in DARK_TO_LIGHT:
