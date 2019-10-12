@@ -344,7 +344,13 @@ def test_encode_sequence_properly_encodes_bg(term, color, ansi):
 
 @pytest.mark.parametrize(
     "term,resetcode",
-    [(ANSI8, "\033[39m"), (ANSI8OPEN, "\033[39m"), (ANSI256, "\033[39m")],
+    [
+        (NOCOLOR, ""),
+        (ANSI8, "\033[39m"),
+        (ANSI8OPEN, "\033[39m"),
+        (ANSI256, "\033[39m"),
+        (TRUECOLOR, "\033[39m"),
+    ],
 )
 def test_encode_sequence_properly_encodes_fgreset(term, resetcode):
     diff = StyleDiff(Color())
@@ -354,7 +360,13 @@ def test_encode_sequence_properly_encodes_fgreset(term, resetcode):
 
 @pytest.mark.parametrize(
     "term,resetcode",
-    [(ANSI8, "\033[49m"), (ANSI8OPEN, "\033[49m"), (ANSI256, "\033[49m")],
+    [
+        (NOCOLOR, ""),
+        (ANSI8, "\033[49m"),
+        (ANSI8OPEN, "\033[49m"),
+        (ANSI256, "\033[49m"),
+        (TRUECOLOR, "\033[49m"),
+    ],
 )
 def test_encode_sequence_properly_encodes_bgreset(term, resetcode):
     diff = StyleDiff(bg=Color())
