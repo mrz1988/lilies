@@ -64,6 +64,21 @@ class TestStyles(unittest.TestCase):
         self.assertAlmostEqual(color.rgb[1], rgb[1])
         self.assertAlmostEqual(color.rgb[2], rgb[2])
 
+    def test_style_equality_fg_colors(self):
+        style1 = Style(fg=Color(rgb=(1, 2, 3)))
+        style2 = Style(fg=Color(rgb=(1, 2, 3)))
+        assert style1 == style2
+
+    def test_style_equality_mixed(self):
+        style1 = Style(fg=Color(rgb=(1, 2, 3)), bg=Color(rgb=(1, 2, 3)))
+        style2 = Style(fg=Color(rgb=(1, 2, 3)), bg=Color(rgb=(1, 2, 3)))
+        assert style1 == style2
+
+    def test_style_inequality_fg_colors(self):
+        style1 = Style(fg=Color(rgb=(1, 2, 3)))
+        style2 = Style(fg=Color(rgb=(2, 3, 4)))
+        assert style1 != style2
+
     def test_style_diff_from_default(self):
         fg = get_color("red")
         bg = get_color("blue")

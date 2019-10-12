@@ -75,8 +75,6 @@ DEFAULT_COLOR = Color()
 def test_fg_colors_are_configured(term, incolor, outcolor):
     style = Style(incolor)
     result = term.configure_style(style)
-    print(outcolor.rgb)
-    print(result.fg.rgb)
     assert outcolor == result.fg
 
 
@@ -137,6 +135,7 @@ def test_attrs_are_configured(term, inattrs, outattrs):
         (ANSI8, CORAL),
         (ANSI256, GRAY63),
         (ANSI256, NEARCORAL),
+        (TRUECOLOR, Color(rgb=(1, 2.3, 3))),
     ],
 )
 def test_bad_fgcolors_are_incompatible(term, color):

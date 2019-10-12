@@ -21,8 +21,7 @@ class TrueColorTerminal(Ansi8Terminal, AnsiAttributesMixin):
         def issupported(style):
             return style in self.supported_attrs
 
-        attrs = filter(issupported, style.attrs)
-        attrs = [attr for attr in attrs]
+        attrs = [attr for attr in style.attrs if issupported(attr)]
         return Style(style.fg, style.bg, attrs)
 
     def assert_compatible_color(self, color):
