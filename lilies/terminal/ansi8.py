@@ -57,11 +57,11 @@ class Ansi8Terminal(NoColorTerminal):
         if style.fg.isreset():
             fg = Color()
         else:
-            fg = self._hsl_to_color(*style.fg.hsl)
+            fg = self._hsl_to_8color(*style.fg.hsl)
         if style.bg.isreset():
             bg = Color()
         else:
-            bg = self._hsl_to_color(*style.bg.hsl)
+            bg = self._hsl_to_8color(*style.bg.hsl)
 
         def issupported(style):
             return style in self.supported_attrs
@@ -81,7 +81,7 @@ class Ansi8Terminal(NoColorTerminal):
     def _build_attr_codes(self, attrs):
         return []
 
-    def _hsl_to_color(self, h, s, l):
+    def _hsl_to_8color(self, h, s, l):
         # grayscale, low saturation
         if s < 10:
             return BLACK if l < 20 else GRAY

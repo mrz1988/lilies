@@ -1,5 +1,4 @@
 from builtins import super
-from copy import deepcopy
 
 from .ansi8open import Ansi8OpenTerminal
 from .exceptions import UnsupportedColorException
@@ -41,8 +40,6 @@ DARK_TO_LIGHT = {
 class Ansi16Terminal(Ansi8OpenTerminal):
     def __init__(self):
         super().__init__()
-        # BG colors are still 8-color :(
-        self.supported_bgcolors = deepcopy(self.supported_colors)
         # new bright colors
         self.supported_colors += [
             DARKGRAY,
@@ -72,7 +69,7 @@ class Ansi16Terminal(Ansi8OpenTerminal):
         configured = super().configure_style(style)
         if style.fg.isreset():
             return configured
-        configured.fg = self._hsl_to_fgcolor(*style.fg.hsl)
+        configured.fg = self._hsl_to_16color(*style.fg.hsl)
         return configured
 
     def assert_compatible_stylediff(self, style_diff):
@@ -82,11 +79,12 @@ class Ansi16Terminal(Ansi8OpenTerminal):
 
     def assert_compatible_bgcolor(self, color):
         # check if it's in the DARK colors
+        # light backgrounds aren't supported.
         if color not in DARK_TO_LIGHT:
             raise UnsupportedColorException("Unsupported background color")
 
-    def _hsl_to_fgcolor(self, h, s, l):
-        color = super()._hsl_to_color(h, s, l)
+    def _hsl_to_16color(self, h, s, l):
+        color = super()._hsl_to_8color(h, s, l)
         # For grayscale, we want to optimize for a different lightness
         if color.hsl[1] == 0:
             if l < 25:
