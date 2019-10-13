@@ -16,6 +16,7 @@ from lilies.terminal.ansi8 import (
 )
 from lilies.terminal.ansi8open import Ansi8OpenTerminal
 from lilies.terminal.ansi16 import Ansi16Terminal
+from lilies.terminal.aixterm import AixTerminal
 from lilies.terminal.ansi256 import Ansi256Terminal
 from lilies.terminal.truecolor import TrueColorTerminal
 from lilies.terminal.nocolor import NoColorTerminal
@@ -31,6 +32,7 @@ ANSI8 = Ansi8Terminal()
 ANSI8OPEN = Ansi8OpenTerminal()
 ANSI16 = Ansi16Terminal()
 ANSI256 = Ansi256Terminal()
+AIXTERM = AixTerminal()
 TRUECOLOR = TrueColorTerminal()
 
 
@@ -63,6 +65,13 @@ DEFAULT_COLOR = Color()
         (ANSI16, hsl(20, 5, 50), get_color("grey")),
         (ANSI16, hsl(20, 5, 80), GRAY),
         (ANSI16, hsl(20, 5, 90), WHITE),
+        (ANSI16, BRIGHT_MAROON, BRIGHT_MAROON),
+        (AIXTERM, CORAL, BRIGHT_MAROON),
+        (AIXTERM, hsl(20, 5, 20), BLACK),
+        (AIXTERM, hsl(20, 5, 50), get_color("grey")),
+        (AIXTERM, hsl(20, 5, 80), GRAY),
+        (AIXTERM, hsl(20, 5, 90), WHITE),
+        (AIXTERM, BRIGHT_MAROON, BRIGHT_MAROON),
         (ANSI256, CORAL, CORAL),
         (ANSI256, NEARCORAL, CORAL),
         (ANSI256, rgb(3, 3, 3), BLACK),
@@ -97,6 +106,13 @@ def test_fg_colors_are_configured(term, incolor, outcolor):
         (ANSI16, hsl(20, 5, 50), GRAY),
         (ANSI16, hsl(20, 5, 80), GRAY),
         (ANSI16, hsl(20, 5, 90), GRAY),
+        (ANSI16, BRIGHT_MAROON, MAROON),
+        (AIXTERM, CORAL, BRIGHT_MAROON),
+        (AIXTERM, hsl(20, 5, 20), BLACK),
+        (AIXTERM, hsl(20, 5, 50), get_color("grey")),
+        (AIXTERM, hsl(20, 5, 80), GRAY),
+        (AIXTERM, hsl(20, 5, 90), WHITE),
+        (AIXTERM, BRIGHT_MAROON, BRIGHT_MAROON),
         (ANSI256, CORAL, CORAL),
         (ANSI256, NEARCORAL, CORAL),
         (ANSI256, rgb(3, 3, 3), BLACK),
@@ -254,6 +270,16 @@ def test_encode_sequence_fails_on_bad_attrs(term, attr):
         (ANSI16, BLUE, "\033[34m"),
         (ANSI16, PURPLE, "\033[35m"),
         (ANSI16, GRAY, "\033[37m"),
+        (ANSI16, BRIGHT_MAROON, "\033[31m\033[1m"),
+        (AIXTERM, BLACK, "\033[30m"),
+        (AIXTERM, RED, "\033[31m"),
+        (AIXTERM, YELLOW, "\033[33m"),
+        (AIXTERM, GREEN, "\033[32m"),
+        (AIXTERM, CYAN, "\033[36m"),
+        (AIXTERM, BLUE, "\033[34m"),
+        (AIXTERM, PURPLE, "\033[35m"),
+        (AIXTERM, GRAY, "\033[37m"),
+        (AIXTERM, BRIGHT_MAROON, "\033[91m"),
         (ANSI256, BLACK, "\033[38;5;0m"),
         (ANSI256, RED, "\033[38;5;1m"),
         (ANSI256, GREEN, "\033[38;5;2m"),
