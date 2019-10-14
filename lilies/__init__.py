@@ -6,7 +6,7 @@ from .lilystring import LilyString
 from .lilyblock import LilyBlock, block
 from . import compiler
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 
 version = VERSION = __version__
 
