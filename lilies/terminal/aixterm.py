@@ -1,3 +1,5 @@
+from builtins import super
+
 from ..style import Color, Style
 from . import ansi16, ansicodes
 
