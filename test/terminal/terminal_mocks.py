@@ -97,6 +97,13 @@ MOCK_CYGWIN_OLD = SystemProperties(
 )
 
 
+MOCK_GIT_BASH = SystemProperties(
+    env={"TERM": "cygwin", "MINGW64": "MSYSTEM"},
+    pltform="Windows",
+    stdout=MockStdout(),
+)
+
+
 MOCK_WINDOWS = SystemProperties(pltform="Windows", stdout=MockStdout())
 
 

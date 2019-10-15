@@ -129,7 +129,7 @@ def _detect(system=_get_system()):
             return ANSI256
         if "vt100" in term:
             return ANSI16
-        if term in {"screen", "xterm", "color", "ansi", "cygwin", "linux"}:
+        if term in {"screen", "xterm", "color", "ansi", "linux"}:
             return ANSI8_OPEN
 
     if "Windows" in system.platform:
