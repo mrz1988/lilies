@@ -83,6 +83,20 @@ MOCK_WINDOWS10_24BIT = SystemProperties(
 )
 
 
+MOCK_CYGWIN_NEW = SystemProperties(
+    pltform="CYGWIN_NT-10.0-15000",
+    stdout=MockStdout(),
+    version=["3", "0", "7-338", "x86_64"],
+)
+
+
+MOCK_CYGWIN_OLD = SystemProperties(
+    pltform="CYGWIN_NT-10.0-15000",
+    stdout=MockStdout(),
+    version=["2", "0", "7-338", "x86_64"],
+)
+
+
 MOCK_WINDOWS = SystemProperties(pltform="Windows", stdout=MockStdout())
 
 

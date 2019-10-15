@@ -120,6 +120,9 @@ def _detect(system=_get_system()):
         if termprogram in {"Apple_Terminal"}:
             return ANSI256
 
+    if "CYGWIN" in system.platform:
+        return _get_cygwin_color(system)
+
     term = system.env.get("TERM")
     if term:
         if "screen-256" in term or "xterm-256" in term:
@@ -147,8 +150,29 @@ def _detect(system=_get_system()):
     return ANSI8
 
 
+def _get_cygwin_color(system):
+    # Cygwin takes over the system platform variable.
+    # It's hard to determine the exact version that
+    # 24-bit color was introduced, but anyone with a
+    # version older than 2.9 should update...
+    try:
+        version_major = int(system.ver[0])
+        version_minor = int(system.ver[1])
+        if version_major >= 3:
+            return FULL_RGB
+        if version_major == 2 and version_minor >= 9:
+            return FULL_RGB
+    except Exception:
+        pass
+    return AIXTERM
+
+
 def _get_windows_color(system):
-    # TODO: detect cygwin/conemu?
+    # detects git bash, which needs colorama.
+    if "cygwin" in system.env.get("TERM") and "MINGW64" in system.env.get(
+        "MSYSTEM"
+    ):
+        return WIN32
 
     release = system.ver
     if release[0] == "10":
