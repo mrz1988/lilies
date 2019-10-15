@@ -168,10 +168,11 @@ def _get_cygwin_color(system):
 
 
 def _get_windows_color(system):
+    term = system.env.get("TERM")
+    mingw = system.env.get("MINGW64")
+
     # detects git bash, which needs colorama.
-    if "cygwin" in system.env.get("TERM") and "MINGW64" in system.env.get(
-        "MSYSTEM"
-    ):
+    if term and "cygwin" in term and mingw and "MSYSTEM" in mingw:
         return WIN32
 
     release = system.ver
