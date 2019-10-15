@@ -45,6 +45,22 @@ TERM_CLASSES = {
 _term = None
 
 
+class SystemProperties(object):
+    def __init__(
+        self,
+        pltform="",
+        env={},
+        stdout=None,
+        version=["0", "0", "0"],
+        tput_colors=None,
+    ):
+        self.platform = pltform
+        self.env = env
+        self.stdout = stdout
+        self.ver = version
+        self.tput_colors = tput_colors
+
+
 def detect_terminal():
     global _term
     if _term is not None:
@@ -82,22 +98,6 @@ def print_features(system=_get_system()):
     print("TERM_PROGRAM: {}".format(system.env.get("TERM_PROGRAM")))
     print("COLORTERM: {}".format(system.env.get("COLORTERM")))
     print("TPut Colors: {}".format(system.tput_colors))
-
-
-class SystemProperties(object):
-    def __init__(
-        self,
-        pltform="",
-        env={},
-        stdout=None,
-        version=["0", "0", "0"],
-        tput_colors=None,
-    ):
-        self.platform = pltform
-        self.env = env
-        self.stdout = stdout
-        self.ver = version
-        self.tput_colors = tput_colors
 
 
 def _detect(system=_get_system()):
