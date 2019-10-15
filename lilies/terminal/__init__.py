@@ -5,6 +5,7 @@ from .ansi8open import Ansi8OpenTerminal
 from .aixterm import AixTerminal
 from .ansi16 import Ansi16Terminal
 from .ansi256 import Ansi256Terminal
+from .windows import WinTrueColor, WinLegacy, Win256Color
 
 __all__ = [
     "detect_terminal",
@@ -14,4 +15,7 @@ __all__ = [
     "AixTerminal",
     "Ansi16Terminal",
     "Ansi256Terminal",
+    "WinTrueColor",
+    "WinLegacy",
+    "Win256Color",
 ]
