@@ -73,8 +73,7 @@ def _get_system():
     return SystemProperties(plat, env, stdout, version, tput_colors)
 
 
-def print_features():
-    system = _get_system()
+def print_features(system=_get_system()):
     print("Platform: {}".format(system.platform))
     print("Version: {}".format(system.ver))
     print("isatty: {}".format(system.stdout.isatty()))

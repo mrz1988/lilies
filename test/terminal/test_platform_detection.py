@@ -1,6 +1,7 @@
 import pytest
 
 from lilies.terminal.detect import (
+    print_features,
     _get_system,
     _detect,
     NO_COLOR,
@@ -73,3 +74,7 @@ def test_get_system_does_not_throw():
 def test_detect_can_properly_detect_systems(system, output):
     expected = _detect(system)
     assert expected == output
+
+
+def test_print_feature_helper():
+    print_features(MOCK_WINDOWS10_24BIT)
