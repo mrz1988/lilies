@@ -19,7 +19,10 @@ class MockStdout(object):
         return self.istty
 
 
-MOCK_NOCOLOR_TERM = SystemProperties(stdout=MockStdout(False))
+MOCK_NOCOLOR_TERM = SystemProperties(env={"NO_COLOR": "TRUE"})
+
+
+MOCK_NOTTY = SystemProperties(stdout=MockStdout(False))
 
 
 MOCK_TRUECOLOR_TERM = SystemProperties(
@@ -66,6 +69,16 @@ MOCK_VT100 = SystemProperties(env={"TERM": "vt100"}, stdout=MockStdout())
 
 
 MOCK_SIMPLE = SystemProperties(env={"TERM": "xterm"}, stdout=MockStdout())
+
+
+MOCK_WINDOWS_256 = SystemProperties(
+    pltform="Windows", stdout=MockStdout(), version=["10", "0", "10600"]
+)
+
+
+MOCK_WINDOWS_24BIT = SystemProperties(
+    pltform="Windows", stdout=MockStdout(), version=["10", "0", "15000"]
+)
 
 
 MOCK_WINDOWS = SystemProperties(pltform="Windows", stdout=MockStdout())

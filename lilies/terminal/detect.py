@@ -73,6 +73,18 @@ def _get_system():
     return SystemProperties(plat, env, stdout, version, tput_colors)
 
 
+def print_features():
+    system = _get_system()
+    print("Platform: {}".format(system.platform))
+    print("Version: {}".format(system.ver))
+    print("isatty: {}".format(system.stdout.isatty()))
+    print("NOCOLOR: {}".format(system.env.get("NO_COLOR") is not None))
+    print("TERM: {}".format(system.env.get("TERM")))
+    print("TERM_PROGRAM: {}".format(system.env.get("TERM_PROGRAM")))
+    print("COLORTERM: {}".format(system.env.get("COLORTERM")))
+    print("TPut Colors: {}".format(system.tput_colors))
+
+
 class SystemProperties(object):
     def __init__(
         self,
@@ -90,7 +102,7 @@ class SystemProperties(object):
 
 
 def _detect(system=_get_system()):
-    if not system.stdout.isatty():
+    if not system.stdout.isatty() or system.env.get("NO_COLOR") is not None:
         return NO_COLOR
 
     # Check colorterm env for modern

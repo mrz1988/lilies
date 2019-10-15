@@ -10,11 +10,14 @@ from lilies.terminal.detect import (
     AIXTERM,
     ANSI256,
     FULL_RGB,
+    WIN10_24BIT,
+    WIN10_256,
     WIN32,
 )
 
 from terminal_mocks import (
     MOCK_NOCOLOR_TERM,
+    MOCK_NOTTY,
     MOCK_TRUECOLOR_TERM,
     MOCK_24BIT_TERM,
     MOCK_8BIT_TERM,
@@ -26,6 +29,8 @@ from terminal_mocks import (
     MOCK_VT100,
     MOCK_SIMPLE,
     MOCK_WINDOWS,
+    MOCK_WINDOWS10_256,
+    MOCK_WINDOWS10_24BIT,
     MOCK_AIXTERM,
     MOCK_DUMB,
     MOCK_256_TPUT,
@@ -43,6 +48,7 @@ def test_get_system_does_not_throw():
     "system,output",
     [
         (MOCK_NOCOLOR_TERM, NO_COLOR),
+        (MOCK_NOTTY, NO_COLOR),
         (MOCK_TRUECOLOR_TERM, FULL_RGB),
         (MOCK_24BIT_TERM, FULL_RGB),
         (MOCK_8BIT_TERM, ANSI256),
@@ -54,6 +60,8 @@ def test_get_system_does_not_throw():
         (MOCK_VT100, ANSI16),
         (MOCK_SIMPLE, ANSI8_OPEN),
         (MOCK_WINDOWS, WIN32),
+        (MOCK_WINDOWS10_24BIT, WIN10_24BIT),
+        (MOCK_WINDOWS10_256, WIN10_256),
         (MOCK_AIXTERM, AIXTERM),
         (MOCK_DUMB, NO_COLOR),
         (MOCK_256_TPUT, ANSI256),
