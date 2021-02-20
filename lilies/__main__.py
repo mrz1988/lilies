@@ -1,6 +1,6 @@
 ##########################################################################
 # Lilies
-# By: Matt Zychowski (copyright 2014-2019)
+# By: Matt Zychowski (copyright 2014-2021)
 #
 # A library wrapped around colorama for using colored strings in the terminal
 # window.  Provides advanced manipulation of colored strings, including
