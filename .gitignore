@@ -8,3 +8,4 @@ lilies.egg-info/*
 MANIFEST
 .python-version
 .coverage
+dist/*
