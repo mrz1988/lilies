@@ -5,11 +5,11 @@ from builtins import str
 from future.utils import python_2_unicode_compatible
 from future.moves.itertools import zip_longest
 
-from .style import Style
+from ..base_utils import isstringish, islilyblock
+from ..compiler import compile_all
+from ..style import Style
 from .base import LilyBase
-from .base_utils import isstringish, islilyblock
 from .lilystring import lstr
-from .compiler import compile_all
 
 
 def block(obj, *args, **kwargs):

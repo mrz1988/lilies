@@ -6,7 +6,7 @@ from builtins import range
 import unittest
 import math
 from lilies import grow, wilt
-from lilies.lilystring import (
+from lilies.objects.lilystring import (
     LilyStringError,
     InvalidInputError,
     LilyStringPiece,

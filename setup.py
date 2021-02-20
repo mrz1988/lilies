@@ -30,6 +30,13 @@ setup(
     license="MIT",
     author="Matt Zychowski",
     author_email="mrz2004@gmail.com",
-    packages=["lilies", "lilies.style", "lilies.terminal", "lilies.compiler"],
+    packages=[
+        "lilies",
+        "lilies.api",
+        "lilies.compiler",
+        "lilies.objects",
+        "lilies.style",
+        "lilies.terminal",
+    ],
     install_requires=["colorama", "future"],
 )

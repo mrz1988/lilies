@@ -8,10 +8,10 @@ from copy import deepcopy
 import os
 import re
 
+from ..base_utils import isstringish, wilt
+from ..compiler import get_compiler, compile_all
+from ..style import Style, MATCH, parse_style
 from .base import LilyBase
-from .base_utils import isstringish, wilt
-from .style import Style, MATCH, parse_style
-from .compiler import get_compiler, compile_all
 
 
 # Mapping dictionary for unicode -> ascii.

@@ -3,7 +3,8 @@
 from __future__ import print_function
 import unittest
 import os
-from lilies import grow, wilt, LilyBlock
+from lilies import grow, wilt
+from lilies.objects.lilyblock import LilyBlock
 from lilies.style.parse import parse_style
 
 

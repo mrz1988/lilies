@@ -1,9 +1,9 @@
 import os
 from future.utils import string_types
-from .base import LilyBase
-from .lilyblock import LilyBlock
-from .lilystring import LilyString
-from .style import parse_style
+from ..objects.base import LilyBase
+from ..objects.lilyblock import LilyBlock
+from ..objects.lilystring import LilyString
+from ..style import parse_style
 
 
 def grow(s, style=None, *args, **kwargs):
