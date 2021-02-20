@@ -23,33 +23,19 @@ In your pull request description, please describe what you did, why it's useful 
 Development setup (MacOS)
 *************************
 
-If you are using a modern installation of MacOS, good news, this should be fairly easy for you:
+Dev setup requires an installation of python 3.5+, and pip. Depending on your local setup:
 
 .. code-block:: bash
 
     $ git clone https://github.com/mrz1988/lilies.git
     $ cd lilies
-    $ sh bootstrap-macos.sh
-
-This will take quite a while, so it might be good to go grab a coffee. It installs several virtualenv python versions, and configures the lilies directory to prefer execution on python-3.7. This will not pollute any of your other python installs. It then installs all dev testing prerequisites, and runs lilies tests on all related environments.
-
-If for whatever reason, you need to tear it down again:
-
-.. code-block:: bash
-
-    $ sh bootkill-macos.sh
-
-**Note:** It's important to run the shell scripts from the lilies root directory, or you may have issues. If you messed this up, you might be able to fix it by going back to the root directory and running the kill script, before re-running the bootstrap script.
+    $ pip install -r requirements-dev.txt
 
 ***************************
 About the dev environment
 ***************************
 
-Lilies development uses `tox <https://github.com/tox-dev/tox>`_ to run unit tests on numerous python environments via `pyenv <https://github.com/pyenv/pyenv>`_. If you are not running on MacOS, you will need to follow the breadcrumbs yourself. Some important tools that can help you:
-
-`pyenv-win <https://github.com/pyenv-win/pyenv-win>`_ for Windows development
-`pyenv-installer <https://github.com/pyenv/pyenv-installer>`_ to help install in other Unix-like environments
-`tox-pyenv <https://pypi.org/project/tox-pyenv/>`_ will bridge tox to your pyenv setups
+Lilies development uses `tox <https://github.com/tox-dev/tox>`_ to run unit tests on numerous python environments.
 
 *****************
 Running the tests
@@ -79,12 +65,3 @@ This should also allow you to do things like run a partial set of tests via ``-k
 
 .. code-block:: bash
     $ pytest -k <partial_test_name>
-
-
-**Via lilies itself:**
-Failing all other things, lilies is set up to run its tests from wherever it is installed. This is great for checking pre-installed lilies libraries for functionality:
-
-.. code-block:: bash
-    $ python -m lilies -t
-
-The above command will run all tests for lilies. You can also play around with ``--help`` to see other ways to execute the tests from the command line in this way.

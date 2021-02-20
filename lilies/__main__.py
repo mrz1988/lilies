@@ -10,7 +10,6 @@
 
 from __future__ import print_function
 from builtins import str
-from builtins import input
 from . import grow, __version__
 
 
@@ -23,4 +22,3 @@ print("Author: Matt Zychowski")
 print()
 print("=" * 50)
 print()
-input("Press [ENTER] to run tests.")
