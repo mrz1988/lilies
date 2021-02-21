@@ -2,10 +2,8 @@
 # -*- coding: utf-8 -*-
 import os
 import unittest
-from lilies import grow, wilt, resize
+from lilies import wilt, resize
 from lilies.objects.lilyblock import LilyBlock
-from lilies.objects.lilystring import InvalidInputError, LilyStringError
-from lilies.style.parse import InvalidStyleError
 
 
 class TestResize(unittest.TestCase):
@@ -21,55 +19,67 @@ class TestResize(unittest.TestCase):
             ",",
         ]
         self.block_str = os.linesep.join(self.strings)
+        self.twenty_chars = "12345678901234567890"
 
-    def test_resize(self):
-        pass
+    def test_resize_to_same_size_leaves_unchanged(self):
+        resized = resize(self.twenty_chars, 20, add_elipsis=False)
+        self.assertEqual(self.twenty_chars, wilt(resized))
 
-    def _(self):
-        one = "12345678901234567890"
-        one_at_10chars_no_elipsis = one[:10]
-        one_at_10chars_w_elipsis = one[:8] + ".."
-        one_at_40chars_left = one + (" " * 20)
-        one_at_40chars_right = (" " * 20) + one
-        one_at_40chars_center = (" " * 10) + one + (" " * 10)
+    def test_resize_same_width_with_elipsis_leaves_unchanged(self):
+        resized = resize(self.twenty_chars, 20, add_elipsis=True)
+        self.assertEqual(self.twenty_chars, wilt(resized))
 
-        p_one = grow(one, "red")
-        self.assertEqual(one, wilt(p_one.resize(20)))
-        self.assertEqual(one, wilt(p_one.resize(20, justify="center")))
-        self.assertEqual(one, wilt(p_one.resize(20, add_elipsis=True)))
-        self.assertEqual(one_at_10chars_no_elipsis, wilt(p_one.resize(10)))
-        self.assertEqual(
-            one_at_10chars_w_elipsis, wilt(p_one.resize(10, add_elipsis=True))
+    def test_resize_same_width_centered_leaves_unchanged(self):
+        resized = resize(self.twenty_chars, 20, align="center")
+        self.assertEqual(self.twenty_chars, wilt(resized))
+
+    def test_resize_smaller_left_no_elipsis_truncates(self):
+        expected = self.twenty_chars[:10]
+        resized = resize(
+            self.twenty_chars, 10, align="left", add_elipsis=False
         )
-        self.assertEqual(
-            one_at_40chars_left, wilt(p_one.resize(40, justify="left"))
+        self.assertEqual(expected, wilt(resized))
+
+    def test_resize_smaller_left_with_elipsis_truncates(self):
+        expected = self.twenty_chars[:8] + ".."
+        resized = resize(self.twenty_chars, 10, align="left", add_elipsis=True)
+        self.assertEqual(expected, wilt(resized))
+
+    def test_resize_smaller_right_with_elipsis_truncates(self):
+        # we basically expect this to be the same. Don't truncate left side.
+        expected = self.twenty_chars[:8] + ".."
+        resized = resize(
+            self.twenty_chars, 10, align="right", add_elipsis=True
         )
-        self.assertEqual(
-            one_at_40chars_right, wilt(p_one.resize(40, justify="right"))
+        self.assertEqual(expected, wilt(resized))
+
+    def test_resize_smaller_center_with_elipsis_truncates(self):
+        # we basically expect this to be the same. Don't truncate left side.
+        expected = self.twenty_chars[:8] + ".."
+        resized = resize(
+            self.twenty_chars, 10, align="center", add_elipsis=True
         )
-        self.assertEqual(
-            one_at_40chars_center, wilt(p_one.resize(40, justify="center"))
-        )
+        self.assertEqual(expected, wilt(resized))
 
-        # test garbage justification throws error
-        with self.assertRaises(InvalidInputError):
-            p_one.resize(40, justify="garbage")
+    def test_resize_horiz_larger_left(self):
+        expected = self.twenty_chars + " " * 20
+        resized = resize(self.twenty_chars, 40, align="left")
+        self.assertEqual(expected, wilt(resized))
 
-        # test garbage left fill color throws error
-        with self.assertRaises(InvalidStyleError):
-            p_one.resize(40, justify="center", l_fill_styl="garbage")
+    def test_resize_horiz_larger_right(self):
+        expected = " " * 20 + self.twenty_chars
+        resized = resize(self.twenty_chars, 40, align="right")
+        self.assertEqual(expected, wilt(resized))
 
-        # test garbage right fill color throws error
-        with self.assertRaises(InvalidStyleError):
-            p_one.resize(40, justify="center", r_fill_styl="garbage")
+    def test_resize_horiz_larger_center_even(self):
+        expected = " " * 10 + self.twenty_chars + " " * 10
+        resized = resize(self.twenty_chars, 40, align="center")
+        self.assertEqual(expected, wilt(resized))
 
-        # test garbage elipsis color throws error
-        with self.assertRaises(InvalidStyleError):
-            p_one.resize(10, elipsis_styl="garbage", add_elipsis=True)
-
-        # test making too short causes error
-        with self.assertRaises(LilyStringError):
-            p_one.resize(1, add_elipsis=True)
+    def test_resize_horiz_larger_center_odd(self):
+        expected = " " * 9 + self.twenty_chars + " " * 10
+        resized = resize(self.twenty_chars, 39, align="center")
+        self.assertEqual(expected, wilt(resized))
 
     def test_resize_block_horiz_larger(self):
         control_group = [
