@@ -170,12 +170,9 @@ class LilyBlock(LilyBase):
     def height(self):
         return len(self._rows)
 
-    def to_lilystring(self):
-        lily = lstr(self._endl)
-        return lily.join(self._copy_rows())
-
     def style_regex(self, pattern, style_str=None, flags=0, num=0):
-        lily = self.to_lilystring()
+        lily = lstr(self._endl)
+        lily = lily.join(self._copy_rows())
         styled = lily.style_regex(pattern, style_str, flags, num)
         return LilyBlock(styled)
 

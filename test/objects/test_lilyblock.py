@@ -60,6 +60,11 @@ class TestLilyBlock(unittest.TestCase):
         )
         self.assertEqual(control, wilt(self.padded_block))
 
+    def test_lilyblock_creation_from_number(self):
+        expected = "123"
+        block = LilyBlock(123)
+        self.assertEqual(expected, wilt(block))
+
     def test_indexing(self):
         control1 = "hello"
         control2 = "comma,separated,values"
@@ -68,6 +73,11 @@ class TestLilyBlock(unittest.TestCase):
         test2 = wilt(block[-3])
         self.assertEqual(control1, test1)
         self.assertEqual(control2, test2)
+
+    def test_cannot_index_strings(self):
+        block = LilyBlock(self.single_str)
+        with self.assertRaises(TypeError):
+            block["a string"]
 
     def test_slicing_subset1(self):
         control_group = ["hello", "dfDfEEFdfaC", "Mister John", "mr. jOhn"]
