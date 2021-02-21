@@ -135,6 +135,18 @@ class TestLilyString(unittest.TestCase):
                 multicolor = grow(s[0], "cyan") + grow(s[1:], "white")
                 self.assertEqual(len(s), len(multicolor))
 
+    def test_width(self):
+        for s in self.strings:
+            self.assertEqual(len(s), grow(s).width)
+
+            if len(s) > 1:
+                multicolor = grow(s[0], "cyan") + grow(s[1:], "white")
+                self.assertEqual(len(s), multicolor.width)
+
+    def test_height(self):
+        for s in self.strings:
+            self.assertEqual(1, grow(s).height)
+
     def test_addition(self):
         for s1 in self.strings:
             for s2 in self.strings:
