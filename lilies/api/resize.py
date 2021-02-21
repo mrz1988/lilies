@@ -12,8 +12,8 @@ class Resizer:
         self.align_x, self.align_y = self._parse_align(align)
         self.add_elipsis = add_elipsis
 
-    def resize(self, stringlike, style=None, character=" "):
-        lilyblock = block(grow(stringlike, style))
+    def resize(self, stringlike, character=" "):
+        lilyblock = block(grow(stringlike))
         if self.width == -1:
             width = lilyblock.width
         else:
@@ -133,3 +133,15 @@ class Resizer:
             return fill.append(lilyblock)
         else:
             return lilyblock.append(fill)
+
+
+def resize(
+    stringlike,
+    width=-1,
+    height=-1,
+    align="left",
+    character=" ",
+    add_elipsis=True,
+):
+    resizer = Resizer(width, height, align, add_elipsis=add_elipsis)
+    return resizer.resize(stringlike, character)
