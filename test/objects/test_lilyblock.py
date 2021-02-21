@@ -227,22 +227,6 @@ class TestLilyBlock(unittest.TestCase):
         block = LilyBlock(self.single_str)
         self.assertEqual(8, block.height)
 
-    def test_normalize(self):
-        control_group = [
-            "hello                 ",
-            "dfDfEEFdfaC           ",
-            "Mister John           ",
-            "mr. jOhn              ",
-            "iSn't it              ",
-            "comma,separated,values",
-            "trailing,comma,       ",
-            ",                     ",
-        ]
-        control = os.linesep.join(control_group)
-        block = LilyBlock(self.single_str)
-        test = wilt(block.normalize())
-        self.assertEqual(control, test)
-
     def test_concat_without_squash(self):
         control_group = [
             "hello                 hello",
