@@ -48,9 +48,11 @@ def _load_palette(file_handle):
 
 
 def _load_palette_internal(palette_file):
-    with importlib_resources.path("lilies.style.palettes", palette_file) as f:
-        with open(str(f), "r") as f2:
-            return _load_palette(f2)
+    with importlib_resources.path(
+        "lilies.style.palettes", palette_file
+    ) as path:
+        with open(str(path), "r") as f:
+            return _load_palette(f)
 
 
 palette = _load_palette_internal("default.json")
