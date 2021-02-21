@@ -57,10 +57,8 @@ class LilyBlock(LilyBase):
 
     def __radd__(self, other):
         try:
-            print("in try")
             return other.__add__(self)
         except TypeError:
-            print("in except")
             return LilyBlock(other).__add__(self)
 
     def __mul__(self, other):
