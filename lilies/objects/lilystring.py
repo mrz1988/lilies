@@ -176,21 +176,6 @@ class LilyString(LilyBase):
     def isnt_text(self, text):
         return self.wilt() != wilt(text)
 
-    def _justify_left(self, width, fillchar, style):
-        padding = LilyString(fillchar * width, style)
-        return deepcopy(self) + padding
-
-    def _justify_right(self, width, fillchar, style):
-        padding = LilyString(fillchar * width, style)
-        return padding + deepcopy(self)
-
-    def _justify_center(self, width, fillchar, left_style, right_style):
-        left_spaces = width // 2
-        right_spaces = left_spaces + (width % 2)
-        left = LilyString(fillchar * left_spaces, left_style)
-        right = LilyString(fillchar * right_spaces, right_style)
-        return left + deepcopy(self) + right
-
     def ljust(self, length, character=None):
         if character is None:
             character = LilyString(" ", self.style_at(-1))
