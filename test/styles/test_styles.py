@@ -5,6 +5,9 @@ from lilies.style.palette import get_color
 
 
 class TestStyles(unittest.TestCase):
+    def test_hex_color(self):
+        pass
+
     def test_get_returns_color(self):
         result = get_color("darkseagreen")
         self.assertIsInstance(result, Color)
