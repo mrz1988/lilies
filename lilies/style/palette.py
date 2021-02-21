@@ -49,7 +49,7 @@ def _load_palette(file_handle):
 
 def _load_palette_internal(palette_file):
     with importlib_resources.path("lilies.style.palettes", palette_file) as f:
-        with open(f, "r") as f2:
+        with open(str(f), "r") as f2:
             return _load_palette(f2)
 
 
