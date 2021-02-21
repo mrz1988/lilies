@@ -237,7 +237,7 @@ class LilyString(LilyBase):
         return parse_style(default_str)
 
     def ljust(self, length, character=" "):
-        padding_width = length - self.length
+        padding_width = length - self.width
         try:
             style = character.style_at(0)
         except AttributeError:
@@ -246,7 +246,7 @@ class LilyString(LilyBase):
         return deepcopy(self) + padding
 
     def rjust(self, length, character=" "):
-        padding_width = length - self.length
+        padding_width = length - self.width
         try:
             style = character.style_at(0)
         except AttributeError:
@@ -262,7 +262,7 @@ class LilyString(LilyBase):
             left_style = self.style_at(0)
             right_style = self.style_at(-1)
 
-        padding_width = length - self.length
+        padding_width = length - self.width
         left_spaces = padding_width // 2
         left = LilyString(character * left_spaces, left_style)
 
