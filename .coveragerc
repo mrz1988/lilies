@@ -11,5 +11,5 @@ exclude_lines =
 ignore_errors = True
 omit =
     test/*
-    lilies/base.py
+    lilies/objects/base.py
     lilies/__main__.py
