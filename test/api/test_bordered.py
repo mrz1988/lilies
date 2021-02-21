@@ -6,7 +6,7 @@ import os
 from lilies import grow, wilt, bordered
 
 
-class TestCliUtils(unittest.TestCase):
+class TestBordered(unittest.TestCase):
     def setUp(self):
         self.string = "hey"
         self.lilystring = grow("hey", "red")

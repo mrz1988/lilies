@@ -5,25 +5,29 @@ from ..objects.lilyblock import block
 
 class ColumnBuilder:
     def __init__(
-        self, column_count=0, total_width=80, justify="left", spacing=3
+        self, column_count=0, total_width=80, justify="left", min_spacing=3
     ):
         self.column_count = column_count
         self.total_width = total_width
         self.justify = justify
-        self.spacing = spacing
+        self.min_spacing = min_spacing
 
     def make_columns(self, iterable, sort=True, horizontal=False):
+        if not iterable:
+            return block("")
+
         iterable = [grow(item) for item in iterable]
-        column_count = self._get_column_count
+        column_count = self._get_column_count(iterable)
         entries_per_column, remainder = divmod(len(iterable), column_count)
         if remainder > 0:
             entries_per_column += 1
 
         if sort:
-            iterable = sortify(iter)
+            iterable = sortify(iterable)
 
-        column_size = self.total_width // column_count
-        item_size = column_size - self.spacing
+        total_spacing = self.min_spacing * (column_count - 1)
+        usable_width = self.total_width - total_spacing
+        item_size = usable_width // column_count
         iterable = self._resize_all(iterable, item_size, self.justify)
 
         if horizontal:
@@ -60,7 +64,7 @@ class ColumnBuilder:
             return self.column_count
 
         longest_item_size = max([len(item) for item in iterable])
-        columns = self.total_width // (longest_item_size + self.spacing)
+        columns = self.total_width // (longest_item_size + self.min_spacing)
 
         # If we have fewer items than columns, we aren't going to
         # fill all of the columns.
@@ -73,11 +77,11 @@ class ColumnBuilder:
     def _resize_all(self, iterable, item_size, justify):
         return [
             s.resize(item_size, justify, add_elipsis=True, fillchar=" ")
-            for s in iter
+            for s in iterable
         ]
 
     def _merge_rows_to_lilyblock(self, rows):
-        space = grow(" " * self.spacing)
+        space = grow(" " * self.min_spacing)
         rows = [space.join(row) for row in rows]
         return block(rows)
 
@@ -88,13 +92,13 @@ def columnify(
     width=80,
     justify="left",
     sort=True,
-    spacing=3,
+    min_spacing=3,
     horizontal=False,
 ):
     builder = ColumnBuilder(
         column_count=columns,
         total_width=width,
         justify=justify,
-        spacing=spacing,
+        min_spacing=min_spacing,
     )
     return builder.make_columns(iterable, sort=sort, horizontal=horizontal)
