@@ -16,6 +16,16 @@ class LilyBase(with_metaclass(ABCMeta, object)):
     def _isblockish(self):
         raise NotImplementedError("_isblockish")
 
+    @abstractmethod
+    @property
+    def width(self):
+        raise NotImplementedError("width")
+
+    @abstractmethod
+    @property
+    def height(self):
+        raise NotImplementedError("height")
+
     @classmethod
     def __subclasshook__(cls, subclass):
         required = ["wilt", "_isstringish", "_isblockish"]
