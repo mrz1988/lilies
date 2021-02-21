@@ -140,7 +140,7 @@ class LilyBlock(LilyBase):
         rows = self._copy_rows()
         if not squash:
             width = self.width
-            rows = [s.resize(width) for s in rows]
+            rows = [s.ljust(width) for s in rows]
         other_rows = lilyblock._copy_rows()
         zipped = zip_longest(rows, other_rows, fillvalue=lstr(""))
         new_rows = [r[0] + r[1] for r in zipped]
