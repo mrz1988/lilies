@@ -213,5 +213,5 @@ strings = ['a', 'set of', 'off lengths']
 block = grow(strings, 'on green')
 
 # make the green extend for the entire bounding rectangle!
-block.normalize()
+resize(block)
 ```
