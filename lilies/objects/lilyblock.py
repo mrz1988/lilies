@@ -148,9 +148,11 @@ class LilyBlock(LilyBase):
         new_rows = [r[0] + r[1] for r in zipped]
         return LilyBlock(new_rows)
 
+    @property
     def width(self):
-        return max(list(map(len, self._rows)))
+        return max([len(row) for row in self._rows])
 
+    @property
     def height(self):
         return len(self._rows)
 
