@@ -25,10 +25,7 @@ class ColumnBuilder:
         if sort:
             iterable = sortify(iterable)
 
-        total_spacing = self.min_spacing * (column_count - 1)
-        usable_width = self.total_width - total_spacing
-        item_size = usable_width // column_count
-        iterable = self._resize_all(iterable, item_size, self.justify)
+        iterable = self._resize_all(iterable, column_count)
 
         if horizontal:
             rows = self._make_rows_horizontally(
@@ -74,9 +71,14 @@ class ColumnBuilder:
             return 1
         return columns
 
-    def _resize_all(self, iterable, item_size, justify):
+    def _resize_all(self, iterable, column_count):
+        total_spacing = self.min_spacing * (column_count - 1)
+        usable_width = self.total_width - total_spacing
+        max_cell_size = usable_width // column_count
+        max_item_size = max([len(item) for item in iterable])
+        item_size = min([max_cell_size, max_item_size])
         return [
-            s.resize(item_size, justify, add_elipsis=True, fillchar=" ")
+            s.resize(item_size, self.justify, add_elipsis=True, fillchar=" ")
             for s in iterable
         ]
 

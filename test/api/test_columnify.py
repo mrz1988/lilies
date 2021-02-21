@@ -10,18 +10,18 @@ class TestBordered(unittest.TestCase):
         self.console_width = 30
         self.columns_10_entries_vertical = os.linesep.join(
             [
-                "01abcde    05abcde    09abcde ",
-                "02abcde    06abcde    10abcde ",
-                "03abcde    07abcde ",
-                "04abcde    08abcde ",
+                "01abcde   05abcde   09abcde",
+                "02abcde   06abcde   10abcde",
+                "03abcde   07abcde",
+                "04abcde   08abcde",
             ]
         )
         self.columns_10_entries_horizontal = os.linesep.join(
             [
-                "01abcde    02abcde    03abcde ",
-                "04abcde    05abcde    06abcde ",
-                "07abcde    08abcde    09abcde ",
-                "10abcde ",
+                "01abcde   02abcde   03abcde",
+                "04abcde   05abcde   06abcde",
+                "07abcde   08abcde   09abcde",
+                "10abcde",
             ]
         )
         self.one_column_long_entries = os.linesep.join(
@@ -31,7 +31,7 @@ class TestBordered(unittest.TestCase):
                 "9" * 28 + " " * 2,
             ]
         )
-        self.one_entry = "abcd" + " " * 26
+        self.one_entry = "abcd"
         self.empty = ""
 
     def test_columnify_works_with_10_entries_vertical(self):
