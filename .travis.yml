@@ -23,3 +23,6 @@ before_script:
 
 script:
   - pytest -v --cov=lilies
+
+after_success:
+  - codecov # submit coverage
