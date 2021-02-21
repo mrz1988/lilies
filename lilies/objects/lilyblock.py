@@ -123,13 +123,13 @@ class LilyBlock(LilyBase):
     def append(self, row, justify="left"):
         other = block(row)
         if justify != "left":
-            if other.width() > self.width():
-                top = self.resize_x(other.width(), justify=justify)
+            if other.width > self.width:
+                top = self.resize_x(other.width, justify=justify)
                 top_rows = top._copy_rows()
                 bottom_rows = other._copy_rows()
             else:
                 top_rows = self._copy_rows()
-                bottom = other.resize_x(self.width(), justify=justify)
+                bottom = other.resize_x(self.width, justify=justify)
                 bottom_rows = bottom._copy_rows()
         else:
             top_rows = self._copy_rows()
@@ -141,7 +141,7 @@ class LilyBlock(LilyBase):
     def concat(self, lilyblock, squash=False):
         rows = self._copy_rows()
         if not squash:
-            width = self.width()
+            width = self.width
             rows = [s.resize(width) for s in rows]
         other_rows = lilyblock._copy_rows()
         zipped = zip_longest(rows, other_rows, fillvalue=lstr(""))
@@ -211,7 +211,7 @@ class LilyBlock(LilyBase):
             return y_resized.resize_x(x, justify=justify_x, **kwargs)
 
     def normalize(self, justify="left"):
-        return self.resize_x(self.width(), justify=justify)
+        return self.resize_x(self.width, justify=justify)
 
     def to_lilystring(self):
         lily = lstr(self._endl)
