@@ -245,6 +245,10 @@ class LilyString(LilyBase):
         return parse_style(default_str)
 
     def ljust(self, length, character=" "):
+        if len(character) != 1:
+            raise TypeError(
+                "The fill character must be exactly one character long"
+            )
         padding_width = length - self.width
         try:
             style = character.style_at(0)
@@ -254,6 +258,10 @@ class LilyString(LilyBase):
         return deepcopy(self) + padding
 
     def rjust(self, length, character=" "):
+        if len(character) != 1:
+            raise TypeError(
+                "The fill character must be exactly one character long"
+            )
         padding_width = length - self.width
         try:
             style = character.style_at(0)
@@ -263,6 +271,10 @@ class LilyString(LilyBase):
         return padding + deepcopy(self)
 
     def center(self, length, character=" "):
+        if len(character) != 1:
+            raise TypeError(
+                "The fill character must be exactly one character long"
+            )
         try:
             left_style = character.style_at(0)
             right_style = character.style_at(0)
