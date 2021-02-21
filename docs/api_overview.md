@@ -192,8 +192,8 @@ Sometimes you aren't just coloring a few strings, you're organizing information 
 ```python
 strings = ['hello', 'world']
 block = grow(strings)
-assert block.width() == max([len(s) for s in strings])
-assert block.height() == len(strings)
+assert block.width == max([len(s) for s in strings])
+assert block.height == len(strings)
 ```
 
 Maybe you didn't really want that, and want a way to go back to a `LilyString`:

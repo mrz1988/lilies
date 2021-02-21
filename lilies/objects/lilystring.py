@@ -156,6 +156,14 @@ class LilyString(LilyBase):
             sb += piece.text
         return sb
 
+    @property
+    def height(self):
+        return 1
+
+    @property
+    def width(self):
+        return len(self)
+
     def _isstringish(self):
         return True
 

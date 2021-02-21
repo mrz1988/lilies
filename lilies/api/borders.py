@@ -67,7 +67,7 @@ def border_char(vectors, style="thin"):
 def bordered(s, bordercolor="", borderstyle="thin"):
     blc = block(s)
     horiz_char = border_char("lr", borderstyle)
-    horiz = horiz_char * blc.width()
+    horiz = horiz_char * blc.width
     horiz = grow(horiz, bordercolor)
     top = block(horiz)
     partial = top.append(blc).append(horiz)
@@ -76,7 +76,7 @@ def bordered(s, bordercolor="", borderstyle="thin"):
     bot_left = _brderchar("tr", bordercolor, borderstyle)
     bot_right = _brderchar("tl", bordercolor, borderstyle)
     vert = _brderchar("tb", bordercolor, borderstyle)
-    vert = [vert] * blc.height()
+    vert = [vert] * blc.height
     l_vert = block([top_left] + vert + [bot_left])
     r_vert = block([top_right] + vert + [bot_right])
     return l_vert + partial + r_vert

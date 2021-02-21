@@ -221,11 +221,11 @@ class TestLilyBlock(unittest.TestCase):
 
     def test_width(self):
         block = LilyBlock(self.single_str)
-        self.assertEqual(22, block.width())
+        self.assertEqual(22, block.width)
 
     def test_height(self):
         block = LilyBlock(self.single_str)
-        self.assertEqual(8, block.height())
+        self.assertEqual(8, block.height)
 
     def test_normalize(self):
         control_group = [

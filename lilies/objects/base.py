@@ -1,9 +1,7 @@
-from builtins import object
-from abc import ABCMeta, abstractmethod
-from future.utils import with_metaclass
+from abc import ABC, abstractmethod
 
 
-class LilyBase(with_metaclass(ABCMeta, object)):
+class LilyBase(ABC):
     @abstractmethod
     def wilt(self):
         raise NotImplementedError("wilt")
@@ -15,6 +13,16 @@ class LilyBase(with_metaclass(ABCMeta, object)):
     @abstractmethod
     def _isblockish(self):
         raise NotImplementedError("_isblockish")
+
+    @property
+    @abstractmethod
+    def width(self):
+        raise NotImplementedError("width")
+
+    @property
+    @abstractmethod
+    def height(self):
+        raise NotImplementedError("height")
 
     @classmethod
     def __subclasshook__(cls, subclass):

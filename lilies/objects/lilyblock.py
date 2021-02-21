@@ -2,7 +2,6 @@ import os
 from copy import deepcopy
 from builtins import map
 from builtins import str
-from future.utils import python_2_unicode_compatible
 from future.moves.itertools import zip_longest
 
 from ..base_utils import isstringish, islilyblock
@@ -18,7 +17,6 @@ def block(obj, *args, **kwargs):
     return LilyBlock(obj, *args, **kwargs)
 
 
-@python_2_unicode_compatible
 class LilyBlock(LilyBase):
     def __init__(self, rows=[], style=Style(), newline_char=os.linesep):
         if isstringish(rows):
@@ -123,13 +121,13 @@ class LilyBlock(LilyBase):
     def append(self, row, justify="left"):
         other = block(row)
         if justify != "left":
-            if other.width() > self.width():
-                top = self.resize_x(other.width(), justify=justify)
+            if other.width > self.width:
+                top = self.resize_x(other.width, justify=justify)
                 top_rows = top._copy_rows()
                 bottom_rows = other._copy_rows()
             else:
                 top_rows = self._copy_rows()
-                bottom = other.resize_x(self.width(), justify=justify)
+                bottom = other.resize_x(self.width, justify=justify)
                 bottom_rows = bottom._copy_rows()
         else:
             top_rows = self._copy_rows()
@@ -141,16 +139,18 @@ class LilyBlock(LilyBase):
     def concat(self, lilyblock, squash=False):
         rows = self._copy_rows()
         if not squash:
-            width = self.width()
+            width = self.width
             rows = [s.resize(width) for s in rows]
         other_rows = lilyblock._copy_rows()
         zipped = zip_longest(rows, other_rows, fillvalue=lstr(""))
         new_rows = [r[0] + r[1] for r in zipped]
         return LilyBlock(new_rows)
 
+    @property
     def width(self):
-        return max(list(map(len, self._rows)))
+        return max([len(row) for row in self._rows])
 
+    @property
     def height(self):
         return len(self._rows)
 
@@ -209,7 +209,7 @@ class LilyBlock(LilyBase):
             return y_resized.resize_x(x, justify=justify_x, **kwargs)
 
     def normalize(self, justify="left"):
-        return self.resize_x(self.width(), justify=justify)
+        return self.resize_x(self.width, justify=justify)
 
     def to_lilystring(self):
         lily = lstr(self._endl)
