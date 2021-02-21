@@ -17,7 +17,7 @@ def grow(s, style=None, *args, **kwargs):
         if os.linesep in s:
             return LilyBlock(s, style, *args, **kwargs)
         return LilyString(s, style, *args, **kwargs)
-    elif hasattr(s, "__iter__"):
+    elif hasattr(s, "__iter__") and len(s) > 1:
         return LilyBlock(s, style, *args, **kwargs)
     else:
         return LilyString(s, style, *args, **kwargs)
