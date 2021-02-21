@@ -236,18 +236,40 @@ class LilyString(LilyBase):
             return self.style_at(index)
         return parse_style(default_str)
 
-    def ljust(self, width, fillchar=" ", fill_styl=MATCH):
-        return self._expand(width, "left", fillchar, r_fill_styl=fill_styl)
+    def ljust(self, length, character=" "):
+        padding_width = length - self.length
+        try:
+            style = character.style_at(0)
+        except AttributeError:
+            style = self.style_at(-1)
+        padding = LilyString(character * padding_width, style)
+        return deepcopy(self) + padding
 
-    def rjust(self, width, fillchar=" ", fill_styl=MATCH):
-        return self._expand(width, "right", fillchar, l_fill_styl=fill_styl)
+    def rjust(self, length, character=" "):
+        padding_width = length - self.length
+        try:
+            style = character.style_at(0)
+        except AttributeError:
+            style = self.style_at(-1)
+        padding = LilyString(character * padding_width, style)
+        return padding + deepcopy(self)
 
-    def center(
-        self, width, fillchar=" ", l_fill_styl=MATCH, r_fill_styl=MATCH
-    ):
-        return self._expand(
-            width, "center", fillchar, l_fill_styl, r_fill_styl
-        )
+    def center(self, length, character=" "):
+        try:
+            left_style = character.style_at(0)
+            right_style = character.style_at(0)
+        except AttributeError:
+            left_style = self.style_at(0)
+            right_style = self.style_at(-1)
+
+        padding_width = length - self.length
+        left_spaces = padding_width // 2
+        left = LilyString(character * left_spaces, left_style)
+
+        right_spaces = left_spaces + (padding_width % 2)
+        right = LilyString(character * right_spaces, right_style)
+
+        return left + deepcopy(self) + right
 
     def _truncate(self, length, add_elipsis, elipsis, elipsis_styl):
         new = deepcopy(self)
