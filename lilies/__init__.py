@@ -3,7 +3,7 @@ from .base_utils import wilt
 from .manage import lilies_init
 from . import compiler
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 version = VERSION = __version__
 

@@ -128,7 +128,7 @@ class Resizer:
                     style = lilyblock._rows[-1].style_at(0)
             else:
                 style = Style()
-        fill = block([grow(character, style)] * height_difference)
+        fill = block([LilyString(character, style)] * height_difference)
         if bottom:
             return fill.append(lilyblock)
         else:

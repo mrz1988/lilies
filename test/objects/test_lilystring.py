@@ -204,6 +204,10 @@ class TestLilyString(unittest.TestCase):
 
             self.assertEqual(s.rjust(40, "a"), wilt(p.rjust(40, "a")))
 
+            print("***")
+            print(s)
+            print(len(p.rjust(40, grow("a", "blue"))))
+            print(len(wilt(p.rjust(40, grow("a", "blue")))))
             self.assertEqual(
                 s.rjust(40, "a"), wilt(p.rjust(40, grow("a", "blue")))
             )

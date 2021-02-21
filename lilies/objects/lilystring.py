@@ -244,7 +244,9 @@ class LilyString(LilyBase):
             return self.style_at(index)
         return parse_style(default_str)
 
-    def ljust(self, length, character=" "):
+    def ljust(self, length, character=None):
+        if character is None:
+            character = LilyString(" ", self.style_at(-1))
         if len(character) != 1:
             raise TypeError(
                 "The fill character must be exactly one character long"
@@ -253,11 +255,13 @@ class LilyString(LilyBase):
         try:
             style = character.style_at(0)
         except AttributeError:
-            style = self.style_at(-1)
-        padding = LilyString(character * padding_width, style)
+            style = Style()
+        padding = LilyString(wilt(character * padding_width), style)
         return deepcopy(self) + padding
 
-    def rjust(self, length, character=" "):
+    def rjust(self, length, character=None):
+        if character is None:
+            character = LilyString(" ", self.style_at(0))
         if len(character) != 1:
             raise TypeError(
                 "The fill character must be exactly one character long"
@@ -266,28 +270,33 @@ class LilyString(LilyBase):
         try:
             style = character.style_at(0)
         except AttributeError:
-            style = self.style_at(-1)
-        padding = LilyString(character * padding_width, style)
+            style = Style()
+        padding = LilyString(wilt(character * padding_width), style)
         return padding + deepcopy(self)
 
-    def center(self, length, character=" "):
+    def center(self, length, character=None):
+        if character is None:
+            character = " "
+            left_style = self.style_at(0)
+            right_style = self.style_at(-1)
+        else:
+            try:
+                left_style = character.style_at(0)
+                right_style = character.style_at(0)
+            except AttributeError:
+                left_style = Style()
+                right_style = Style()
         if len(character) != 1:
             raise TypeError(
                 "The fill character must be exactly one character long"
             )
-        try:
-            left_style = character.style_at(0)
-            right_style = character.style_at(0)
-        except AttributeError:
-            left_style = self.style_at(0)
-            right_style = self.style_at(-1)
 
         padding_width = length - self.width
         left_spaces = padding_width // 2
-        left = LilyString(character * left_spaces, left_style)
+        left = LilyString(wilt(character * left_spaces), left_style)
 
         right_spaces = left_spaces + (padding_width % 2)
-        right = LilyString(character * right_spaces, right_style)
+        right = LilyString(wilt(character * right_spaces), right_style)
 
         return left + deepcopy(self) + right
 

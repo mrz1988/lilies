@@ -26,6 +26,7 @@ class ColumnBuilder:
         if sort:
             iterable = sortify(iterable)
         iterable = self._resize_all(iterable, column_count)
+        print(iterable)
 
         if horizontal:
             rows = self._make_rows_horizontally(
