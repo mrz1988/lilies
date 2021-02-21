@@ -6,12 +6,8 @@ from builtins import range
 import unittest
 import math
 from lilies import grow, wilt
-from lilies.objects.lilystring import (
-    LilyStringError,
-    InvalidInputError,
-    LilyStringPiece,
-)
-from lilies.style.parse import InvalidStyleError, parse_style
+from lilies.objects.lilystring import LilyStringPiece
+from lilies.style.parse import parse_style
 
 
 class TestLilyString(unittest.TestCase):
@@ -236,52 +232,6 @@ class TestLilyString(unittest.TestCase):
                 p.center(40, "multi")
             with self.assertRaises(TypeError):
                 p.center(40, grow("multi", "blue"))
-
-    def test_resize(self):
-        one = "12345678901234567890"
-        one_at_10chars_no_elipsis = one[:10]
-        one_at_10chars_w_elipsis = one[:8] + ".."
-        one_at_40chars_left = one + (" " * 20)
-        one_at_40chars_right = (" " * 20) + one
-        one_at_40chars_center = (" " * 10) + one + (" " * 10)
-
-        p_one = grow(one, "red")
-        self.assertEqual(one, wilt(p_one.resize(20)))
-        self.assertEqual(one, wilt(p_one.resize(20, justify="center")))
-        self.assertEqual(one, wilt(p_one.resize(20, add_elipsis=True)))
-        self.assertEqual(one_at_10chars_no_elipsis, wilt(p_one.resize(10)))
-        self.assertEqual(
-            one_at_10chars_w_elipsis, wilt(p_one.resize(10, add_elipsis=True))
-        )
-        self.assertEqual(
-            one_at_40chars_left, wilt(p_one.resize(40, justify="left"))
-        )
-        self.assertEqual(
-            one_at_40chars_right, wilt(p_one.resize(40, justify="right"))
-        )
-        self.assertEqual(
-            one_at_40chars_center, wilt(p_one.resize(40, justify="center"))
-        )
-
-        # test garbage justification throws error
-        with self.assertRaises(InvalidInputError):
-            p_one.resize(40, justify="garbage")
-
-        # test garbage left fill color throws error
-        with self.assertRaises(InvalidStyleError):
-            p_one.resize(40, justify="center", l_fill_styl="garbage")
-
-        # test garbage right fill color throws error
-        with self.assertRaises(InvalidStyleError):
-            p_one.resize(40, justify="center", r_fill_styl="garbage")
-
-        # test garbage elipsis color throws error
-        with self.assertRaises(InvalidStyleError):
-            p_one.resize(10, elipsis_styl="garbage", add_elipsis=True)
-
-        # test making too short causes error
-        with self.assertRaises(LilyStringError):
-            p_one.resize(1, add_elipsis=True)
 
     def test_iter(self):
         red = parse_style("red")

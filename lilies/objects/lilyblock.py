@@ -118,23 +118,39 @@ class LilyBlock(LilyBase):
         rows = map(lambda r: r.wilt(), self._rows)
         return self._endl.join(rows)
 
-    def append(self, row, justify="left"):
-        other = block(row)
-        if justify != "left":
-            if other.width > self.width:
-                top = self.resize_x(other.width, justify=justify)
-                top_rows = top._copy_rows()
-                bottom_rows = other._copy_rows()
-            else:
-                top_rows = self._copy_rows()
-                bottom = other.resize_x(self.width, justify=justify)
-                bottom_rows = bottom._copy_rows()
+    def append(self, stringlike, align="left"):
+        other = block(stringlike)
+        if align == "right":
+            return self._append_right(other)
+        if align == "center":
+            return self._append_center(other)
+        top_rows = self._copy_rows()
+        bottom_rows = other._copy_rows()
+
+        rows = [lstr(row) for row in top_rows + bottom_rows]
+        return LilyBlock(rows)
+
+    def _append_right(self, other):
+        if other.width > self.width:
+            top_rows = [row.rjust(other.width) for row in self._copy_rows()]
+            bottom_rows = other._copy_rows()
         else:
             top_rows = self._copy_rows()
-            bottom_rows = other._copy_rows()
+            bottom_rows = [row.rjust(self.width) for row in other._copy_rows()]
+        rows = [lstr(row) for row in top_rows + bottom_rows]
+        return LilyBlock(rows)
 
-        rows = top_rows + bottom_rows
-        return LilyBlock(map(lstr, rows))
+    def _append_center(self, other):
+        if other.width > self.width:
+            top_rows = [row.center(other.width) for row in self._copy_rows()]
+            bottom_rows = other._copy_rows()
+        else:
+            top_rows = self._copy_rows()
+            bottom_rows = [
+                row.center(self.width) for row in other._copy_rows()
+            ]
+        rows = [lstr(row) for row in top_rows + bottom_rows]
+        return LilyBlock(rows)
 
     def concat(self, lilyblock, squash=False):
         rows = self._copy_rows()
@@ -153,60 +169,6 @@ class LilyBlock(LilyBase):
     @property
     def height(self):
         return len(self._rows)
-
-    def resize_x(self, amount, *args, **kwargs):
-        rows = self._copy_rows()
-
-        def str_resize(s):
-            return s.resize(amount, *args, **kwargs)
-
-        rows = map(str_resize, rows)
-        return LilyBlock(rows)
-
-    def resize_y(self, amount, justify="top"):
-        if justify == "center":
-            cur_size = len(self._rows)
-            delta = amount - cur_size
-
-            # We want the top half to always have equal or less change,
-            # Expanding or contracting by an odd number will cause the
-            # Lower rows to be affected more than the top rows.
-            # Python will always round remainders toward negative infinity.
-            # Since we want it rounded towards 0, the positive remainder 1,
-            # if it exists, should get added with the quotient.
-            top_delta = delta // 2 if delta > 0 else sum(divmod(delta, 2))
-
-            # top_delta means change to the top, justify to the _bottom_.
-            resize_step1 = self.resize_y(cur_size + top_delta, "bottom")
-            return resize_step1.resize_y(amount, "top")
-        elif justify == "bottom":
-            rows = self._copy_rows()
-            delta = amount - len(rows)
-            if delta < 0:
-                rows = rows[abs(delta) :]
-                return LilyBlock(rows)
-            style = rows[0].style_at(0) or Style()
-            fill = lstr(" ", style)
-            rows = ([fill] * delta) + rows
-            return LilyBlock(rows)
-        else:  # assume top 'cause whatever
-            trimmed_rows = self._copy_rows()[:amount]
-            if len(trimmed_rows) < amount:
-                delta = amount - len(trimmed_rows)
-                style = trimmed_rows[-1].style_at(0) or Style()
-                fill = lstr(" ", style)
-                trimmed_rows += [fill] * delta
-            return LilyBlock(trimmed_rows)
-
-    def resize(self, x=-1, y=-1, justify_x="left", justify_y="top", **kwargs):
-        if y == -1:
-            y_resized = LilyBlock(self._copy_rows())
-        else:
-            y_resized = self.resize_y(y, justify=justify_y)
-        if x == -1:
-            return y_resized
-        else:
-            return y_resized.resize_x(x, justify=justify_x, **kwargs)
 
     def to_lilystring(self):
         lily = lstr(self._endl)

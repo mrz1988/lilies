@@ -60,115 +60,6 @@ class TestLilyBlock(unittest.TestCase):
         )
         self.assertEqual(control, wilt(self.padded_block))
 
-    def test_resize_x_larger(self):
-        control_group = [
-            "hello                  ",
-            "dfDfEEFdfaC            ",
-            "Mister John            ",
-            "mr. jOhn               ",
-            "iSn't it               ",
-            "comma,separated,values ",
-            "trailing,comma,        ",
-            ",                      ",
-        ]
-        control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_x(23)
-        self.assertEqual(control, wilt(test))
-
-    def test_resize_y_top_larger(self):
-        control_group = [
-            "hello",
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
-            "comma,separated,values",
-            "trailing,comma,",
-            ",",
-            " ",
-            " ",
-            " ",
-        ]
-        control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_y(11, "top")
-        self.assertEqual(control, wilt(test))
-
-    def test_resize_y_bottom_larger(self):
-        control_group = [
-            " ",
-            " ",
-            "hello",
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
-            "comma,separated,values",
-            "trailing,comma,",
-            ",",
-        ]
-        control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_y(10, "bottom")
-        self.assertEqual(control, wilt(test))
-
-    def test_resize_y_center_larger(self):
-        control_group = [
-            " ",
-            " ",
-            "hello",
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
-            "comma,separated,values",
-            "trailing,comma,",
-            ",",
-            " ",
-            " ",
-            " ",
-        ]
-        control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_y(13, "center")
-        self.assertEqual(control, wilt(test))
-
-    def test_resize_y_top_smaller(self):
-        control_group = [
-            "hello",
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
-            "comma,separated,values",
-        ]
-        control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_y(6, "top")
-        self.assertEqual(control, wilt(test))
-
-    def test_resize_y_bottom_smaller(self):
-        control_group = [
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
-            "comma,separated,values",
-            "trailing,comma,",
-            ",",
-        ]
-        control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_y(7, "bottom")
-        self.assertEqual(control, wilt(test))
-
-    def test_resize_y_center_smaller(self):
-        control_group = [
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
-            "comma,separated,values",
-        ]
-        control = os.linesep.join(control_group)
-        test = LilyBlock(self.single_str).resize_y(5, "center")
-        self.assertEqual(control, wilt(test))
-
     def test_indexing(self):
         control1 = "hello"
         control2 = "comma,separated,values"
@@ -313,7 +204,7 @@ class TestLilyBlock(unittest.TestCase):
         test = wilt(block.append(grow("a lilystring", "red")))
         self.assertEqual(control, test)
 
-    def test_append_string_justify(self):
+    def test_append_string_align_right(self):
         new_row = "new row!"
         control_group = [
             "hello",
@@ -328,10 +219,10 @@ class TestLilyBlock(unittest.TestCase):
         ]
         control = os.linesep.join(control_group)
         block = LilyBlock(self.single_str)
-        test = wilt(block.append(new_row, justify="right"))
+        test = wilt(block.append(new_row, align="right"))
         self.assertEqual(control, test)
 
-    def test_append_block_justify(self):
+    def test_append_block_align_center(self):
         control_group = [
             "          a           ",
             "          b           ",
@@ -347,10 +238,10 @@ class TestLilyBlock(unittest.TestCase):
         ]
         control = os.linesep.join(control_group)
         block = LilyBlock(self.single_str)
-        test = wilt(self.small_block.append(block, justify="center"))
+        test = wilt(self.small_block.append(block, align="center"))
         self.assertEqual(control, test)
 
-    def test_append_lilystring_justify(self):
+    def test_append_lilystring_align_right(self):
         new_row = "new row!"
         control_group = [
             "hello",
@@ -366,7 +257,7 @@ class TestLilyBlock(unittest.TestCase):
         control = os.linesep.join(control_group)
         block = LilyBlock(self.single_str)
         lily = grow(new_row, "red")
-        test = wilt(block.append(lily, justify="right"))
+        test = wilt(block.append(lily, align="right"))
         self.assertEqual(control, test)
 
     def test_addition(self):

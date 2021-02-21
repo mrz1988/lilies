@@ -1,4 +1,4 @@
-from .api import columnify, bordered, grow, sortify
+from .api import columnify, bordered, grow, resize, sortify
 from .base_utils import wilt
 from .manage import lilies_init
 from . import compiler
@@ -19,8 +19,9 @@ __all__ = [
     # helpers
     "grow",
     "wilt",
-    # layouts
-    "columnify",
-    "sortify",
+    # actions
     "bordered",
+    "columnify",
+    "resize",
+    "sortify",
 ]
