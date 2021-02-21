@@ -2,16 +2,16 @@ from .nocolor import NoColorTerminal
 from . import ansicodes
 from .exceptions import UnsupportedColorException
 from ..style import Color, Style
-from ..style.palette import get_color
-
-BLACK = get_color("black")
-RED = get_color("maroon")
-GREEN = get_color("green")
-YELLOW = get_color("olive")
-BLUE = get_color("navy")
-PURPLE = get_color("purple")
-CYAN = get_color("teal")
-GRAY = get_color("silver")
+from ..style.palette import (
+    BLACK,
+    MAROON,
+    GREEN,
+    OLIVE,
+    NAVY,
+    PURPLE,
+    TEAL,
+    SILVER,
+)
 
 
 class Ansi8Terminal(NoColorTerminal):
@@ -23,26 +23,26 @@ class Ansi8Terminal(NoColorTerminal):
         self.supported_colors = [
             Color(),
             BLACK,
-            RED,
+            MAROON,
             GREEN,
-            YELLOW,
-            BLUE,
+            OLIVE,
+            NAVY,
             PURPLE,
-            CYAN,
-            GRAY,
+            TEAL,
+            SILVER,
         ]
         self.supported_attrs = []
         self.fg_colormap = {
             None: [],
             Color(): [ansicodes.NOCOLOR],
             BLACK: [ansicodes.BLACK],
-            RED: [ansicodes.RED],
+            MAROON: [ansicodes.RED],
             GREEN: [ansicodes.GREEN],
-            YELLOW: [ansicodes.YELLOW],
-            BLUE: [ansicodes.BLUE],
+            OLIVE: [ansicodes.YELLOW],
+            NAVY: [ansicodes.BLUE],
             PURPLE: [ansicodes.MAGENTA],
-            CYAN: [ansicodes.CYAN],
-            GRAY: [ansicodes.LIGHTGRAY],
+            TEAL: [ansicodes.CYAN],
+            SILVER: [ansicodes.LIGHTGRAY],
         }
         self.bg_colormap = {}
         for key in self.fg_colormap:
@@ -84,19 +84,19 @@ class Ansi8Terminal(NoColorTerminal):
     def _hsl_to_8color(self, h, s, l):
         # grayscale, low saturation
         if s < 10:
-            return BLACK if l < 20 else GRAY
+            return BLACK if l < 20 else SILVER
 
         # higher saturation, go by hue
         if h < 30 or h > 345:
-            return RED
+            return MAROON
         if h < 65:
-            return YELLOW
+            return OLIVE
         if h < 145:
             return GREEN
         if h < 215:
-            return CYAN
+            return TEAL
         if h < 260:
-            return BLUE
+            return NAVY
         return PURPLE
 
     def _build_reset_sequence(self):

@@ -6,7 +6,7 @@ from lilies.style.palette import get_color
 
 class TestStyles(unittest.TestCase):
     def test_get_returns_color(self):
-        result = get_color("deepskyblue4b")
+        result = get_color("darkseagreen")
         self.assertIsInstance(result, Color)
 
     def test_get_return_none_for_invalid(self):

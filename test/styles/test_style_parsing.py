@@ -86,39 +86,39 @@ class TestStyleParsing(unittest.TestCase):
         self.assertEqual(["blink", "underline"], style.attrs)
 
     def test_clears_whitespace_in_fgcolors(self):
-        style = parse_style("blink, underline deep sky blue1 on lime")
-        self.assertEqual(get_color("deepskyblue1"), style.fg)
+        style = parse_style("blink, underline medium violet red on lime")
+        self.assertEqual(get_color("mediumvioletred"), style.fg)
         self.assertEqual(get_color("lime"), style.bg)
         self.assertEqual(["blink", "underline"], style.attrs)
 
     def test_works_with_camelcase_fgcolors(self):
-        style = parse_style("blink, underline deepSkyBlue1 on lime")
-        self.assertEqual(get_color("deepskyblue1"), style.fg)
+        style = parse_style("blink, underline mediumVioletRed on lime")
+        self.assertEqual(get_color("mediumvioletred"), style.fg)
         self.assertEqual(get_color("lime"), style.bg)
         self.assertEqual(["blink", "underline"], style.attrs)
 
     def test_works_with_snakecase_fgcolors(self):
-        style = parse_style("blink, underline deep_sky_blue1 on lime")
-        self.assertEqual(get_color("deepskyblue1"), style.fg)
+        style = parse_style("blink, underline medium_violet_red on lime")
+        self.assertEqual(get_color("mediumvioletred"), style.fg)
         self.assertEqual(get_color("lime"), style.bg)
         self.assertEqual(["blink", "underline"], style.attrs)
 
     def test_clears_whitespace_in_bgcolors(self):
-        style = parse_style("blink, underline lime on deep sky blue1")
+        style = parse_style("blink, underline lime on medium violet red")
         self.assertEqual(get_color("lime"), style.fg)
-        self.assertEqual(get_color("deepskyblue1"), style.bg)
+        self.assertEqual(get_color("mediumvioletred"), style.bg)
         self.assertEqual(["blink", "underline"], style.attrs)
 
     def test_works_with_camelcase_bgcolors(self):
-        style = parse_style("blink, underline lime on deepSkyBlue1")
+        style = parse_style("blink, underline lime on mediumVioletRed")
         self.assertEqual(get_color("lime"), style.fg)
-        self.assertEqual(get_color("deepskyblue1"), style.bg)
+        self.assertEqual(get_color("mediumvioletred"), style.bg)
         self.assertEqual(["blink", "underline"], style.attrs)
 
     def test_works_with_snakecase_bgcolors(self):
-        style = parse_style("blink, underline lime on deep_sky_blue1")
+        style = parse_style("blink, underline lime on medium_violet_red")
         self.assertEqual(get_color("lime"), style.fg)
-        self.assertEqual(get_color("deepskyblue1"), style.bg)
+        self.assertEqual(get_color("mediumvioletred"), style.bg)
         self.assertEqual(["blink", "underline"], style.attrs)
 
     def test_can_alias_attrs(self):

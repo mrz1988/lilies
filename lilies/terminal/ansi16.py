@@ -4,27 +4,24 @@ from .ansi8open import Ansi8OpenTerminal
 from .exceptions import UnsupportedColorException
 from . import ansicodes
 from ..style import Style
-from ..style.palette import get_color
-
-# darks
-BLACK = get_color("black")
-MAROON = get_color("maroon")
-GREEN = get_color("green")
-OLIVE = get_color("olive")
-NAVY = get_color("navy")
-PURPLE = get_color("purple")
-TEAL = get_color("teal")
-GRAY = get_color("silver")
-
-# lights
-DARKGRAY = get_color("grey")
-RED = get_color("red")
-LIME = get_color("lime")
-YELLOW = get_color("yellow")
-BLUE = get_color("blue")
-MAGENTA = get_color("fuchsia")
-CYAN = get_color("aqua")
-WHITE = get_color("white")
+from ..style.palette import (
+    BLACK,
+    MAROON,
+    GREEN,
+    OLIVE,
+    NAVY,
+    PURPLE,
+    TEAL,
+    SILVER,
+    DARKGRAY,
+    RED,
+    LIME,
+    YELLOW,
+    BLUE,
+    MAGENTA,
+    CYAN,
+    WHITE,
+)
 
 DARK_TO_LIGHT = {
     BLACK: DARKGRAY,
@@ -34,7 +31,7 @@ DARK_TO_LIGHT = {
     NAVY: BLUE,
     PURPLE: MAGENTA,
     TEAL: CYAN,
-    GRAY: WHITE,
+    SILVER: WHITE,
 }
 
 
@@ -93,7 +90,7 @@ class Ansi16Terminal(Ansi8OpenTerminal):
             elif l < 65:
                 return DARKGRAY
             elif l < 85:
-                return GRAY
+                return SILVER
             else:
                 return WHITE
         if l > 35:

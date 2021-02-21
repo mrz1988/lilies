@@ -38,5 +38,9 @@ setup(
         "lilies.style",
         "lilies.terminal",
     ],
-    install_requires=["colorama", "future"],
+    install_requires=[
+        "colorama",
+        "future",
+        'importlib_resources; python_version < "3.7"',
+    ],
 )
