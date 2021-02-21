@@ -196,16 +196,6 @@ assert block.width == max([len(s) for s in strings])
 assert block.height == len(strings)
 ```
 
-Maybe you didn't really want that, and want a way to go back to a `LilyString`:
-
-```python
-# to LilyString
-lily = block.to_lilystring()
-
-# and back!
-block = grow(lily)
-```
-
 A `LilyBlock` has a number of operations that help you shape it in two dimensions:
 
 ```python
