@@ -21,6 +21,22 @@ class TestResize(unittest.TestCase):
         self.block_str = os.linesep.join(self.strings)
         self.twenty_chars = "12345678901234567890"
 
+    def test_empty_align_fails(self):
+        with self.assertRaises(TypeError):
+            resize(self.twenty_chars, 20, align="")
+
+    def test_garbage_align_fails(self):
+        with self.assertRaises(TypeError):
+            resize(self.twenty_chars, 20, align="garbage")
+
+    def test_garbage_x_align_fails(self):
+        with self.assertRaises(TypeError):
+            resize(self.twenty_chars, align="top garbage")
+
+    def test_garbage_y_align_fails(self):
+        with self.assertRaises(TypeError):
+            resize(self.twenty_chars, align="garbage left")
+
     def test_resize_to_same_size_leaves_unchanged(self):
         resized = resize(self.twenty_chars, 20, add_elipsis=False)
         self.assertEqual(self.twenty_chars, wilt(resized))
