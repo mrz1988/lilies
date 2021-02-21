@@ -1,5 +1,9 @@
 import json
-import importlib.resources
+
+try:
+    import importlib.resources as importlib_resources
+except ImportError:
+    import importlib_resources
 from .colors import Color
 
 
@@ -44,7 +48,7 @@ def _load_palette(file_handle):
 
 
 def _load_palette_internal(palette_file):
-    with importlib.resources.path("lilies.style.palettes", palette_file) as f:
+    with importlib_resources.path("lilies.style.palettes", palette_file) as f:
         with open(f, "r") as f2:
             return _load_palette(f2)
 
