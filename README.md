@@ -9,7 +9,7 @@ Lilies is a cross-platform, CLI text formatting and coloring tool for python. It
 
 Lilies is supported on python 3.5, 3.6, 3.7, and 3.8.
 
-![Sup, world?](https://raw.githubusercontent.com/mrz1988/lilies/master/screenshots/screenshot01.png)
+![Console demo](https://raw.githubusercontent.com/mrz1988/lilies/master/static/demo.svg)
 
 ## Getting started
 Install us via [pip](https://pypi.org/project/lilies/)!
