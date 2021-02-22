@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="terminal" baseProfile="full" viewBox="0 0 640 427" width="640" version="1.1">
+    <defs>
+        <termtosvg:template_settings xmlns:termtosvg="https://github.com/nbedos/termtosvg">
+            <termtosvg:screen_geometry columns="80" rows="25"/>
+            <termtosvg:animation type="css"/>
+        </termtosvg:template_settings>
+        <style type="text/css" id="generated-style"><![CDATA[#screen {
+                font-family: 'DejaVu Sans Mono', monospace;
+                font-style: normal;
+                font-size: 14px;
+            }
+
+        text {
+            dominant-baseline: text-before-edge;
+            white-space: pre;
+        }
+    ]]></style>
+        <style type="text/css" id="user-style">
+            /* The colors defined below are the default 16 colors used for rendering text of the terminal. Adjust
+               them as needed.
+               PowerShell colors based on https://en.wikipedia.org/wiki/ANSI_escape_code#Colors */
+            .foreground {fill: #cccccc;}
+            .background {fill: #0c0c0c;}
+            .color0 {fill: #0c0c0c;}
+            .color1 {fill: #c50f1f;}
+            .color2 {fill: #13a10e;}
+            .color3 {fill: #c19c00;}
+            .color4 {fill: #0037da;}
+            .color5 {fill: #881798;}
+            .color6 {fill: #3a96dd;}
+            .color7 {fill: #cccccc;}
+            .color8 {fill: #767676;}
+            .color9 {fill: #e74856;}
+            .color10 {fill: #16c60c;}
+            .color11 {fill: #f9f1a5;}
+            .color12 {fill: #3b78ff;}
+            .color13 {fill: #b4009e;}
+            .color14 {fill: #61d6d6;}
+            .color15 {fill: #f2f2f2;}
+        </style>
+    </defs>
+    <svg id="screen" width="640" height="425" viewBox="0 0 640 425" preserveAspectRatio="xMidYMin slice">
+    <rect class="background" height="100%" width="100%" x="0" y="0"/><defs><g id="g1"><text x="0" textLength="376" class="foreground">Python 3.7.10 (default, Feb 20 2021, 16:25:53) </text></g><g id="g2"><text x="0" textLength="360" class="foreground">[Clang 10.0.0 (clang-1000.10.44.4)] on darwin</text></g><g id="g3"><text x="0" textLength="560" class="foreground">Type "help", "copyright", "credits" or "license" for more information.</text></g><g id="g4"><text x="0" textLength="368" class="foreground">&gt;&gt;&gt; from lilies import grow, resize, highlight</text></g><g id="g5"><text x="0" textLength="472" class="foreground">&gt;&gt;&gt; hello = grow('hello', 'light green on dark slate gray')</text></g><g id="g6"><text x="0" textLength="432" class="foreground">&gt;&gt;&gt; world = grow('world', 'salmon on dark slate gray')</text></g><g id="g7"><text x="0" textLength="304" class="foreground">&gt;&gt;&gt; hello_world = hello + ', ' + world</text></g><g id="g8"><text x="0" textLength="176" class="foreground">&gt;&gt;&gt; print(hello_world)</text></g><g id="g9"><text x="0" textLength="40" fill="#90ee90">hello</text><text x="40" textLength="16" class="foreground">, </text><text x="56" textLength="40" fill="#fa8072">world</text></g><g id="g10"><text x="0" textLength="152" class="foreground">&gt;&gt;&gt; hello_world[:7]</text></g><g id="g11"><text x="0" textLength="16" class="foreground">c'</text><text x="16" textLength="40" fill="#90ee90">hello</text><text x="56" textLength="24" class="foreground">, '</text></g><g id="g12"><text x="0" textLength="640" class="foreground">&gt;&gt;&gt; hello_world[1:-1]                                                           </text></g><g id="g13"><text x="0" textLength="16" class="foreground">c'</text><text x="16" textLength="32" fill="#90ee90">ello</text><text x="48" textLength="16" class="foreground">, </text><text x="64" textLength="32" fill="#fa8072">worl</text><text x="96" textLength="8" class="foreground">'</text></g><g id="g14"><text x="0" textLength="640" class="foreground">&gt;&gt;&gt; resized = resize(hello_world, height=3, align='center')                     </text></g><g id="g15"><text x="0" textLength="144" class="foreground">&gt;&gt;&gt; print(resized)</text></g><g id="g16"><text x="0" textLength="96" fill="#90ee90">            </text></g><g id="g17"><text x="0" textLength="640" class="foreground">&gt;&gt;&gt; print(highlight(resized, 'l', 'lemon chiffon on crimson'))                  </text></g><g id="g18"><text x="0" textLength="16" fill="#90ee90">he</text><text x="16" textLength="16" fill="#fffacd">ll</text><text x="32" textLength="8" fill="#90ee90">o</text><text x="40" textLength="16" class="foreground">, </text><text x="56" textLength="24" fill="#fa8072">wor</text><text x="80" textLength="8" fill="#fffacd">l</text><text x="88" textLength="8" fill="#fa8072">d</text></g><g id="g19"><text x="0" textLength="32" class="foreground">&gt;&gt;&gt; </text><text x="32" textLength="8" class="background"> </text></g></defs><g><use xlink:href="#g1" y="0"/><use xlink:href="#g2" y="17"/><use xlink:href="#g3" y="34"/><use xlink:href="#g4" y="51"/><use xlink:href="#g5" y="68"/><use xlink:href="#g6" y="85"/><use xlink:href="#g7" y="102"/><use xlink:href="#g8" y="119"/><rect x="0" y="136" width="40" height="17" fill="#2f4f4f"/><rect x="56" y="136" width="40" height="17" fill="#2f4f4f"/><use xlink:href="#g9" y="136"/><use xlink:href="#g10" y="153"/><rect x="16" y="170" width="40" height="17" fill="#2f4f4f"/><use xlink:href="#g11" y="170"/><use xlink:href="#g12" y="187"/><rect x="16" y="204" width="32" height="17" fill="#2f4f4f"/><rect x="64" y="204" width="32" height="17" fill="#2f4f4f"/><use xlink:href="#g13" y="204"/><use xlink:href="#g14" y="221"/><use xlink:href="#g15" y="238"/><rect x="0" y="255" width="96" height="17" fill="#2f4f4f"/><use xlink:href="#g16" y="255"/><rect x="0" y="272" width="40" height="17" fill="#2f4f4f"/><rect x="56" y="272" width="40" height="17" fill="#2f4f4f"/><use xlink:href="#g9" y="272"/><rect x="0" y="289" width="96" height="17" fill="#2f4f4f"/><use xlink:href="#g16" y="289"/><use xlink:href="#g17" y="306"/><rect x="0" y="323" width="96" height="17" fill="#2f4f4f"/><use xlink:href="#g16" y="323"/><rect x="0" y="340" width="16" height="17" fill="#2f4f4f"/><rect x="16" y="340" width="16" height="17" fill="#dc143c"/><rect x="32" y="340" width="8" height="17" fill="#2f4f4f"/><rect x="56" y="340" width="24" height="17" fill="#2f4f4f"/><rect x="80" y="340" width="8" height="17" fill="#dc143c"/><rect x="88" y="340" width="8" height="17" fill="#2f4f4f"/><use xlink:href="#g18" y="340"/><rect x="0" y="357" width="96" height="17" fill="#2f4f4f"/><use xlink:href="#g16" y="357"/><rect x="32" y="374" width="8" height="17" class="foreground"/><use xlink:href="#g19" y="374"/></g></svg>
+</svg>

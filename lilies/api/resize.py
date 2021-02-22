@@ -47,7 +47,7 @@ class Resizer:
         return align_x, align_y
 
     def _resize_row(self, lilystring, width, character):
-        if lilystring.width <= self.width:
+        if lilystring.width <= width:
             return self._widen(lilystring, width, character)
         else:
             return self._truncate(lilystring, width)
