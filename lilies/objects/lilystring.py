@@ -6,11 +6,10 @@ from builtins import object
 from future.utils import string_types, python_2_unicode_compatible
 from copy import deepcopy
 import os
-import re
 
 from ..base_utils import isstringish, wilt
 from ..compiler import get_compiler, compile_all
-from ..style import Style, parse_style
+from ..style import Style
 from .base import LilyBase
 
 
@@ -257,38 +256,6 @@ class LilyString(LilyBase):
             _new += LilyString(chars[i], self.style_at(i))
         _new._flatten()
         return _new
-
-    def style_char(self, index, *args, **kwargs):
-        return self.style_chars([index], *args, **kwargs)
-
-    def style_chars(self, indices, style_str=None):
-        style = parse_style(style_str)
-        chars = self.wilt()
-        ixs = sorted(indices)
-        _new = LilyString()
-        last_index = 0
-        for i in ixs:
-            if i >= len(chars):
-                break
-            _new += self[last_index:i]
-            _new += LilyString(chars[i], style)
-            last_index = i + 1
-        _new += self[last_index:]
-        _new._flatten()
-        return _new
-
-    def style_regex(self, pattern, style_str=None, flags=0, num=0):
-        chars = self.wilt()
-        if num == 1:
-            m = [re.match(pattern, chars, flags)]
-        else:
-            m = re.finditer(pattern, chars, flags)
-            if num > 0:
-                m = list(m)[:num]
-        ixs = []
-        for group in m:
-            ixs += list(range(group.start(), group.end()))
-        return self.style_chars(ixs, style_str)
 
     def _append(self, s, style=Style()):
         if s == "":
