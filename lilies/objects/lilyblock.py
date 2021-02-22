@@ -170,12 +170,6 @@ class LilyBlock(LilyBase):
     def height(self):
         return len(self._rows)
 
-    def style_regex(self, pattern, style_str=None, flags=0, num=0):
-        lily = lstr(self._endl)
-        lily = lily.join(self._copy_rows())
-        styled = lily.style_regex(pattern, style_str, flags, num)
-        return LilyBlock(styled)
-
     def _map_rebuild(self, func):
         rows = self._copy_rows()
         mapped = map(func, rows)
