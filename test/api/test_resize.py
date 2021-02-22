@@ -37,6 +37,11 @@ class TestResize(unittest.TestCase):
         with self.assertRaises(TypeError):
             resize(self.twenty_chars, align="garbage left")
 
+    def test_resize_vertically_respects_fill_character(self):
+        resized = resize("   ", 5, 3, "center", character="a")
+        expected = "\n".join(["aaaaa", "a   a", "aaaaa"])
+        self.assertEqual(expected, wilt(resized))
+
     def test_resize_to_same_size_leaves_unchanged(self):
         resized = resize(self.twenty_chars, 20, add_elipsis=False)
         self.assertEqual(self.twenty_chars, wilt(resized))

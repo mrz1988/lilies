@@ -128,6 +128,8 @@ class Resizer:
                     style = lilyblock._rows[-1].style_at(0)
             else:
                 style = Style()
+        if character is None:
+            character = " "
         fill = block([LilyString(character, style)] * height_difference)
         if bottom:
             return fill.append(lilyblock)
@@ -140,7 +142,7 @@ def resize(
     width=-1,
     height=-1,
     align="left",
-    character=" ",
+    character=None,
     add_elipsis=True,
 ):
     resizer = Resizer(width, height, align, add_elipsis=add_elipsis)

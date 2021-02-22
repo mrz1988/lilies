@@ -159,6 +159,13 @@ class Ansi256Terminal(AnsiAttributesMixin, Ansi8Terminal):
         new_r = self._round_colorbyte(r)
         new_g = self._round_colorbyte(g)
         new_b = self._round_colorbyte(b)
+
+        # In rare cases, this winds up being gray, and messing us up.
+        # Go back to looking at gray colors.
+        if new_r == new_g and new_g == new_b:
+            avg_rgb = round((r + g + b) / 3)
+            return self._rgb_to_color(avg_rgb, avg_rgb, avg_rgb)
+
         return Color(rgb=(new_r, new_g, new_b))
 
     def _round_colorbyte(self, colorbyte):

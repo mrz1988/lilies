@@ -45,6 +45,7 @@ TRUECOLOR = TrueColorTerminal()
 SALMON = get_color("salmon")
 CORAL = rgb(255, 135, 135)
 NEARCORAL = rgb(252, 136, 124)
+SLATEGRAY = rgb(47, 79, 79)
 GRAY62 = hsl(0, 0, 62)
 GRAY63 = hsl(0, 0, 63)
 DEFAULT_COLOR = Color()
@@ -81,6 +82,7 @@ DEFAULT_COLOR = Color()
         (ANSI256, rgb(250, 250, 250), WHITE),
         (ANSI256, rgb(215, 30, 50), rgb(215, 0, 95)),
         (ANSI256, GRAY63, GRAY62),
+        (ANSI256, SLATEGRAY, rgb(68, 68, 68)),
         (TRUECOLOR, SALMON, SALMON),
     ],
 )
