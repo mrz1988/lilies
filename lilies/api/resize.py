@@ -14,19 +14,20 @@ class Resizer:
 
     def resize(self, stringlike, character=" "):
         lilyblock = block(grow(stringlike))
-        if self.width == -1:
-            width = lilyblock.width
-        else:
-            width = self.width
         if self.height == -1:
             height = lilyblock.height
         else:
             height = self.height
-
         lilyblock = self._resize_vertical(lilyblock, height, character)
+
+        if self.width == -1:
+            width = lilyblock.width
+        else:
+            width = self.width
         resized_rows = [
             self._resize_row(row, width, character) for row in lilyblock
         ]
+
         return grow(resized_rows)
 
     def _parse_align(self, align):

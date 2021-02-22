@@ -120,17 +120,17 @@ class TestResize(unittest.TestCase):
 
     def test_resize_block_vert_top_larger(self):
         control_group = [
-            "hello",
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
+            "hello                 ",
+            "dfDfEEFdfaC           ",
+            "Mister John           ",
+            "mr. jOhn              ",
+            "iSn't it              ",
             "comma,separated,values",
-            "trailing,comma,",
-            ",",
-            " ",
-            " ",
-            " ",
+            "trailing,comma,       ",
+            ",                     ",
+            "                      ",
+            "                      ",
+            "                      ",
         ]
         control = os.linesep.join(control_group)
         block = LilyBlock(self.block_str)
@@ -139,16 +139,16 @@ class TestResize(unittest.TestCase):
 
     def test_resize_block_vert_bottom_larger(self):
         control_group = [
-            " ",
-            " ",
-            "hello",
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
+            "                      ",
+            "                      ",
+            "hello                 ",
+            "dfDfEEFdfaC           ",
+            "Mister John           ",
+            "mr. jOhn              ",
+            "iSn't it              ",
             "comma,separated,values",
-            "trailing,comma,",
-            ",",
+            "trailing,comma,       ",
+            ",                     ",
         ]
         control = os.linesep.join(control_group)
         block = LilyBlock(self.block_str)
@@ -157,19 +157,19 @@ class TestResize(unittest.TestCase):
 
     def test_resize_block_vert_center_larger(self):
         control_group = [
-            " ",
-            " ",
-            "hello",
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
+            "                      ",
+            "                      ",
+            "hello                 ",
+            "dfDfEEFdfaC           ",
+            "Mister John           ",
+            "mr. jOhn              ",
+            "iSn't it              ",
             "comma,separated,values",
-            "trailing,comma,",
-            ",",
-            " ",
-            " ",
-            " ",
+            "trailing,comma,       ",
+            ",                     ",
+            "                      ",
+            "                      ",
+            "                      ",
         ]
         control = os.linesep.join(control_group)
         block = LilyBlock(self.block_str)
@@ -178,27 +178,26 @@ class TestResize(unittest.TestCase):
 
     def test_resize_block_vert_top_smaller(self):
         control_group = [
-            "hello",
+            "hello      ",
             "dfDfEEFdfaC",
             "Mister John",
-            "mr. jOhn",
-            "iSn't it",
-            "comma,separated,values",
+            "mr. jOhn   ",
+            "iSn't it   ",
         ]
         control = os.linesep.join(control_group)
         block = LilyBlock(self.block_str)
-        result = resize(block, height=6, align="top")
+        result = resize(block, height=5, align="top")
         self.assertEqual(control, wilt(result))
 
     def test_resize_block_vert_bottom_smaller(self):
         control_group = [
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
+            "dfDfEEFdfaC           ",
+            "Mister John           ",
+            "mr. jOhn              ",
+            "iSn't it              ",
             "comma,separated,values",
-            "trailing,comma,",
-            ",",
+            "trailing,comma,       ",
+            ",                     ",
         ]
         control = os.linesep.join(control_group)
         block = LilyBlock(self.block_str)
@@ -207,10 +206,10 @@ class TestResize(unittest.TestCase):
 
     def test_resize_block_vert_center_smaller(self):
         control_group = [
-            "dfDfEEFdfaC",
-            "Mister John",
-            "mr. jOhn",
-            "iSn't it",
+            "dfDfEEFdfaC           ",
+            "Mister John           ",
+            "mr. jOhn              ",
+            "iSn't it              ",
             "comma,separated,values",
         ]
         control = os.linesep.join(control_group)
