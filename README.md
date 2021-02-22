@@ -23,6 +23,15 @@ To test color support in your console:
 >>> lilies.print_test()
 ```
 
+Here's what that looks like in true color terminals:
+
+![Console demo true color](https://raw.githubusercontent.com/mrz1988/lilies/master/static/truecolor.svg)
+
+
+And in 256 color terminals:
+
+![Console demo 256 color](https://raw.githubusercontent.com/mrz1988/lilies/master/static/256color.svg)
+
 ## Alternatives
 
 | Library | 256 Color Support | True Color Support | Windows Support | Platform-specific coloring | len() adjustments | Formatting tools |
