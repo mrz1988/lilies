@@ -36,6 +36,7 @@ setup(
         "lilies.compiler",
         "lilies.objects",
         "lilies.style",
+        "lilies.style.palettes",
         "lilies.terminal",
     ],
     install_requires=[
