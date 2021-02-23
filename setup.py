@@ -1,6 +1,6 @@
 import os
 import re
-from distutils.core import setup
+import setuptools
 
 
 def read_file(path):
@@ -22,26 +22,26 @@ def get_version(path):
     return _get_version_match(read_file(path))
 
 
-setup(
+with open("README.md", "r", encoding="utf-8") as fh:
+    long_description = fh.read()
+
+
+setuptools.setup(
     name="lilies",
     version=get_version(os.path.join("lilies", "__init__.py")),
     description="A tool for creating colorful, formatted command line output",
+    long_description=long_description,
+    long_description_content_type="text/markdown",
     url="https://github.com/mrz1988/lilies",
     license="MIT",
     author="Matt Zychowski",
     author_email="mrz2004@gmail.com",
-    packages=[
-        "lilies",
-        "lilies.api",
-        "lilies.compiler",
-        "lilies.objects",
-        "lilies.style",
-        "lilies.style.palettes",
-        "lilies.terminal",
-    ],
+    packages=setuptools.find_packages(),
+    package_data={"lilies.style.palettes": ["*.json"]},
     install_requires=[
         "colorama",
         "future",
         'importlib_resources; python_version < "3.7"',
     ],
+    python_requires=">=3.5",
 )
