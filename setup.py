@@ -41,6 +41,7 @@ setuptools.setup(
     install_requires=[
         "colorama",
         "future",
+        "wcwidth>=0.2.13",
         'importlib_resources; python_version < "3.7"',
     ],
     python_requires=">=3.5",

@@ -131,6 +131,30 @@ class TestLilyString(unittest.TestCase):
                 multicolor = grow(s[0], "cyan") + grow(s[1:], "white")
                 self.assertEqual(len(s), len(multicolor))
 
+    def test_display_width(self):
+        self.assertEqual(4, len(grow("中文")))
+        self.assertEqual(3, len(grow("e\u0301中")))
+        self.assertEqual(1, len(grow("A", "red") + grow("\u0301", "cyan")))
+        self.assertEqual(5, (grow("A中", "red") + grow("文", "blue")).width)
+
+    def test_display_width_keeps_character_indexes(self):
+        text = grow("中", "red") + grow("e\u0301", "blue")
+        self.assertEqual(3, len(text))
+        self.assertEqual("中", wilt(text[:1]))
+        self.assertEqual(parse_style("blue"), text.style_at(-1))
+        self.assertEqual(parse_style("blue"), text.style_at(1))
+        self.assertIn(grow("e\u0301", "blue"), text)
+        self.assertEqual(1, text.find("e"))
+
+    def test_display_width_padding(self):
+        text = grow("中文", "red")
+        self.assertEqual("中文  ", wilt(text.ljust(6)))
+        self.assertEqual("  中文", wilt(text.rjust(6)))
+        self.assertEqual(" 中文 ", wilt(text.center(6)))
+        for pad in (text.ljust, text.rjust, text.center):
+            with self.assertRaises(TypeError):
+                pad(6, "宽")
+
     def test_width(self):
         for s in self.strings:
             self.assertEqual(len(s), grow(s).width)

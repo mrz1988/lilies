@@ -28,6 +28,10 @@ class Resizer:
             self._resize_row(row, width, character) for row in lilyblock
         ]
 
+        # A single styled row is already a LilyString. Converting it back
+        # to text here would turn its terminal escape sequences into content.
+        if len(resized_rows) == 1:
+            return resized_rows[0]
         return grow(resized_rows)
 
     def _parse_align(self, align):
@@ -65,14 +69,19 @@ class Resizer:
             return lilystring.ljust(width, character)
 
     def _truncate(self, lilystring, width):
-        if self.add_elipsis:
-            elipsis = LilyString("..", lilystring.style_at(-1))
-            if self.width <= len(elipsis):
-                # no elipsis if it'd be too small
-                return lilystring[:width]
-            truncated = lilystring[: width - len(elipsis)]
-            return truncated + elipsis
-        return lilystring[:width]
+        suffix = LilyString()
+        if self.add_elipsis and width > 2:
+            suffix = LilyString("..", lilystring.style_at(-1))
+        limit = width - len(suffix)
+        # A character slice can occupy more (or fewer) columns than its size.
+        end = 0
+        used = 0
+        for char in lilystring:
+            used += len(char)
+            if used > limit:
+                break
+            end += 1
+        return lilystring[:end].ljust(limit) + suffix
 
     def _resize_vertical(self, lilyblock, height, character):
         if self.align_y == "center":

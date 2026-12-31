@@ -7,6 +7,8 @@ from future.utils import string_types, python_2_unicode_compatible
 from copy import deepcopy
 import os
 
+from wcwidth import wcwidth, wcswidth
+
 from ..base_utils import isstringish, wilt
 from ..compiler import get_compiler, compile_all
 from ..style import Style
@@ -33,7 +35,12 @@ class LilyString(LilyBase):
         return "c'" + self.__str__() + "'"
 
     def __len__(self):
-        return sum(map(len, self._pieces))
+        text = self.wilt()
+        width = wcswidth(text)
+        if width < 0:
+            # Control characters do not occupy a printable column.
+            return sum(max(0, wcwidth(char)) for char in text)
+        return width
 
     def __int__(self):
         return int(self.wilt())
@@ -126,8 +133,9 @@ class LilyString(LilyBase):
             raise TypeError(msg)
         if not isinstance(other, LilyString):
             return other in self.wilt()
-        len_self = len(self)
-        len_other = len(other)
+        # Indexes and slices are character-based, even for wide text.
+        len_self = len(self.wilt())
+        len_other = len(other.wilt())
         if len_other == 0:
             return True
         if len_other > len_self:
@@ -136,7 +144,7 @@ class LilyString(LilyBase):
             return other == self
 
         # basic substring search
-        for i in range(len_self - len_other):
+        for i in range(len_self - len_other + 1):
             for j in range(len_other):
                 if self[i + j] != other[j]:
                     break
@@ -178,9 +186,9 @@ class LilyString(LilyBase):
     def ljust(self, length, character=None):
         if character is None:
             character = LilyString(" ", self.style_at(-1))
-        if len(character) != 1:
+        if len(lstr(character)) != 1:
             raise TypeError(
-                "The fill character must be exactly one character long"
+                "The fill character must occupy one column"
             )
         padding_width = length - self.width
         try:
@@ -193,9 +201,9 @@ class LilyString(LilyBase):
     def rjust(self, length, character=None):
         if character is None:
             character = LilyString(" ", self.style_at(0))
-        if len(character) != 1:
+        if len(lstr(character)) != 1:
             raise TypeError(
-                "The fill character must be exactly one character long"
+                "The fill character must occupy one column"
             )
         padding_width = length - self.width
         try:
@@ -217,9 +225,9 @@ class LilyString(LilyBase):
             except AttributeError:
                 left_style = Style()
                 right_style = Style()
-        if len(character) != 1:
+        if len(lstr(character)) != 1:
             raise TypeError(
-                "The fill character must be exactly one character long"
+                "The fill character must occupy one column"
             )
 
         padding_width = length - self.width
@@ -395,9 +403,10 @@ class LilyString(LilyBase):
         return self.wilt().isupper()
 
     def style_at(self, index, default=Style()):
+        count = sum(map(len, self._pieces))
         if index < 0:
-            index += self.__len__()
-        if index >= self.__len__() or index < 0:
+            index += count
+        if index >= count or index < 0:
             return default
         for p in self._pieces:
             index -= len(p)

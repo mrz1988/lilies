@@ -32,6 +32,10 @@ And in 256 color terminals:
 
 ![Console demo 256 color](https://raw.githubusercontent.com/mrz1988/lilies/master/static/256color.svg)
 
+A LilyString's length and width count terminal columns. For example,
+`len(lilies.grow("A中文"))` is 5. Indexes and slices still refer to
+characters, so `lilies.grow("A中文")[1]` selects 中.
+
 ## Alternatives
 
 | Library | 256 Color Support | True Color Support | Windows Support | Platform-specific coloring | len() adjustments | Formatting tools |

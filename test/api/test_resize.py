@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 import os
 import unittest
-from lilies import wilt, resize
+from lilies import grow, wilt, resize
 from lilies.objects.lilyblock import LilyBlock
 
 
@@ -20,6 +20,20 @@ class TestResize(unittest.TestCase):
         ]
         self.block_str = os.linesep.join(self.strings)
         self.twenty_chars = "12345678901234567890"
+
+    def test_display_width_styled_row(self):
+        text = grow("中", "green") + grow("文", "red")
+        result = resize(text, 3, add_elipsis=False)
+        self.assertEqual("中 ", wilt(result))
+        self.assertEqual(3, len(result))
+        self.assertEqual(text.style_at(0), result.style_at(0))
+
+    def test_display_width_truncation(self):
+        self.assertEqual("中 ", wilt(resize("中文", 3, add_elipsis=False)))
+        self.assertEqual("中..", wilt(resize("中文字", 4)))
+        self.assertEqual("e\u0301", wilt(resize("e\u0301中", 1)))
+        self.assertEqual(" ", wilt(resize("中", 1)))
+        self.assertEqual("中", wilt(resize("中文", 2)))
 
     def test_empty_align_fails(self):
         with self.assertRaises(TypeError):
